@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 297.4794062744405,
-  "last_updated": "2026-12-01T15:55:02Z",
+  "cash": 247.47940627444052,
+  "last_updated": "2026-12-01T16:00:03Z",
   "pending": [],
   "open": [
     {
@@ -28,9 +28,9 @@
       "ladder_step": 5,
       "opened_at": "2026-10-29T18:01:57Z",
       "status": "open",
-      "current_price": 34.0880012512207,
-      "pnl_pct": 21.851656072899104,
-      "pnl_usd": 10.925828036449552,
+      "current_price": 34.029998779296875,
+      "pnl_pct": 21.64431926813449,
+      "pnl_usd": 10.822159634067242,
       "hold_days": 32,
       "intraday_rescued": true,
       "hold_trading_days": 23,
@@ -61,11 +61,39 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-01T14:35:06Z",
-      "current_price": 419.5299987792969,
-      "pnl_pct": 0.8679518260762248,
-      "pnl_usd": 0.4339759130381124,
+      "current_price": 419.92999267578125,
+      "pnl_pct": 0.964122696332718,
+      "pnl_usd": 0.4820613481663589,
       "hold_days": 0,
       "hold_trading_days": 0
+    },
+    {
+      "id": "PAPER_INTRA_XYZ_2026-12-01_1601",
+      "ticker": "XYZ",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Technology",
+      "signal_date": "2026-12-01",
+      "stop_initial": 78.55,
+      "target": 85.03,
+      "score": 38.0,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 3.9,
+      "entry_actual": 80.9800033569336,
+      "shares": 0.6174363784552616,
+      "size_usd": 50.0,
+      "stop": 78.55,
+      "stop_set_at": "2026-12-01T16:01:42Z",
+      "high_since_entry": 80.9800033569336,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-01T16:01:42Z",
+      "status": "open",
+      "current_price": 80.9800033569336,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
     }
   ],
   "closed": [
@@ -12855,12 +12883,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 327,
-    "open_trades": 2,
+    "open_trades": 3,
     "wins": 151,
     "losses": 176,
     "win_rate": 46.17737003058104,
     "pnl_realized": -9.769487619767443,
-    "pnl_unrealized": 11.359803949487665,
-    "equity": 408.83921022392815
+    "pnl_unrealized": 11.304220982233602,
+    "equity": 408.7836272566741
   }
 }
