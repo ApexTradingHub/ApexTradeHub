@@ -2,7 +2,7 @@
   "mode": "paper",
   "capital_initial": 400.0,
   "cash": 197.47350090044802,
-  "last_updated": "2026-12-01T14:45:03Z",
+  "last_updated": "2026-12-01T14:50:03Z",
   "pending": [],
   "open": [
     {
@@ -28,9 +28,9 @@
       "ladder_step": 5,
       "opened_at": "2026-10-29T18:01:57Z",
       "status": "open",
-      "current_price": 34.400001525878906,
-      "pnl_pct": 22.96693854083025,
-      "pnl_usd": 11.483469270415123,
+      "current_price": 34.43989944458008,
+      "pnl_pct": 23.10955844487715,
+      "pnl_usd": 11.554779222438574,
       "hold_days": 32,
       "intraday_rescued": true,
       "hold_trading_days": 23,
@@ -61,9 +61,9 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-11-24T19:55:05Z",
-      "current_price": 25.84000015258789,
-      "pnl_pct": -3.702460906747561,
-      "pnl_usd": -1.8512304533737804,
+      "current_price": 25.96500015258789,
+      "pnl_pct": -3.2366252908197093,
+      "pnl_usd": -1.6183126454098546,
       "hold_days": 6,
       "hold_trading_days": 5
     },
@@ -83,19 +83,20 @@
       "entry_actual": 16.575000762939453,
       "shares": 3.0165911130331,
       "size_usd": 50.0,
-      "stop": 16.58,
-      "stop_set_at": "2026-11-30T19:45:06Z",
-      "high_since_entry": 17.219999313354492,
-      "trailing_active": false,
-      "ladder_step": 0,
+      "stop": 16.906500778198243,
+      "stop_set_at": "2026-12-01T14:50:06Z",
+      "high_since_entry": 17.360000610351562,
+      "trailing_active": true,
+      "ladder_step": 1,
       "opened_at": "2026-11-30T15:06:29Z",
       "status": "open",
-      "current_price": 17.18000030517578,
-      "pnl_pct": 3.650072484998402,
-      "pnl_usd": 1.825036242499201,
+      "current_price": 17.344999313354492,
+      "pnl_pct": 4.645541568460752,
+      "pnl_usd": 2.322770784230376,
       "hold_days": 0,
       "intraday_rescued": true,
-      "hold_trading_days": 1
+      "hold_trading_days": 1,
+      "trailing_activated_at": "2026-12-01T14:50:06Z"
     },
     {
       "id": "PAPER_TSLA_2026-12-01",
@@ -118,13 +119,13 @@
       "size_usd": 50.0,
       "stop": 385.82,
       "stop_set_at": "2026-12-01T14:35:06Z",
-      "high_since_entry": 419.29998779296875,
+      "high_since_entry": 419.9200134277344,
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-01T14:35:06Z",
-      "current_price": 418.20001220703125,
-      "pnl_pct": 0.5481820315657934,
-      "pnl_usd": 0.2740910157828967,
+      "current_price": 419.0799865722656,
+      "pnl_pct": 0.7597550111832481,
+      "pnl_usd": 0.379877505591624,
       "hold_days": 0,
       "hold_trading_days": 0
     }
@@ -12853,7 +12854,7 @@
     "losses": 175,
     "win_rate": 46.15384615384615,
     "pnl_realized": -9.775392993759937,
-    "pnl_unrealized": 11.73136607532344,
-    "equity": 409.20486697577144
+    "pnl_unrealized": 12.63911486685072,
+    "equity": 410.11261576729873
   }
 }
