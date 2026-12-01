@@ -2,8 +2,26 @@
   "mode": "paper",
   "capital_initial": 400.0,
   "cash": 247.47350090044802,
-  "last_updated": "2026-12-01T14:25:03Z",
-  "pending": [],
+  "last_updated": "2026-12-01T14:30:03Z",
+  "pending": [
+    {
+      "id": "PAPER_TSLA_2026-12-01",
+      "ticker": "TSLA",
+      "setup": "BREAKOUT",
+      "source": "scanner",
+      "sector": "Consumer Cyclical",
+      "signal_date": "2026-12-01",
+      "entry": 415.06,
+      "stop_initial": 385.82,
+      "target": 465.73,
+      "score": 96.7,
+      "rr": 1.73,
+      "upside_pct": 12.2,
+      "added_at": "2026-12-01T14:30:08Z",
+      "status": "pending",
+      "mode": "paper"
+    }
+  ],
   "open": [
     {
       "id": "PAPER_INTRA_MGM_2026-10-29_1801",
@@ -85,7 +103,7 @@
       "size_usd": 50.0,
       "stop": 16.58,
       "stop_set_at": "2026-11-30T19:45:06Z",
-      "high_since_entry": 17.059999465942383,
+      "high_since_entry": 17.12,
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-11-30T15:06:29Z",
