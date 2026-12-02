@@ -1,14 +1,14 @@
-# ApexLearn Report — 2026-11-30 19:45
+# ApexLearn Report — 2026-12-02 03:39
 
-Window: last 30 days (since 2026-10-31)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-11-30 18:57)
+Window: last 30 days (since 2026-11-02)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-01 09:34)
 
 **Knowledge base** — 347 lifetime trades  |  WR 44.4%  |  PF 1.231  |  Range 2026-03-17 → 2026-11-14
 
 ## 1. Window Performance
 
-- **30d**: n=12 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -5.44% | Total $-130.52
-- **90d**: n=93 | WR 35.5% | PF 0.89 | AvgW +8.45% | AvgL -5.20% | Total $-65.80
+- **30d**: n=10 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -5.38% | Total $-107.51
+- **90d**: n=83 | WR 34.9% | PF 0.88 | AvgW +8.53% | AvgL -5.22% | Total $-69.12
 
 ## 2. Confirmed Facts (Knowledge Base)
 
@@ -33,8 +33,7 @@ Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-11-30 18:
 
 | Setup | n | WR | PF | AvgWin | AvgLoss |
 |---|---|---|---|---|---|
-| 🔵 Breakout | 11 | 0.0% | 0.00 | +0.00% | -5.30% |
-| 🔥 Bet | 1 | 0.0% | 0.00 | +0.00% | -6.90% |
+| 🔵 Breakout | 10 | 0.0% | 0.00 | +0.00% | -5.37% |
 
 ## 4. Per-Setup Lifetime-Performance (Knowledge)
 
@@ -123,7 +122,7 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 | time_exit_negative | 30 | 16% | -2.66% | 🔵 Breakout:22, 🚀 Trend:7, 🔹 Bounceback:1 |
 | high_score_loss_85plus | 166 | 86% | -5.17% | 🔵 Breakout:149, 🚀 Trend:9, 🔥 Bet:2, 🔹 Bounceback:6 |
 
-## 9. Window-Trade-Detail (letzte 12)
+## 9. Window-Trade-Detail (letzte 10)
 
 - **2026-11-14** CEG    🔵 Breakout         | 🔴 L -7.42% | Stop Loss D+4 | score 73.9 PEAD
 - **2026-11-13** HUM    🔵 Breakout         | 🔴 L -5.89% | Stop Loss D+3 | score 138.0 PP PEAD
@@ -135,22 +134,17 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 - **2026-11-03** REP.MC 🔵 Breakout         | 🔴 L -4.69% | Stop Loss D+5 | score 135.8 PP PEAD
 - **2026-11-03** DHI    🔵 Breakout         | 🔴 L -4.74% | Stop Loss D+11 | score 84.7
 - **2026-11-03** ADSK   🔵 Breakout         | 🔴 L -4.85% | Stop Loss D+12 | score 108.1 PP
-- **2026-10-31** DVA    🔥 Bet              | 🔴 L -6.90% | Stop Loss D+7 | score 102.7 PP GAP PEAD SHORT
-- **2026-10-31** ASH    🔵 Breakout         | 🔴 L -4.60% | Stop Loss D+16 | score 111.7 PP
 
-## 10. Offene Positionen (7)
+## 10. Offene Positionen (4)
 
-_Filtered: 16 legacy, 104 expired-hold, 21 stale-no-trigger_
+_Filtered: 16 legacy, 112 expired-hold, 19 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-11-28 | D+2 | UHR.SW | 🔵 Breakout | $204.61 | $194.99 | $223.1 | 108.5 |
-| 2026-11-26 | D+4 | BAX | 🔵 Breakout | $27.36 | $25.87 | $29.99 | 134.1 |
-| 2026-11-26 | D+4 | MAS | 🔵 Breakout | $87.7 | $83.78 | $95.0 | 122.7 |
-| 2026-11-26 | D+4 | CSGP | 🔵 Breakout | $33.76 | $31.49 | $38.0 | 121.1 |
-| 2026-11-26 | D+4 | HSY | 🔵 Breakout | $180.55 | $172.64 | $195.0 | 105.5 |
-| 2026-11-26 | D+4 | CHTR | 🔵 Breakout | $142.89 | $132.04 | $165.0 | 104.6 |
-| 2026-11-26 | D+4 | KHC | 🔵 Breakout | $26.33 | $25.21 | $29.0 | 99.9 |
+| 2026-12-01 | D+1 | EL | 🔵 Breakout | $115.16 | $108.65 | $126.01 | 129.5 |
+| 2026-12-01 | D+1 | DRI | 🔵 Breakout | $244.84 | $235.51 | $265.0 | 116.9 |
+| 2026-12-01 | D+1 | TSLA | 🔵 Breakout | $415.06 | $385.82 | $465.73 | 96.7 |
+| 2026-11-28 | D+4 | UHR.SW | 🔵 Breakout | $204.61 | $194.99 | $223.1 | 108.5 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
