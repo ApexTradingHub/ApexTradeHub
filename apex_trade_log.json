@@ -11910,5 +11910,24 @@
     "gain_from_open": 5.49,
     "score": 46.0,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_red",
+    "id": "PAPER_INTRA_OKTA_2026-12-02_1911",
+    "ts": "2026-12-02T19:45:06Z",
+    "ticker": "OKTA",
+    "pnl_pct": -2.41,
+    "range_pos_eod": 0.702,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 9.91
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_OKTA_2026-12-02_1911",
+    "ts": "2026-12-02T19:45:06Z",
+    "ticker": "OKTA",
+    "exit_price": 208.8300018310547,
+    "reason": "Intraday Close (EOD, rot)",
+    "pnl_pct": -2.411329281579093
   }
 ]
