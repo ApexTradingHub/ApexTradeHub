@@ -2,8 +2,8 @@
   "_meta": {
     "created": "2026-05-18T22:21:44.797904",
     "version": "1.0",
-    "updated": "2026-11-26T17:20:49.310494",
-    "total_trades": 434,
+    "updated": "2026-12-03T08:20:10.380646",
+    "total_trades": 436,
     "analyzed_trades": 187
   },
   "trades": {
@@ -41719,6 +41719,184 @@
       },
       "auto_meta": {
         "built_at": "2026-11-26T17:20:49.010295",
+        "version": "1.0"
+      }
+    },
+    "BAX_2026-11-26": {
+      "core": {
+        "ticker": "BAX",
+        "signal_date": "2026-11-26",
+        "exit_date": "2026-11-30",
+        "setup": "BREAKOUT",
+        "entry": 27.36,
+        "stop": 25.87,
+        "target": 29.99,
+        "exit_price": 25.87,
+        "exit_reason": "Stop Loss",
+        "exit_day": 3,
+        "trigger_day": null,
+        "pnl_pct": -5.45,
+        "pnl_usd": -10.89,
+        "outcome": "LOSS"
+      },
+      "signal_metadata": {
+        "score": 134.1,
+        "rr": 1.76,
+        "rsi": 62.7,
+        "macd_bull": "YES",
+        "vol_ratio": 1.45,
+        "avg_dv_m": 189.14,
+        "perf_20d": 7.1,
+        "perf_60d": 7.0,
+        "perf_120d": 40.7,
+        "base_range": 11.0,
+        "horizon": "1-3 weeks",
+        "movement_class": "SWEET_BREAKOUT",
+        "closing_strength": 0.63,
+        "inside_day": false,
+        "sector": "Healthcare",
+        "catalysts": {
+          "pocket_pivot": true,
+          "vol_climax": false,
+          "gap_pct": -0.67,
+          "vcp_strength": 0.0,
+          "earnings_blackout": false,
+          "earnings_beat": true,
+          "earnings_next_days": 76,
+          "short_pct": 8.0299996,
+          "analyst_upside": -0.03668378576670017
+        }
+      },
+      "market_context": {
+        "sector": "Healthcare",
+        "sector_etf": "XLV",
+        "spy_perf_pct": 0.63,
+        "qqq_perf_pct": 1.1,
+        "sector_etf_perf_pct": -0.49,
+        "sector_divergence": false,
+        "regime_at_signal": null,
+        "macro_at_signal": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        },
+        "macro_at_exit": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        }
+      },
+      "news": {
+        "yfinance_news": [],
+        "web_research": [],
+        "key_events": []
+      },
+      "claude_analysis": {
+        "status": "pending",
+        "primary_failure_cause": null,
+        "primary_win_cause": null,
+        "lesson_tags": [],
+        "similar_trades": [],
+        "what_would_have_helped": [],
+        "what_to_replicate": [],
+        "analyzed_at": null,
+        "confidence": null
+      },
+      "auto_meta": {
+        "built_at": "2026-12-03T08:20:09.596977",
+        "version": "1.0"
+      }
+    },
+    "KHC_2026-11-26": {
+      "core": {
+        "ticker": "KHC",
+        "signal_date": "2026-11-26",
+        "exit_date": "2026-11-30",
+        "setup": "BREAKOUT",
+        "entry": 26.33,
+        "stop": 25.21,
+        "target": 29.0,
+        "exit_price": 25.21,
+        "exit_reason": "Stop Loss",
+        "exit_day": 3,
+        "trigger_day": null,
+        "pnl_pct": -4.25,
+        "pnl_usd": -8.51,
+        "outcome": "LOSS"
+      },
+      "signal_metadata": {
+        "score": 99.9,
+        "rr": 2.4,
+        "rsi": 66.7,
+        "macd_bull": "YES",
+        "vol_ratio": 1.12,
+        "avg_dv_m": 417.59,
+        "perf_20d": 11.1,
+        "perf_60d": 4.1,
+        "perf_120d": 19.3,
+        "base_range": 10.5,
+        "horizon": "1-3 weeks",
+        "movement_class": "DEADZONE_BREAKOUT",
+        "closing_strength": 0.85,
+        "inside_day": false,
+        "sector": "Consumer Defensive",
+        "catalysts": {
+          "pocket_pivot": false,
+          "vol_climax": false,
+          "gap_pct": 1.68,
+          "vcp_strength": 0.0,
+          "earnings_blackout": false,
+          "earnings_beat": true,
+          "earnings_next_days": 75,
+          "short_pct": 12.280000000000001,
+          "analyst_upside": -5.141229724632224
+        }
+      },
+      "market_context": {
+        "sector": "Consumer Defensive",
+        "sector_etf": "XLP",
+        "spy_perf_pct": 0.63,
+        "qqq_perf_pct": 1.1,
+        "sector_etf_perf_pct": -1.59,
+        "sector_divergence": true,
+        "regime_at_signal": null,
+        "macro_at_signal": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        },
+        "macro_at_exit": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        }
+      },
+      "news": {
+        "yfinance_news": [],
+        "web_research": [],
+        "key_events": []
+      },
+      "claude_analysis": {
+        "status": "pending",
+        "primary_failure_cause": null,
+        "primary_win_cause": null,
+        "lesson_tags": [],
+        "similar_trades": [],
+        "what_would_have_helped": [],
+        "what_to_replicate": [],
+        "analyzed_at": null,
+        "confidence": null
+      },
+      "auto_meta": {
+        "built_at": "2026-12-03T08:20:10.080445",
         "version": "1.0"
       }
     }
