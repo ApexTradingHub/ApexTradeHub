@@ -11948,5 +11948,25 @@
     "gain_from_open": 2.11,
     "score": 27.4,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_thin",
+    "id": "PAPER_INTRA_CACI_2026-12-03_1911",
+    "ts": "2026-12-03T19:45:06Z",
+    "ticker": "CACI",
+    "pnl_pct": 0.47,
+    "threshold_pct": 1.0,
+    "range_pos_eod": 0.909,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 4.0
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_CACI_2026-12-03_1911",
+    "ts": "2026-12-03T19:45:06Z",
+    "ticker": "CACI",
+    "exit_price": 705.0900268554688,
+    "reason": "Intraday Close (EOD, zu duenn)",
+    "pnl_pct": 0.474523632510196
   }
 ]

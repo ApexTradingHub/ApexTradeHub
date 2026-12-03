@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 305.0889116040231,
-  "last_updated": "2026-12-03T19:40:02Z",
+  "cash": 355.3261734202782,
+  "last_updated": "2026-12-03T19:45:02Z",
   "pending": [],
   "open": [
     {
@@ -30,39 +30,11 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-01T14:35:06Z",
-      "current_price": 425.0,
-      "pnl_pct": 2.1831088380274015,
-      "pnl_usd": 1.0915544190137008,
+      "current_price": 424.17999267578125,
+      "pnl_pct": 1.9859537847129918,
+      "pnl_usd": 0.9929768923564959,
       "hold_days": 2,
       "hold_trading_days": 2
-    },
-    {
-      "id": "PAPER_INTRA_CACI_2026-12-03_1911",
-      "ticker": "CACI",
-      "setup": "INTRADAY",
-      "source": "intraday_momentum",
-      "sector": "Technology",
-      "signal_date": "2026-12-03",
-      "stop_initial": 680.71,
-      "target": 736.85,
-      "score": 27.4,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 2.11,
-      "entry_actual": 701.760009765625,
-      "shares": 0.07124942901305972,
-      "size_usd": 50.0,
-      "stop": 680.71,
-      "stop_set_at": "2026-12-03T19:11:26Z",
-      "high_since_entry": 701.760009765625,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-03T19:11:26Z",
-      "status": "open",
-      "current_price": 705.1400146484375,
-      "pnl_pct": 0.481646835923489,
-      "pnl_usd": 0.2408234179617445,
-      "hold_days": 0
     }
   ],
   "closed": [
@@ -11912,6 +11884,37 @@
       "exit_price": 33.37,
       "exit_reason": "Stop Loss (Trailing)",
       "closed_at": "2026-12-03T14:30:07Z"
+    },
+    {
+      "id": "PAPER_INTRA_CACI_2026-12-03_1911",
+      "ticker": "CACI",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Technology",
+      "signal_date": "2026-12-03",
+      "stop_initial": 680.71,
+      "target": 736.85,
+      "score": 27.4,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 2.11,
+      "entry_actual": 701.760009765625,
+      "shares": 0.07124942901305972,
+      "size_usd": 50.0,
+      "stop": 680.71,
+      "stop_set_at": "2026-12-03T19:11:26Z",
+      "high_since_entry": 701.760009765625,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-03T19:11:26Z",
+      "status": "closed",
+      "current_price": 705.1400146484375,
+      "pnl_pct": 0.474523632510196,
+      "pnl_usd": 0.237261816255098,
+      "hold_days": 0,
+      "exit_price": 705.0900268554688,
+      "exit_reason": "Intraday Close (EOD, zu duenn)",
+      "closed_at": "2026-12-03T19:45:06Z"
     }
   ],
   "expired": [
@@ -12947,13 +12950,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 330,
-    "open_trades": 2,
-    "wins": 152,
+    "total_trades": 331,
+    "open_trades": 1,
+    "wins": 153,
     "losses": 178,
-    "win_rate": 46.06060606060606,
-    "pnl_realized": -2.1599822901848693,
-    "pnl_unrealized": 1.3323778369754453,
-    "equity": 406.4212894409985
+    "win_rate": 46.22356495468278,
+    "pnl_realized": -1.9227204739297714,
+    "pnl_unrealized": 0.9929768923564959,
+    "equity": 406.31915031263475
   }
 }
