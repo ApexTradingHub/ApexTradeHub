@@ -12017,5 +12017,63 @@
     "exit_price": 10.38,
     "reason": "Intraday Stop",
     "pnl_pct": -2.990652476349092
+  },
+  {
+    "event": "eod_close_thin",
+    "id": "PAPER_INTRA_LSCC_2026-12-04_1801",
+    "ts": "2026-12-04T19:45:06Z",
+    "ticker": "LSCC",
+    "pnl_pct": 0.39,
+    "threshold_pct": 1.0,
+    "range_pos_eod": 0.795,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 7.85
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_LSCC_2026-12-04_1801",
+    "ts": "2026-12-04T19:45:06Z",
+    "ticker": "LSCC",
+    "exit_price": 145.8249969482422,
+    "reason": "Intraday Close (EOD, zu duenn)",
+    "pnl_pct": 0.3924078663516899
+  },
+  {
+    "event": "eod_close_below_vwap",
+    "id": "PAPER_INTRA_RGTI_2026-12-04_1811",
+    "ts": "2026-12-04T19:45:06Z",
+    "ticker": "RGTI",
+    "pnl_pct": -2.14,
+    "range_pos_eod": 0.309,
+    "above_vwap_eod": false,
+    "dist_to_day_low_pct": 2.78
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_RGTI_2026-12-04_1811",
+    "ts": "2026-12-04T19:45:06Z",
+    "ticker": "RGTI",
+    "exit_price": 11.645000457763672,
+    "reason": "Intraday Close (EOD, below VWAP)",
+    "pnl_pct": -2.1428501591674474
+  },
+  {
+    "event": "eod_close_red",
+    "id": "PAPER_INTRA_IOT_2026-12-04_1821",
+    "ts": "2026-12-04T19:45:06Z",
+    "ticker": "IOT",
+    "pnl_pct": -2.78,
+    "range_pos_eod": 0.619,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 6.83
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_IOT_2026-12-04_1821",
+    "ts": "2026-12-04T19:45:06Z",
+    "ticker": "IOT",
+    "exit_price": 41.93000030517578,
+    "reason": "Intraday Close (EOD, rot)",
+    "pnl_pct": -2.782287811781621
   }
 ]
