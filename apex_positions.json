@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 205.32617342027822,
-  "last_updated": "2026-12-04T18:15:02Z",
+  "cash": 155.32617342027822,
+  "last_updated": "2026-12-04T18:20:02Z",
   "pending": [],
   "open": [
     {
@@ -30,9 +30,9 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-01T14:35:06Z",
-      "current_price": 410.7799987792969,
-      "pnl_pct": -1.2358180617655157,
-      "pnl_usd": -0.6179090308827578,
+      "current_price": 410.5249938964844,
+      "pnl_pct": -1.2971291010470642,
+      "pnl_usd": -0.6485645505235321,
       "hold_days": 3,
       "hold_trading_days": 3
     },
@@ -59,9 +59,9 @@
       "ladder_step": 0,
       "opened_at": "2026-12-04T18:01:33Z",
       "status": "open",
-      "current_price": 145.80499267578125,
-      "pnl_pct": 0.3786360362677101,
-      "pnl_usd": 0.18931801813385504,
+      "current_price": 145.75999450683594,
+      "pnl_pct": 0.34765729720008504,
+      "pnl_usd": 0.17382864860004252,
       "hold_days": 0
     },
     {
@@ -87,9 +87,9 @@
       "ladder_step": 0,
       "opened_at": "2026-12-04T18:06:28Z",
       "status": "open",
-      "current_price": 10.729499816894531,
-      "pnl_pct": 0.27570101079675213,
-      "pnl_usd": 0.13785050539837607,
+      "current_price": 10.630499839782715,
+      "pnl_pct": -0.649532436647726,
+      "pnl_usd": -0.324766218323863,
       "hold_days": 0
     },
     {
@@ -115,7 +115,35 @@
       "ladder_step": 0,
       "opened_at": "2026-12-04T18:11:25Z",
       "status": "open",
-      "current_price": 11.899999618530273,
+      "current_price": 11.821100234985352,
+      "pnl_pct": -0.6630200510432156,
+      "pnl_usd": -0.33151002552160785,
+      "hold_days": 0
+    },
+    {
+      "id": "PAPER_INTRA_IOT_2026-12-04_1821",
+      "ticker": "IOT",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Technology",
+      "signal_date": "2026-12-04",
+      "stop_initial": 41.84,
+      "target": 45.29,
+      "score": 41.5,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 4.05,
+      "entry_actual": 43.130001068115234,
+      "shares": 1.1592858511882476,
+      "size_usd": 50.0,
+      "stop": 41.84,
+      "stop_set_at": "2026-12-04T18:21:24Z",
+      "high_since_entry": 43.130001068115234,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-04T18:21:24Z",
+      "status": "open",
+      "current_price": 43.130001068115234,
       "pnl_pct": 0.0,
       "pnl_usd": 0.0,
       "hold_days": 0
@@ -13035,12 +13063,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 331,
-    "open_trades": 4,
+    "open_trades": 5,
     "wins": 153,
     "losses": 178,
     "win_rate": 46.22356495468278,
     "pnl_realized": -1.9227204739297714,
-    "pnl_unrealized": -0.2907405073505267,
-    "equity": 405.0354329129277
+    "pnl_unrealized": -1.1310121457689604,
+    "equity": 404.19516127450925
   }
 }
