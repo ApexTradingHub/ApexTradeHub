@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 305.3261734202782,
-  "last_updated": "2026-12-04T18:00:03Z",
+  "cash": 255.32617342027822,
+  "last_updated": "2026-12-04T18:05:03Z",
   "pending": [],
   "open": [
     {
@@ -30,9 +30,9 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-01T14:35:06Z",
-      "current_price": 410.79998779296875,
-      "pnl_pct": -1.2310120863311675,
-      "pnl_usd": -0.6155060431655838,
+      "current_price": 411.07000732421875,
+      "pnl_pct": -1.1660910624485514,
+      "pnl_usd": -0.5830455312242757,
       "hold_days": 3,
       "hold_trading_days": 3
     },
@@ -59,7 +59,35 @@
       "ladder_step": 0,
       "opened_at": "2026-12-04T18:01:33Z",
       "status": "open",
-      "current_price": 145.2550048828125,
+      "current_price": 145.42999267578125,
+      "pnl_pct": 0.1204693725423954,
+      "pnl_usd": 0.0602346862711977,
+      "hold_days": 0
+    },
+    {
+      "id": "PAPER_INTRA_QBTS_2026-12-04_1806",
+      "ticker": "QBTS",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Technology",
+      "signal_date": "2026-12-04",
+      "stop_initial": 10.38,
+      "target": 11.23,
+      "score": 28.0,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 5.21,
+      "entry_actual": 10.699999809265137,
+      "shares": 4.672897279559292,
+      "size_usd": 50.0,
+      "stop": 10.38,
+      "stop_set_at": "2026-12-04T18:06:28Z",
+      "high_since_entry": 10.699999809265137,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-04T18:06:28Z",
+      "status": "open",
+      "current_price": 10.699999809265137,
       "pnl_pct": 0.0,
       "pnl_usd": 0.0,
       "hold_days": 0
@@ -12979,12 +13007,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 331,
-    "open_trades": 2,
+    "open_trades": 3,
     "wins": 153,
     "losses": 178,
     "win_rate": 46.22356495468278,
     "pnl_realized": -1.9227204739297714,
-    "pnl_unrealized": -0.6155060431655838,
-    "equity": 404.71066737711266
+    "pnl_unrealized": -0.5228108449530781,
+    "equity": 404.80336257532514
   }
 }
