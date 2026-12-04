@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 355.3261734202782,
-  "last_updated": "2026-12-04T17:55:02Z",
+  "cash": 305.3261734202782,
+  "last_updated": "2026-12-04T18:00:03Z",
   "pending": [],
   "open": [
     {
@@ -30,11 +30,39 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-01T14:35:06Z",
-      "current_price": 410.82501220703125,
-      "pnl_pct": -1.224995445329388,
-      "pnl_usd": -0.612497722664694,
+      "current_price": 410.79998779296875,
+      "pnl_pct": -1.2310120863311675,
+      "pnl_usd": -0.6155060431655838,
       "hold_days": 3,
       "hold_trading_days": 3
+    },
+    {
+      "id": "PAPER_INTRA_LSCC_2026-12-04_1801",
+      "ticker": "LSCC",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Technology",
+      "signal_date": "2026-12-04",
+      "stop_initial": 140.9,
+      "target": 152.52,
+      "score": 31.0,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 4.38,
+      "entry_actual": 145.2550048828125,
+      "shares": 0.3442222183004196,
+      "size_usd": 50.0,
+      "stop": 140.9,
+      "stop_set_at": "2026-12-04T18:01:33Z",
+      "high_since_entry": 145.2550048828125,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-04T18:01:33Z",
+      "status": "open",
+      "current_price": 145.2550048828125,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
     }
   ],
   "closed": [
@@ -12951,12 +12979,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 331,
-    "open_trades": 1,
+    "open_trades": 2,
     "wins": 153,
     "losses": 178,
     "win_rate": 46.22356495468278,
     "pnl_realized": -1.9227204739297714,
-    "pnl_unrealized": -0.612497722664694,
-    "equity": 404.71367569761355
+    "pnl_unrealized": -0.6155060431655838,
+    "equity": 404.71066737711266
   }
 }
