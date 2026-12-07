@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 347.94599630849643,
-  "last_updated": "2026-12-07T15:05:02Z",
+  "cash": 297.94599630849643,
+  "last_updated": "2026-12-07T15:10:02Z",
   "pending": [],
   "open": [
     {
@@ -30,11 +30,39 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-07T14:40:06Z",
-      "current_price": 677.6699829101562,
-      "pnl_pct": -0.16161174168007175,
-      "pnl_usd": -0.08080587084003588,
+      "current_price": 675.530029296875,
+      "pnl_pct": -0.47688248567861946,
+      "pnl_usd": -0.23844124283930973,
       "hold_days": 0,
       "hold_trading_days": 0
+    },
+    {
+      "id": "PAPER_INTRA_IONQ_2026-12-07_1511",
+      "ticker": "IONQ",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Technology",
+      "signal_date": "2026-12-07",
+      "stop_initial": 31.68,
+      "target": 34.29,
+      "score": 31.7,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 3.59,
+      "entry_actual": 32.65999984741211,
+      "shares": 1.530924685658315,
+      "size_usd": 50.0,
+      "stop": 31.68,
+      "stop_set_at": "2026-12-07T15:11:28Z",
+      "high_since_entry": 32.65999984741211,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-07T15:11:28Z",
+      "status": "open",
+      "current_price": 32.65999984741211,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
     }
   ],
   "closed": [
@@ -13109,12 +13137,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 336,
-    "open_trades": 1,
+    "open_trades": 2,
     "wins": 154,
     "losses": 182,
     "win_rate": 45.83333333333333,
     "pnl_realized": -9.302897585711559,
-    "pnl_unrealized": -0.08080587084003588,
-    "equity": 397.8651904376564
+    "pnl_unrealized": -0.23844124283930973,
+    "equity": 397.7075550656571
   }
 }
