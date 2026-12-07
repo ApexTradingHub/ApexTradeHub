@@ -12075,5 +12075,23 @@
     "exit_price": 41.93000030517578,
     "reason": "Intraday Close (EOD, rot)",
     "pnl_pct": -2.782287811781621
+  },
+  {
+    "event": "close",
+    "id": "PAPER_TSLA_2026-12-01",
+    "ts": "2026-12-07T14:35:06Z",
+    "ticker": "TSLA",
+    "exit_price": 385.82,
+    "reason": "Stop Loss",
+    "pnl_pct": -7.236971642617103
+  },
+  {
+    "event": "pending_added",
+    "id": "PAPER_ULTA_2026-12-05",
+    "ts": "2026-12-07T14:35:06Z",
+    "ticker": "ULTA",
+    "signal_date": "2026-12-05",
+    "score": 139.2,
+    "source": "scanner"
   }
 ]
