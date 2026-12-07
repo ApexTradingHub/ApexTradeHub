@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 346.44569035015184,
-  "last_updated": "2026-12-07T18:05:03Z",
+  "cash": 296.44569035015184,
+  "last_updated": "2026-12-07T18:10:03Z",
   "pending": [],
   "open": [
     {
@@ -30,11 +30,39 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-07T14:40:06Z",
-      "current_price": 661.7449951171875,
-      "pnl_pct": -2.507776031642739,
-      "pnl_usd": -1.2538880158213694,
+      "current_price": 663.6300048828125,
+      "pnl_pct": -2.2300651375538325,
+      "pnl_usd": -1.1150325687769163,
       "hold_days": 0,
       "hold_trading_days": 0
+    },
+    {
+      "id": "PAPER_INTRA_MAT_2026-12-07_1811",
+      "ticker": "MAT",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Consumer Cyclical",
+      "signal_date": "2026-12-07",
+      "stop_initial": 14.09,
+      "target": 15.25,
+      "score": 33.4,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 4.8,
+      "entry_actual": 14.524999618530273,
+      "shares": 3.442340882144498,
+      "size_usd": 50.0,
+      "stop": 14.09,
+      "stop_set_at": "2026-12-07T18:11:21Z",
+      "high_since_entry": 14.524999618530273,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-07T18:11:21Z",
+      "status": "open",
+      "current_price": 14.524999618530273,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
     }
   ],
   "closed": [
@@ -13140,12 +13168,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 337,
-    "open_trades": 1,
+    "open_trades": 2,
     "wins": 154,
     "losses": 183,
     "win_rate": 45.6973293768546,
     "pnl_realized": -10.803203544056139,
-    "pnl_unrealized": -1.2538880158213694,
-    "equity": 395.1918023343305
+    "pnl_unrealized": -1.1150325687769163,
+    "equity": 395.33065778137495
   }
 }
