@@ -1,9 +1,10 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 397.94599630849643,
-  "last_updated": "2026-12-07T14:35:03Z",
-  "pending": [
+  "cash": 347.94599630849643,
+  "last_updated": "2026-12-07T14:40:02Z",
+  "pending": [],
+  "open": [
     {
       "id": "PAPER_ULTA_2026-12-05",
       "ticker": "ULTA",
@@ -18,11 +19,23 @@
       "rr": 2.47,
       "upside_pct": 11.0,
       "added_at": "2026-12-07T14:35:06Z",
-      "status": "pending",
-      "mode": "paper"
+      "status": "open",
+      "mode": "paper",
+      "entry_actual": 678.76695,
+      "shares": 0.07366298550629197,
+      "size_usd": 50.0,
+      "stop": 645.2,
+      "stop_set_at": "2026-12-07T14:40:06Z",
+      "high_since_entry": 678.76695,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-07T14:40:06Z",
+      "current_price": 678.76695,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
     }
   ],
-  "open": [],
   "closed": [
     {
       "id": "PAPER_ADI_2026-06-03",
@@ -13095,12 +13108,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 336,
-    "open_trades": 0,
+    "open_trades": 1,
     "wins": 154,
     "losses": 182,
     "win_rate": 45.83333333333333,
     "pnl_realized": -9.302897585711559,
-    "pnl_unrealized": 0,
+    "pnl_unrealized": 0.0,
     "equity": 397.94599630849643
   }
 }
