@@ -12151,5 +12151,64 @@
     "gain_from_open": 3.92,
     "score": 24.9,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_thin",
+    "id": "PAPER_INTRA_MAT_2026-12-07_1811",
+    "ts": "2026-12-07T19:45:06Z",
+    "ticker": "MAT",
+    "pnl_pct": 0.62,
+    "threshold_pct": 1.0,
+    "range_pos_eod": 0.705,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 7.11
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_MAT_2026-12-07_1811",
+    "ts": "2026-12-07T19:45:06Z",
+    "ticker": "MAT",
+    "exit_price": 14.614999771118164,
+    "reason": "Intraday Close (EOD, zu duenn)",
+    "pnl_pct": 0.6196224093050777
+  },
+  {
+    "event": "eod_close_thin",
+    "id": "PAPER_INTRA_BAH_2026-12-07_1901",
+    "ts": "2026-12-07T19:45:06Z",
+    "ticker": "BAH",
+    "pnl_pct": 0.35,
+    "threshold_pct": 1.0,
+    "range_pos_eod": 0.967,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 3.29
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_BAH_2026-12-07_1901",
+    "ts": "2026-12-07T19:45:06Z",
+    "ticker": "BAH",
+    "exit_price": 107.06999969482422,
+    "reason": "Intraday Close (EOD, zu duenn)",
+    "pnl_pct": 0.35146914201471363
+  },
+  {
+    "event": "eod_close_red",
+    "id": "PAPER_INTRA_BHFAP_2026-12-07_1901",
+    "ts": "2026-12-07T19:45:06Z",
+    "ticker": "BHFAP",
+    "pnl_pct": -0.02,
+    "range_pos_eod": 0.592,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 4.68
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_BHFAP_2026-12-07_1901",
+    "ts": "2026-12-07T19:45:06Z",
+    "ticker": "BHFAP",
+    "exit_price": 12.979999542236328,
+    "reason": "Intraday Close (EOD, rot)",
+    "pnl_pct": -0.01541217579518526
   }
 ]
