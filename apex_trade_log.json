@@ -12220,5 +12220,24 @@
     "gain_from_open": 3.23,
     "score": 32.0,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_below_vwap",
+    "id": "PAPER_INTRA_VRSK_2026-12-08_1906",
+    "ts": "2026-12-08T19:45:06Z",
+    "ticker": "VRSK",
+    "pnl_pct": -0.18,
+    "range_pos_eod": 0.848,
+    "above_vwap_eod": false,
+    "dist_to_day_low_pct": 4.55
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_VRSK_2026-12-08_1906",
+    "ts": "2026-12-08T19:45:06Z",
+    "ticker": "VRSK",
+    "exit_price": 208.7949981689453,
+    "reason": "Intraday Close (EOD, below VWAP)",
+    "pnl_pct": -0.17928001304332125
   }
 ]

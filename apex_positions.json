@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 296.92353003791413,
-  "last_updated": "2026-12-08T19:40:02Z",
+  "cash": 346.83389003139246,
+  "last_updated": "2026-12-08T19:45:03Z",
   "pending": [],
   "open": [
     {
@@ -30,39 +30,11 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-07T14:40:06Z",
-      "current_price": 660.6699829101562,
-      "pnl_pct": -2.6661532488939987,
-      "pnl_usd": -1.3330766244469994,
+      "current_price": 660.1799926757812,
+      "pnl_pct": -2.7383415359599788,
+      "pnl_usd": -1.3691707679799894,
       "hold_days": 1,
       "hold_trading_days": 1
-    },
-    {
-      "id": "PAPER_INTRA_VRSK_2026-12-08_1906",
-      "ticker": "VRSK",
-      "setup": "INTRADAY",
-      "source": "intraday_momentum",
-      "sector": "Industrials",
-      "signal_date": "2026-12-08",
-      "stop_initial": 202.89,
-      "target": 219.63,
-      "score": 32.0,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 3.23,
-      "entry_actual": 209.1699981689453,
-      "shares": 0.239040017391095,
-      "size_usd": 50.0,
-      "stop": 202.89,
-      "stop_set_at": "2026-12-08T19:06:55Z",
-      "high_since_entry": 209.1699981689453,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-08T19:06:55Z",
-      "status": "open",
-      "current_price": 209.10000610351562,
-      "pnl_pct": -0.03346180907510232,
-      "pnl_usd": -0.01673090453755116,
-      "hold_days": 0
     }
   ],
   "closed": [
@@ -12225,6 +12197,37 @@
       "exit_price": 12.979999542236328,
       "exit_reason": "Intraday Close (EOD, rot)",
       "closed_at": "2026-12-07T19:45:06Z"
+    },
+    {
+      "id": "PAPER_INTRA_VRSK_2026-12-08_1906",
+      "ticker": "VRSK",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Industrials",
+      "signal_date": "2026-12-08",
+      "stop_initial": 202.89,
+      "target": 219.63,
+      "score": 32.0,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 3.23,
+      "entry_actual": 209.1699981689453,
+      "shares": 0.239040017391095,
+      "size_usd": 50.0,
+      "stop": 202.89,
+      "stop_set_at": "2026-12-08T19:06:55Z",
+      "high_since_entry": 209.1699981689453,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-08T19:06:55Z",
+      "status": "closed",
+      "current_price": 209.10000610351562,
+      "pnl_pct": -0.17928001304332125,
+      "pnl_usd": -0.08964000652166063,
+      "hold_days": 0,
+      "exit_price": 208.7949981689453,
+      "exit_reason": "Intraday Close (EOD, below VWAP)",
+      "closed_at": "2026-12-08T19:45:06Z"
     }
   ],
   "expired": [
@@ -13260,13 +13263,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 340,
-    "open_trades": 2,
+    "total_trades": 341,
+    "open_trades": 1,
     "wins": 156,
-    "losses": 184,
-    "win_rate": 45.88235294117647,
-    "pnl_realized": -10.325363856293835,
-    "pnl_unrealized": -1.3498075289845506,
-    "equity": 395.57372250892956
+    "losses": 185,
+    "win_rate": 45.74780058651026,
+    "pnl_realized": -10.415003862815496,
+    "pnl_unrealized": -1.3691707679799894,
+    "equity": 395.46471926341246
   }
 }
