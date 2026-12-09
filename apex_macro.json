@@ -1,38 +1,40 @@
 {
-  "updated": "2026-12-08 06:15 UTC",
+  "updated": "2026-12-09 06:15 UTC",
   "series": {
     "vix": {
       "id": "VIXCLS",
-      "value": null,
-      "error": "HTTP Error 500: Internal Server Error"
+      "value": 23.26,
+      "date": "2026-12-07",
+      "delta": 1.59
     },
     "hy_oas": {
       "id": "BAMLH0A0HYM2",
-      "value": 3.55,
-      "date": "2026-12-04",
-      "delta": 0.07
+      "value": 3.63,
+      "date": "2026-12-07",
+      "delta": 0.08
     },
     "yield_curve": {
       "id": "T10Y2Y",
-      "value": 0.22,
-      "date": "2026-12-07",
-      "delta": 0.0
+      "value": 0.18,
+      "date": "2026-12-08",
+      "delta": -0.04
     },
     "fed_funds": {
       "id": "DFF",
       "value": 3.89,
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "delta": 0.0
     },
     "tbill_3m": {
       "id": "DTB3",
-      "value": 4.23,
-      "date": "2026-12-04",
-      "delta": 0.01
+      "value": 4.26,
+      "date": "2026-12-07",
+      "delta": 0.03
     }
   },
   "regime_macro": "ELEVATED",
   "reasons": [
-    "HY-OAS 3.55 \u2265 3.5"
+    "VIX 23.3 \u2265 20.0",
+    "HY-OAS 3.63 \u2265 3.5"
   ]
 }
