@@ -1,16 +1,15 @@
-# ApexLearn Report — 2026-12-08 19:07
+# ApexLearn Report — 2026-12-09 21:46
 
-Window: last 30 days (since 2026-11-08)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-08 06:53)
+Window: last 30 days (since 2026-11-09)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-09 05:03)
 
 **Knowledge base** — 362 lifetime trades  |  WR 43.9%  |  PF 1.185  |  Range 2026-03-17 → 2026-12-01
 
 ## 1. Window Performance
 
-- **7d**: n=1 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -7.04% | Total $-14.09
-- **14d**: n=6 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -5.48% | Total $-65.74
+- **14d**: n=5 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -5.57% | Total $-55.70
 - **30d**: n=14 | WR 7.1% | PF 0.11 | AvgW +8.25% | AvgL -5.64% | Total $-130.11
-- **90d**: n=95 | WR 35.8% | PF 0.83 | AvgW +7.83% | AvgL -5.23% | Total $-105.76
+- **90d**: n=94 | WR 36.2% | PF 0.85 | AvgW +7.83% | AvgL -5.24% | Total $-96.69
 
 ## 2. Confirmed Facts (Knowledge Base)
 
@@ -141,14 +140,16 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 - **2026-11-10** DAL    🔵 Breakout         | 🔴 L -5.63% | Stop Loss D+5 | score 122.6 PP GAP
 - **2026-11-10** BBY    🔵 Breakout         | 🔴 L -5.75% | Stop Loss D+6 | score 113.0
 
-## 10. Offene Positionen (2)
+## 10. Offene Positionen (4)
 
-_Filtered: 16 legacy, 110 expired-hold, 12 stale-no-trigger_
+_Filtered: 16 legacy, 111 expired-hold, 11 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-12-08 | D+0 | WKL.AS | 🔵 Breakout | $91.76 | $88.15 | $100.0 | 101.9 |
-| 2026-12-05 | D+3 | ULTA | 🔵 Breakout | $675.39 | $645.2 | $750 | 139.2 |
+| 2026-12-09 | D+0 | TRGP | 🔵 Breakout | $317.34 | $303.13 | $350.0 | 113.7 |
+| 2026-12-09 | D+0 | PAYC | 🔵 Breakout | $264.0 | $250.29 | $288.53 | 101.8 |
+| 2026-12-08 | D+1 | WKL.AS | 🔵 Breakout | $91.76 | $88.15 | $100.0 | 101.9 |
+| 2026-12-05 | D+4 | ULTA | 🔵 Breakout | $675.39 | $645.2 | $750 | 139.2 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
