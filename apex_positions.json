@@ -1,39 +1,10 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 344.36124828005205,
-  "last_updated": "2026-12-10T18:20:03Z",
+  "cash": 396.86334280712924,
+  "last_updated": "2026-12-10T18:25:03Z",
   "pending": [],
-  "open": [
-    {
-      "id": "PAPER_INTRA_MBX_2026-12-10_1521",
-      "ticker": "MBX",
-      "setup": "INTRADAY",
-      "source": "intraday_momentum",
-      "sector": "Healthcare",
-      "signal_date": "2026-12-10",
-      "stop_initial": 78.66,
-      "target": 85.15,
-      "score": 30.3,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 2.0,
-      "entry_actual": 81.09200286865234,
-      "shares": 0.616583611592216,
-      "size_usd": 50.0,
-      "stop": 78.66,
-      "stop_set_at": "2026-12-10T15:21:24Z",
-      "high_since_entry": 81.09200286865234,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-10T15:21:24Z",
-      "status": "open",
-      "current_price": 83.94999694824219,
-      "pnl_pct": 3.524384623005354,
-      "pnl_usd": 1.762192311502677,
-      "hold_days": 0
-    }
-  ],
+  "open": [],
   "closed": [
     {
       "id": "PAPER_ADI_2026-06-03",
@@ -12259,6 +12230,37 @@
       "exit_price": 645.2,
       "exit_reason": "Stop Loss",
       "closed_at": "2026-12-09T16:25:05Z"
+    },
+    {
+      "id": "PAPER_INTRA_MBX_2026-12-10_1521",
+      "ticker": "MBX",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Healthcare",
+      "signal_date": "2026-12-10",
+      "stop_initial": 78.66,
+      "target": 85.15,
+      "score": 30.3,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 2.0,
+      "entry_actual": 81.09200286865234,
+      "shares": 0.616583611592216,
+      "size_usd": 50.0,
+      "stop": 78.66,
+      "stop_set_at": "2026-12-10T15:21:24Z",
+      "high_since_entry": 81.09200286865234,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-10T15:21:24Z",
+      "status": "closed",
+      "current_price": 83.94999694824219,
+      "pnl_pct": 5.004189054154387,
+      "pnl_usd": 2.5020945270771935,
+      "hold_days": 0,
+      "exit_price": 85.15,
+      "exit_reason": "Intraday TP",
+      "closed_at": "2026-12-10T18:25:05Z"
     }
   ],
   "expired": [
@@ -13294,13 +13296,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 342,
-    "open_trades": 1,
-    "wins": 156,
+    "total_trades": 343,
+    "open_trades": 0,
+    "wins": 157,
     "losses": 186,
-    "win_rate": 45.614035087719294,
-    "pnl_realized": -12.887645614155916,
-    "pnl_unrealized": 1.762192311502677,
-    "equity": 396.12344059155475
+    "win_rate": 45.77259475218659,
+    "pnl_realized": -10.385551087078722,
+    "pnl_unrealized": 0,
+    "equity": 396.86334280712924
   }
 }
