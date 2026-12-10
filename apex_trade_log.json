@@ -12277,5 +12277,24 @@
     "gain_from_open": 5.58,
     "score": 31.5,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_below_vwap",
+    "id": "PAPER_INTRA_PL_2026-12-10_1901",
+    "ts": "2026-12-10T19:45:05Z",
+    "ticker": "PL",
+    "pnl_pct": -1.54,
+    "range_pos_eod": 0.546,
+    "above_vwap_eod": false,
+    "dist_to_day_low_pct": 5.54
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_PL_2026-12-10_1901",
+    "ts": "2026-12-10T19:45:05Z",
+    "ticker": "PL",
+    "exit_price": 12.484999656677246,
+    "reason": "Intraday Close (EOD, below VWAP)",
+    "pnl_pct": -1.537859966919235
   }
 ]

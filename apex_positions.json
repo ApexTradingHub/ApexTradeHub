@@ -1,39 +1,10 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 346.86334280712924,
-  "last_updated": "2026-12-10T19:40:03Z",
+  "cash": 396.09441282366964,
+  "last_updated": "2026-12-10T19:45:03Z",
   "pending": [],
-  "open": [
-    {
-      "id": "PAPER_INTRA_PL_2026-12-10_1901",
-      "ticker": "PL",
-      "setup": "INTRADAY",
-      "source": "intraday_momentum",
-      "sector": "Industrials",
-      "signal_date": "2026-12-10",
-      "stop_initial": 12.3,
-      "target": 13.31,
-      "score": 31.5,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 5.58,
-      "entry_actual": 12.680000305175781,
-      "shares": 3.94321757071179,
-      "size_usd": 50.0,
-      "stop": 12.3,
-      "stop_set_at": "2026-12-10T19:01:45Z",
-      "high_since_entry": 12.680000305175781,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-10T19:01:45Z",
-      "status": "open",
-      "current_price": 12.510000228881836,
-      "pnl_pct": -1.34069457572926,
-      "pnl_usd": -0.67034728786463,
-      "hold_days": 0
-    }
-  ],
+  "open": [],
   "closed": [
     {
       "id": "PAPER_ADI_2026-06-03",
@@ -12290,6 +12261,37 @@
       "exit_price": 85.15,
       "exit_reason": "Intraday TP",
       "closed_at": "2026-12-10T18:25:05Z"
+    },
+    {
+      "id": "PAPER_INTRA_PL_2026-12-10_1901",
+      "ticker": "PL",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Industrials",
+      "signal_date": "2026-12-10",
+      "stop_initial": 12.3,
+      "target": 13.31,
+      "score": 31.5,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 5.58,
+      "entry_actual": 12.680000305175781,
+      "shares": 3.94321757071179,
+      "size_usd": 50.0,
+      "stop": 12.3,
+      "stop_set_at": "2026-12-10T19:01:45Z",
+      "high_since_entry": 12.680000305175781,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-10T19:01:45Z",
+      "status": "closed",
+      "current_price": 12.510000228881836,
+      "pnl_pct": -1.537859966919235,
+      "pnl_usd": -0.7689299834596174,
+      "hold_days": 0,
+      "exit_price": 12.484999656677246,
+      "exit_reason": "Intraday Close (EOD, below VWAP)",
+      "closed_at": "2026-12-10T19:45:05Z"
     }
   ],
   "expired": [
@@ -13325,13 +13327,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 343,
-    "open_trades": 1,
+    "total_trades": 344,
+    "open_trades": 0,
     "wins": 157,
-    "losses": 186,
-    "win_rate": 45.77259475218659,
-    "pnl_realized": -10.385551087078722,
-    "pnl_unrealized": -0.67034728786463,
-    "equity": 396.1929955192646
+    "losses": 187,
+    "win_rate": 45.63953488372093,
+    "pnl_realized": -11.15448107053834,
+    "pnl_unrealized": 0,
+    "equity": 396.09441282366964
   }
 }
