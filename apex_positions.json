@@ -1,10 +1,39 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 396.86334280712924,
-  "last_updated": "2026-12-10T18:55:03Z",
+  "cash": 346.86334280712924,
+  "last_updated": "2026-12-10T19:00:02Z",
   "pending": [],
-  "open": [],
+  "open": [
+    {
+      "id": "PAPER_INTRA_PL_2026-12-10_1901",
+      "ticker": "PL",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Industrials",
+      "signal_date": "2026-12-10",
+      "stop_initial": 12.3,
+      "target": 13.31,
+      "score": 31.5,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 5.58,
+      "entry_actual": 12.680000305175781,
+      "shares": 3.94321757071179,
+      "size_usd": 50.0,
+      "stop": 12.3,
+      "stop_set_at": "2026-12-10T19:01:45Z",
+      "high_since_entry": 12.680000305175781,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-10T19:01:45Z",
+      "status": "open",
+      "current_price": 12.680000305175781,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
+    }
+  ],
   "closed": [
     {
       "id": "PAPER_ADI_2026-06-03",
@@ -13297,12 +13326,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 343,
-    "open_trades": 0,
+    "open_trades": 1,
     "wins": 157,
     "losses": 186,
     "win_rate": 45.77259475218659,
     "pnl_realized": -10.385551087078722,
-    "pnl_unrealized": 0,
+    "pnl_unrealized": 0.0,
     "equity": 396.86334280712924
   }
 }
