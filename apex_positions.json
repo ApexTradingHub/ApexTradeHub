@@ -1,10 +1,39 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 394.36124828005205,
-  "last_updated": "2026-12-10T15:15:03Z",
+  "cash": 344.36124828005205,
+  "last_updated": "2026-12-10T15:20:02Z",
   "pending": [],
-  "open": [],
+  "open": [
+    {
+      "id": "PAPER_INTRA_MBX_2026-12-10_1521",
+      "ticker": "MBX",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Healthcare",
+      "signal_date": "2026-12-10",
+      "stop_initial": 78.66,
+      "target": 85.15,
+      "score": 30.3,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 2.0,
+      "entry_actual": 81.09200286865234,
+      "shares": 0.616583611592216,
+      "size_usd": 50.0,
+      "stop": 78.66,
+      "stop_set_at": "2026-12-10T15:21:24Z",
+      "high_since_entry": 81.09200286865234,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-10T15:21:24Z",
+      "status": "open",
+      "current_price": 81.09200286865234,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
+    }
+  ],
   "closed": [
     {
       "id": "PAPER_ADI_2026-06-03",
@@ -13266,12 +13295,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 342,
-    "open_trades": 0,
+    "open_trades": 1,
     "wins": 156,
     "losses": 186,
     "win_rate": 45.614035087719294,
     "pnl_realized": -12.887645614155916,
-    "pnl_unrealized": 0,
+    "pnl_unrealized": 0.0,
     "equity": 394.36124828005205
   }
 }
