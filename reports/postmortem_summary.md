@@ -1,8 +1,8 @@
 # Postmortem Database — Summary
 
-_Updated: 2026-12-10T23:35:34.772226 | Total trades: 453_
+_Updated: 2026-12-11T23:57:15.495080 | Total trades: 455_
 
-**Analyse-Status**: complete=309, pending=144
+**Analyse-Status**: complete=309, pending=146
 
 ## ⚠ Daten-Qualität: complete OHNE strukturierte News
 
@@ -115,7 +115,7 @@ _Updated: 2026-12-10T23:35:34.772226 | Total trades: 453_
 | APP_2026-05-26 | BREAKOUT | 16.18% | Take Profit D+2 | 103.4 | Unknown | BREAKOUT mit dem perfekten Catalyst-Stack: Q1-2026-Beat ($1.84B Rev vs $1.78B Est), Q2-Guidance ueber Konsens ($1.92-1.95B Rev, $1.62B EBITDA), Analyst-PT-Raise-Welle (Morgan Stanley auf $720, UBS, DB, Macquarie, Wedbush, Oppenheimer, Jefferies bullish), PLUS AXON-Self-Serve-Plattform-Launch im Juni, PLUS Meta-Competition-Relief (kein non-IDFA-Bid). Score 103 + Pivot + Analyst-Flag = strong-conviction-breakout. Gewann TP D+2 trotz schwacher closing_strength 0.41 — die fundamentalen Treiber waren so dominant, dass intraday-Spike-Fade-Warnsignal irrelevant. |
 | OKTA_2026-09-14 | BREAKOUT | 16.05% | Take Profit D+7 | 147.6 | Technology | _pending_ |
 
-## Recent (30d) — Worst 5 / Best 5  (n=18)
+## Recent (30d) — Worst 5 / Best 5  (n=17)
 
 | Trade | Setup | PnL% | Exit | Score | Sektor | Tags |
 |---|---|---|---|---|---|---|
@@ -123,14 +123,14 @@ _Updated: 2026-12-10T23:35:34.772226 | Total trades: 453_
 | TSLA_2026-12-01 | BREAKOUT | -7.04% | Stop Loss D+4 | 96.7 | Consumer Cyclical | — |
 | CSGP_2026-11-26 | BREAKOUT | -6.72% | Stop Loss D+5 | 121.1 | Real Estate | — |
 | HUM_2026-11-13 | BREAKOUT | -5.89% | Stop Loss D+3 | 138.0 | Healthcare | — |
-| BBY_2026-11-10 | BREAKOUT | -5.75% | Stop Loss D+6 | 113.0 | Consumer Cyclical | — |
+| GME_2026-11-21 | BREAKOUT | -5.73% | Stop Loss D+8 | 143.1 | Consumer Cyclical | — |
 | TGT_2026-11-20 | BREAKOUT | 8.25% | Take Profit D+9 | 117.2 | Consumer Defensive | — |
-| OGN_2026-11-10 | BREAKOUT | 0.07% | Time Exit D+30 | 85.2 | Healthcare | — |
+| IAG.L_2026-11-11 | BREAKOUT | 1.24% | Time Exit D+30 | 93.5 | Industrials | — |
 | DRI_2026-12-01 | BREAKOUT | -3.81% | Stop Loss D+6 | 116.9 | Consumer Cyclical | — |
 | KHC_2026-11-26 | BREAKOUT | -4.25% | Stop Loss D+3 | 99.9 | Consumer Defensive | — |
 | HSY_2026-11-26 | BREAKOUT | -4.38% | Stop Loss D+5 | 105.5 | Consumer Defensive | — |
 
-## Pending Claude-Analyse (144)
+## Pending Claude-Analyse (146)
 
 Diese Trades warten auf Claude WebSearch-Verifikation + Lesson-Tagging:
 
@@ -154,4 +154,4 @@ Diese Trades warten auf Claude WebSearch-Verifikation + Lesson-Tagging:
 - `TROW_2026-06-26`
 - `RRC_2026-09-01`
 - `GPC_2026-08-25`
-- _(+ 124 mehr)_
+- _(+ 126 mehr)_

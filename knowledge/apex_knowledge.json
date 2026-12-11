@@ -1,13 +1,13 @@
 {
   "meta": {
-    "updated": "2026-12-10T23:35:31.558734",
-    "total_trades": 366,
+    "updated": "2026-12-11T23:57:12.920309",
+    "total_trades": 368,
     "date_range": [
       "2026-03-17",
       "2026-12-05"
     ],
-    "lifetime_wr": 0.437,
-    "lifetime_pf": 1.171
+    "lifetime_wr": 0.438,
+    "lifetime_pf": 1.166
   },
   "tickers": {
     "DVN": {
@@ -941,13 +941,13 @@
       "confidence": "LOW"
     },
     "EL": {
-      "n": 2,
+      "n": 3,
       "wins": 0,
       "wr": 0.0,
-      "avg_pnl_pct": -4.86,
-      "total_pnl_usd": -19.46,
+      "avg_pnl_pct": -5.12,
+      "total_pnl_usd": -30.77,
       "best_pnl": -4.86,
-      "worst_pnl": -4.86,
+      "worst_pnl": -5.65,
       "setups_seen": [
         "BREAKOUT"
       ],
@@ -995,11 +995,11 @@
   },
   "setups": {
     "BREAKOUT": {
-      "n": 334,
+      "n": 336,
       "wr": 0.443,
-      "pf": 1.249,
-      "avg_win_pct": 7.6,
-      "avg_loss_pct": -4.84,
+      "pf": 1.243,
+      "avg_win_pct": 7.56,
+      "avg_loss_pct": -4.85,
       "confidence": "HIGH",
       "feature_buckets": {
         "perf_120_lt_0": {
@@ -1009,15 +1009,15 @@
           "confidence": "HIGH"
         },
         "perf_120_0_25": {
-          "n": 147,
-          "wr": 0.415,
-          "lift_vs_setup_baseline": -0.028,
+          "n": 148,
+          "wr": 0.419,
+          "lift_vs_setup_baseline": -0.025,
           "confidence": "HIGH"
         },
         "perf_120_25_50": {
-          "n": 94,
-          "wr": 0.426,
-          "lift_vs_setup_baseline": -0.018,
+          "n": 95,
+          "wr": 0.421,
+          "lift_vs_setup_baseline": -0.022,
           "confidence": "HIGH"
         },
         "perf_120_50plus": {
@@ -1033,8 +1033,8 @@
           "confidence": "MED"
         },
         "rsi_60_65": {
-          "n": 141,
-          "wr": 0.454,
+          "n": 143,
+          "wr": 0.455,
           "lift_vs_setup_baseline": 0.011,
           "confidence": "HIGH"
         },
@@ -1057,9 +1057,9 @@
           "confidence": "HIGH"
         },
         "vol_1_15": {
-          "n": 205,
-          "wr": 0.424,
-          "lift_vs_setup_baseline": -0.019,
+          "n": 207,
+          "wr": 0.425,
+          "lift_vs_setup_baseline": -0.018,
           "confidence": "HIGH"
         },
         "vol_15_25": {
@@ -1071,7 +1071,7 @@
         "vol_25plus": {
           "n": 12,
           "wr": 0.667,
-          "lift_vs_setup_baseline": 0.224,
+          "lift_vs_setup_baseline": 0.223,
           "confidence": "LOW"
         }
       }
@@ -1147,32 +1147,32 @@
   },
   "catalysts": {
     "cat_pocket_pivot": {
-      "n_present": 221,
+      "n_present": 223,
       "n_absent": 145,
-      "wr_when_present": 0.434,
+      "wr_when_present": 0.435,
       "wr_when_absent": 0.441,
-      "lift": -0.007,
+      "lift": -0.006,
       "confidence": "HIGH"
     },
     "cat_vol_climax": {
       "n_present": 6,
-      "n_absent": 360,
+      "n_absent": 362,
       "wr_when_present": 0.833,
       "wr_when_absent": 0.431,
-      "lift": 0.403,
+      "lift": 0.402,
       "confidence": "LOW"
     },
     "cat_earnings_beat": {
-      "n_present": 59,
-      "n_absent": 307,
-      "wr_when_present": 0.288,
-      "wr_when_absent": 0.466,
-      "lift": -0.178,
+      "n_present": 60,
+      "n_absent": 308,
+      "wr_when_present": 0.283,
+      "wr_when_absent": 0.468,
+      "lift": -0.184,
       "confidence": "HIGH"
     },
     "cat_earnings_blackout": {
       "n_present": 8,
-      "n_absent": 358,
+      "n_absent": 360,
       "wr_when_present": 0.375,
       "wr_when_absent": 0.439,
       "lift": -0.064,
@@ -1180,7 +1180,7 @@
     },
     "inside_day": {
       "n_present": 8,
-      "n_absent": 358,
+      "n_absent": 360,
       "wr_when_present": 0.375,
       "wr_when_absent": 0.439,
       "lift": -0.064,
@@ -1188,26 +1188,26 @@
     },
     "gap_gt_2pct": {
       "n_present": 70,
-      "n_absent": 296,
+      "n_absent": 298,
       "wr_when_present": 0.5,
-      "wr_when_absent": 0.422,
-      "lift": 0.078,
+      "wr_when_absent": 0.423,
+      "lift": 0.077,
       "confidence": "HIGH"
     },
     "short_gt_15pct": {
       "n_present": 21,
-      "n_absent": 345,
+      "n_absent": 347,
       "wr_when_present": 0.429,
       "wr_when_absent": 0.438,
       "lift": -0.009,
       "confidence": "MED"
     },
     "analyst_upside_gt_15pct": {
-      "n_present": 59,
-      "n_absent": 307,
-      "wr_when_present": 0.441,
-      "wr_when_absent": 0.436,
-      "lift": 0.004,
+      "n_present": 60,
+      "n_absent": 308,
+      "wr_when_present": 0.45,
+      "wr_when_absent": 0.435,
+      "lift": 0.015,
       "confidence": "HIGH"
     }
   },
@@ -1242,13 +1242,13 @@
         "confidence": "HIGH"
       },
       "90-100": {
-        "n": 46,
-        "wr": 0.5,
+        "n": 47,
+        "wr": 0.511,
         "confidence": "HIGH"
       },
       "100-999": {
-        "n": 227,
-        "wr": 0.414,
+        "n": 228,
+        "wr": 0.412,
         "confidence": "HIGH"
       }
     },
@@ -1275,18 +1275,18 @@
   "failure_modes": {
     "quick_stop_1_3d": {
       "count": 37,
-      "pct_of_losses": 0.18,
+      "pct_of_losses": 0.179,
       "avg_pnl": -5.38,
       "by_setup": {
         "BREAKOUT": 37
       }
     },
     "slow_stop_4plus": {
-      "count": 139,
-      "pct_of_losses": 0.675,
+      "count": 140,
+      "pct_of_losses": 0.676,
       "avg_pnl": -5.46,
       "by_setup": {
-        "BREAKOUT": 127,
+        "BREAKOUT": 128,
         "STAGE_2": 3,
         "SHORT_SQUEEZE": 2,
         "VCP": 7
@@ -1294,7 +1294,7 @@
     },
     "time_exit_negative": {
       "count": 30,
-      "pct_of_losses": 0.146,
+      "pct_of_losses": 0.145,
       "avg_pnl": -2.66,
       "by_setup": {
         "BREAKOUT": 22,
@@ -1303,11 +1303,11 @@
       }
     },
     "high_score_loss_85plus": {
-      "count": 179,
-      "pct_of_losses": 0.869,
+      "count": 180,
+      "pct_of_losses": 0.87,
       "avg_pnl": -5.16,
       "by_setup": {
-        "BREAKOUT": 162,
+        "BREAKOUT": 163,
         "STAGE_2": 9,
         "SHORT_SQUEEZE": 2,
         "VCP": 6
