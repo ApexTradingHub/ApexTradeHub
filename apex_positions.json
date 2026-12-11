@@ -1,39 +1,10 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 346.09441282366964,
-  "last_updated": "2026-12-11T19:40:03Z",
+  "cash": 396.21660526415496,
+  "last_updated": "2026-12-11T19:45:03Z",
   "pending": [],
-  "open": [
-    {
-      "id": "PAPER_INTRA_VALE_2026-12-11_1901",
-      "ticker": "VALE",
-      "setup": "INTRADAY",
-      "source": "intraday_momentum",
-      "sector": "Basic Materials",
-      "signal_date": "2026-12-11",
-      "stop_initial": 9.92,
-      "target": 10.74,
-      "score": 31.9,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 2.2,
-      "entry_actual": 10.229999542236328,
-      "shares": 4.887585751452512,
-      "size_usd": 50.0,
-      "stop": 9.92,
-      "stop_set_at": "2026-12-11T19:01:59Z",
-      "high_since_entry": 10.229999542236328,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-11T19:01:59Z",
-      "status": "open",
-      "current_price": 10.239299774169922,
-      "pnl_pct": 0.09091136216767293,
-      "pnl_usd": 0.04545568108383646,
-      "hold_days": 0
-    }
-  ],
+  "open": [],
   "closed": [
     {
       "id": "PAPER_ADI_2026-06-03",
@@ -12321,6 +12292,37 @@
       "exit_price": 12.484999656677246,
       "exit_reason": "Intraday Close (EOD, below VWAP)",
       "closed_at": "2026-12-10T19:45:05Z"
+    },
+    {
+      "id": "PAPER_INTRA_VALE_2026-12-11_1901",
+      "ticker": "VALE",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Basic Materials",
+      "signal_date": "2026-12-11",
+      "stop_initial": 9.92,
+      "target": 10.74,
+      "score": 31.9,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 2.2,
+      "entry_actual": 10.229999542236328,
+      "shares": 4.887585751452512,
+      "size_usd": 50.0,
+      "stop": 9.92,
+      "stop_set_at": "2026-12-11T19:01:59Z",
+      "high_since_entry": 10.229999542236328,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-11T19:01:59Z",
+      "status": "closed",
+      "current_price": 10.239299774169922,
+      "pnl_pct": 0.2443848809706261,
+      "pnl_usd": 0.12219244048531305,
+      "hold_days": 0,
+      "exit_price": 10.255000114440918,
+      "exit_reason": "Intraday Close (EOD, zu duenn)",
+      "closed_at": "2026-12-11T19:45:07Z"
     }
   ],
   "expired": [
@@ -13356,13 +13358,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 344,
-    "open_trades": 1,
-    "wins": 157,
+    "total_trades": 345,
+    "open_trades": 0,
+    "wins": 158,
     "losses": 187,
-    "win_rate": 45.63953488372093,
-    "pnl_realized": -11.15448107053834,
-    "pnl_unrealized": 0.04545568108383646,
-    "equity": 396.1398685047535
+    "win_rate": 45.79710144927536,
+    "pnl_realized": -11.032288630053028,
+    "pnl_unrealized": 0,
+    "equity": 396.21660526415496
   }
 }

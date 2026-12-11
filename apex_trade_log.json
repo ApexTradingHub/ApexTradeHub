@@ -12306,5 +12306,25 @@
     "gain_from_open": 2.2,
     "score": 31.9,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_thin",
+    "id": "PAPER_INTRA_VALE_2026-12-11_1901",
+    "ts": "2026-12-11T19:45:07Z",
+    "ticker": "VALE",
+    "pnl_pct": 0.24,
+    "threshold_pct": 1.0,
+    "range_pos_eod": 0.98,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 2.45
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_VALE_2026-12-11_1901",
+    "ts": "2026-12-11T19:45:07Z",
+    "ticker": "VALE",
+    "exit_price": 10.255000114440918,
+    "reason": "Intraday Close (EOD, zu duenn)",
+    "pnl_pct": 0.2443848809706261
   }
 ]
