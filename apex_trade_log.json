@@ -12355,5 +12355,37 @@
     "gain_from_open": 1.78,
     "score": 20.3,
     "mode": "paper"
+  },
+  {
+    "event": "intraday_to_swing",
+    "id": "PAPER_INTRA_TRLN_2026-12-14_1501",
+    "ts": "2026-12-14T19:45:07Z",
+    "ticker": "TRLN",
+    "pnl_pct": 3.22,
+    "new_stop": 31.97,
+    "mode": "gruen->Breakeven",
+    "high_since_entry_pct": 3.44,
+    "range_pos_eod": 0.98,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 11.37
+  },
+  {
+    "event": "eod_close_red",
+    "id": "PAPER_INTRA_SPCX_2026-12-14_1501",
+    "ts": "2026-12-14T19:45:07Z",
+    "ticker": "SPCX",
+    "pnl_pct": -0.25,
+    "range_pos_eod": 0.645,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 2.26
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_SPCX_2026-12-14_1501",
+    "ts": "2026-12-14T19:45:07Z",
+    "ticker": "SPCX",
+    "exit_price": 147.0399932861328,
+    "reason": "Intraday Close (EOD, rot)",
+    "pnl_pct": -0.2510076431615142
   }
 ]
