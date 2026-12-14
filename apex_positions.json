@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 346.0911014425742,
-  "last_updated": "2026-12-14T20:20:03Z",
+  "cash": 396.0911025164646,
+  "last_updated": "2026-12-14T20:25:02Z",
   "pending": [
     {
       "id": "PAPER_PDD_2026-12-12",
@@ -22,38 +22,7 @@
       "mode": "paper"
     }
   ],
-  "open": [
-    {
-      "id": "PAPER_INTRA_TRLN_2026-12-14_1501",
-      "ticker": "TRLN",
-      "setup": "MOMENTUM",
-      "source": "intraday_momentum",
-      "sector": "Healthcare",
-      "signal_date": "2026-12-14",
-      "stop_initial": 31.01,
-      "target": 33.89,
-      "score": 30.6,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 2.47,
-      "entry_actual": 31.969999313354492,
-      "shares": 1.5639662519202502,
-      "size_usd": 50.0,
-      "stop": 31.97,
-      "stop_set_at": "2026-12-14T19:45:07Z",
-      "high_since_entry": 33.099998474121094,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-14T15:01:54Z",
-      "status": "open",
-      "current_price": 32.15999984741211,
-      "pnl_pct": 0.5943088462258749,
-      "pnl_usd": 0.29715442311293744,
-      "hold_days": 0,
-      "intraday_rescued": true,
-      "hold_trading_days": 0
-    }
-  ],
+  "open": [],
   "closed": [
     {
       "id": "PAPER_ADI_2026-06-03",
@@ -12403,6 +12372,39 @@
       "exit_price": 147.0399932861328,
       "exit_reason": "Intraday Close (EOD, rot)",
       "closed_at": "2026-12-14T19:45:07Z"
+    },
+    {
+      "id": "PAPER_INTRA_TRLN_2026-12-14_1501",
+      "ticker": "TRLN",
+      "setup": "MOMENTUM",
+      "source": "intraday_momentum",
+      "sector": "Healthcare",
+      "signal_date": "2026-12-14",
+      "stop_initial": 31.01,
+      "target": 33.89,
+      "score": 30.6,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 2.47,
+      "entry_actual": 31.969999313354492,
+      "shares": 1.5639662519202502,
+      "size_usd": 50.0,
+      "stop": 31.97,
+      "stop_set_at": "2026-12-14T19:45:07Z",
+      "high_since_entry": 33.099998474121094,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-14T15:01:54Z",
+      "status": "closed",
+      "current_price": 32.15999984741211,
+      "pnl_pct": 2.147780798946737e-06,
+      "pnl_usd": 1.0738903994733686e-06,
+      "hold_days": 0,
+      "intraday_rescued": true,
+      "hold_trading_days": 0,
+      "exit_price": 31.97,
+      "exit_reason": "Stop Loss",
+      "closed_at": "2026-12-14T20:25:05Z"
     }
   ],
   "expired": [
@@ -13438,13 +13440,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 346,
-    "open_trades": 1,
-    "wins": 158,
+    "total_trades": 347,
+    "open_trades": 0,
+    "wins": 159,
     "losses": 188,
-    "win_rate": 45.664739884393065,
-    "pnl_realized": -11.157792451633785,
-    "pnl_unrealized": 0.29715442311293744,
-    "equity": 396.38825586568714
+    "win_rate": 45.821325648414984,
+    "pnl_realized": -11.157791377743386,
+    "pnl_unrealized": 0,
+    "equity": 396.0911025164646
   }
 }
