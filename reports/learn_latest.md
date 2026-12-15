@@ -1,16 +1,15 @@
-# ApexLearn Report — 2026-12-11 23:57
+# ApexLearn Report — 2026-12-15 02:51
 
-Window: last 30 days (since 2026-11-11)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-11 10:37)
+Window: last 30 days (since 2026-11-15)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-15 01:21)
 
 **Knowledge base** — 368 lifetime trades  |  WR 43.8%  |  PF 1.166  |  Range 2026-03-17 → 2026-12-05
 
 ## 1. Window Performance
 
-- **7d**: n=1 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.47% | Total $-8.94
 - **14d**: n=4 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -5.24% | Total $-41.96
-- **30d**: n=17 | WR 11.8% | PF 0.12 | AvgW +4.75% | AvgL -5.35% | Total $-141.68
-- **90d**: n=95 | WR 35.8% | PF 0.80 | AvgW +7.51% | AvgL -5.22% | Total $-126.06
+- **30d**: n=13 | WR 7.7% | PF 0.13 | AvgW +8.25% | AvgL -5.21% | Total $-108.58
+- **90d**: n=87 | WR 34.5% | PF 0.71 | AvgW +7.01% | AvgL -5.22% | Total $-174.23
 
 ## 2. Confirmed Facts (Knowledge Base)
 
@@ -35,7 +34,7 @@ Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-11 10:
 
 | Setup | n | WR | PF | AvgWin | AvgLoss |
 |---|---|---|---|---|---|
-| 🔵 Breakout | 17 | 11.8% | 0.12 | +4.75% | -5.35% |
+| 🔵 Breakout | 13 | 7.7% | 0.13 | +8.25% | -5.21% |
 
 ## 4. Per-Setup Lifetime-Performance (Knowledge)
 
@@ -124,7 +123,7 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 | time_exit_negative | 30 | 14% | -2.66% | 🔵 Breakout:22, 🚀 Trend:7, 🔹 Bounceback:1 |
 | high_score_loss_85plus | 180 | 87% | -5.16% | 🔵 Breakout:163, 🚀 Trend:9, 🔥 Bet:2, 🔹 Bounceback:6 |
 
-## 9. Window-Trade-Detail (letzte 17)
+## 9. Window-Trade-Detail (letzte 13)
 
 - **2026-12-05** ULTA   🔵 Breakout         | 🔴 L -4.47% | Stop Loss D+3 | score 139.2 PP GAP PEAD
 - **2026-12-01** TSLA   🔵 Breakout         | 🔴 L -7.04% | Stop Loss D+4 | score 96.7 PP GAP
@@ -139,29 +138,21 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 - **2026-11-21** GME    🔵 Breakout         | 🔴 L -5.73% | Stop Loss D+8 | score 143.1 PP
 - **2026-11-20** TGT    🔵 Breakout         | 🟢 W +8.25% | Take Profit D+9 | score 117.2 PP PEAD
 - **2026-11-17** TSCO   🔵 Breakout         | 🔴 L -5.53% | Stop Loss D+13 | score 118.8 PP GAP PEAD
-- **2026-11-14** CEG    🔵 Breakout         | 🔴 L -7.42% | Stop Loss D+4 | score 73.9 PEAD
-- **2026-11-13** HUM    🔵 Breakout         | 🔴 L -5.89% | Stop Loss D+3 | score 138.0 PP PEAD
-- **2026-11-11** UCG.MI 🔵 Breakout         | 🔴 L -4.47% | Stop Loss D+7 | score 115.7 PP GAP PEAD
-- **2026-11-11** IAG.L  🔵 Breakout         | 🟢 W +1.24% | Time Exit D+30 | score 93.5 PP
 
-## 10. Offene Positionen (7)
+## 10. Offene Positionen (3)
 
-_Filtered: 16 legacy, 110 expired-hold, 7 stale-no-trigger_
+_Filtered: 16 legacy, 110 expired-hold, 13 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-12-11 | D+0 | CASY | 🔵 Breakout | $742.96 | $708.21 | $806.61 | 82.4 |
-| 2026-12-10 | D+1 | HRB | 🔵 Breakout | $52.22 | $49.24 | $57.5 | 103.8 |
-| 2026-12-10 | D+1 | ABNB | 🔵 Breakout | $190.64 | $181.85 | $207.76 | 103.2 |
-| 2026-12-10 | D+1 | VNO | 🔵 Breakout | $36.69 | $35.03 | $39.98 | 77.5 |
-| 2026-12-09 | D+2 | TRGP | 🔵 Breakout | $317.34 | $303.13 | $350.0 | 113.7 |
-| 2026-12-09 | D+2 | PAYC | 🔵 Breakout | $264.0 | $250.29 | $288.53 | 101.8 |
-| 2026-12-08 | D+3 | WKL.AS | 🔵 Breakout | $91.76 | $88.15 | $100.0 | 101.9 |
+| 2026-12-12 | D+3 | PDD | 🔵 Breakout | $91.57 | $87.05 | $100.0 | 117.2 |
+| 2026-12-12 | D+3 | TDG | 🔵 Breakout | $1289.12 | $1236.28 | $1400.0 | 84.0 |
+| 2026-12-11 | D+4 | CASY | 🔵 Breakout | $742.96 | $708.21 | $806.61 | 82.4 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
-- TOTAL WR last-30d (11.8%) vs lifetime (43.8%): 📉 worse by 32.0pp
-- 🔵 Breakout last-30d 11.8% vs lifetime 44.3%: 📉 worse by 32.5pp
+- TOTAL WR last-30d (7.7%) vs lifetime (43.8%): 📉 worse by 36.1pp
+- 🔵 Breakout last-30d 7.7% vs lifetime 44.3%: 📉 worse by 36.6pp
 
 ---
 _Report-Ende. Knowledge-File: `knowledge/apex_knowledge.json`. Diesen Output an Claude füttern für datengestützte Verbesserungen._
