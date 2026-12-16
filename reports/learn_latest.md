@@ -1,15 +1,15 @@
-# ApexLearn Report — 2026-12-15 02:51
+# ApexLearn Report — 2026-12-16 02:40
 
-Window: last 30 days (since 2026-11-15)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-15 01:21)
+Window: last 30 days (since 2026-11-16)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-15 15:06)
 
 **Knowledge base** — 368 lifetime trades  |  WR 43.8%  |  PF 1.166  |  Range 2026-03-17 → 2026-12-05
 
 ## 1. Window Performance
 
-- **14d**: n=4 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -5.24% | Total $-41.96
+- **14d**: n=1 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.47% | Total $-8.94
 - **30d**: n=13 | WR 7.7% | PF 0.13 | AvgW +8.25% | AvgL -5.21% | Total $-108.58
-- **90d**: n=87 | WR 34.5% | PF 0.71 | AvgW +7.01% | AvgL -5.22% | Total $-174.23
+- **90d**: n=85 | WR 32.9% | PF 0.68 | AvgW +7.23% | AvgL -5.22% | Total $-190.05
 
 ## 2. Confirmed Facts (Knowledge Base)
 
@@ -139,15 +139,14 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 - **2026-11-20** TGT    🔵 Breakout         | 🟢 W +8.25% | Take Profit D+9 | score 117.2 PP PEAD
 - **2026-11-17** TSCO   🔵 Breakout         | 🔴 L -5.53% | Stop Loss D+13 | score 118.8 PP GAP PEAD
 
-## 10. Offene Positionen (3)
+## 10. Offene Positionen (2)
 
-_Filtered: 16 legacy, 110 expired-hold, 13 stale-no-trigger_
+_Filtered: 16 legacy, 112 expired-hold, 12 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-12-12 | D+3 | PDD | 🔵 Breakout | $91.57 | $87.05 | $100.0 | 117.2 |
-| 2026-12-12 | D+3 | TDG | 🔵 Breakout | $1289.12 | $1236.28 | $1400.0 | 84.0 |
-| 2026-12-11 | D+4 | CASY | 🔵 Breakout | $742.96 | $708.21 | $806.61 | 82.4 |
+| 2026-12-12 | D+4 | PDD | 🔵 Breakout | $91.57 | $87.05 | $100.0 | 117.2 |
+| 2026-12-12 | D+4 | TDG | 🔵 Breakout | $1289.12 | $1236.28 | $1400.0 | 84.0 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
