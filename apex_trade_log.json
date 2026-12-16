@@ -12415,5 +12415,21 @@
     "exit_price": 30.88,
     "reason": "Intraday Stop",
     "pnl_pct": -3.015075841668502
+  },
+  {
+    "event": "expired",
+    "id": "PAPER_PDD_2026-12-12",
+    "ts": "2026-12-16T14:35:06Z",
+    "ticker": "PDD",
+    "reason": "no trigger after 4d, nicht re-validiert"
+  },
+  {
+    "event": "pending_added",
+    "id": "PAPER_HWM_2026-12-16",
+    "ts": "2026-12-16T14:35:06Z",
+    "ticker": "HWM",
+    "signal_date": "2026-12-16",
+    "score": 82.4,
+    "source": "scanner"
   }
 ]
