@@ -1,26 +1,27 @@
-# ApexLearn Report — 2026-12-16 02:40
+# ApexLearn Report — 2026-12-16 17:37
 
 Window: last 30 days (since 2026-11-16)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-15 15:06)
+Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-16 09:20)
 
-**Knowledge base** — 368 lifetime trades  |  WR 43.8%  |  PF 1.166  |  Range 2026-03-17 → 2026-12-05
+**Knowledge base** — 372 lifetime trades  |  WR 43.5%  |  PF 1.154  |  Range 2026-03-17 → 2026-12-12
 
 ## 1. Window Performance
 
-- **14d**: n=1 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.47% | Total $-8.94
-- **30d**: n=13 | WR 7.7% | PF 0.13 | AvgW +8.25% | AvgL -5.21% | Total $-108.58
-- **90d**: n=85 | WR 32.9% | PF 0.68 | AvgW +7.23% | AvgL -5.22% | Total $-190.05
+- **7d**: n=2 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.36% | Total $-17.42
+- **14d**: n=4 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.56% | Total $-36.52
+- **30d**: n=16 | WR 6.2% | PF 0.11 | AvgW +8.25% | AvgL -5.09% | Total $-136.16
+- **90d**: n=89 | WR 32.6% | PF 0.66 | AvgW +7.09% | AvgL -5.19% | Total $-211.18
 
 ## 2. Confirmed Facts (Knowledge Base)
 
 **✅ CONFIRMED (n≥30) — vertrauenswürdige Fakten:**
-- **🔵 Breakout**: lifetime WR 44% (n=336, PF 1.243)
-- **cat_earnings_beat**: -18% WR-Lift (with 28% vs without 47%, n_present=60)
+- **🔵 Breakout**: lifetime WR 44% (n=340, PF 1.227)
+- **cat_earnings_beat**: -19% WR-Lift (with 28% vs without 47%, n_present=61)
 - **gap_gt_2pct**: +8% WR-Lift (with 50% vs without 42%, n_present=70)
 
 **⚠️ TENTATIVE (n=15-30) — Trend, brauche mehr Daten:**
 - **🚀 Trend**: lifetime WR 33% (n=15, PF 0.667)
-- **🔵 Breakout × rsi_70plus**: +14% vs setup-baseline (WR 59%, n=17)
+- **🔵 Breakout × rsi_70plus**: +15% vs setup-baseline (WR 59%, n=17)
 
 **🔍 HYPOTHESIS (n<15) — nur Auffälligkeit, kein Beweis:**
 - **🔹 Bounceback**: lifetime WR 38% (n=13, PF 0.475)
@@ -34,13 +35,13 @@ Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-15 15:
 
 | Setup | n | WR | PF | AvgWin | AvgLoss |
 |---|---|---|---|---|---|
-| 🔵 Breakout | 13 | 7.7% | 0.13 | +8.25% | -5.21% |
+| 🔵 Breakout | 16 | 6.2% | 0.11 | +8.25% | -5.09% |
 
 ## 4. Per-Setup Lifetime-Performance (Knowledge)
 
 | Setup | n | WR | PF | AvgWin | AvgLoss | Confidence |
 |---|---|---|---|---|---|---|
-| 🔵 Breakout | 336 | 44.3% | 1.24 | +7.56% | -4.85% | HIGH |
+| 🔵 Breakout | 340 | 44.1% | 1.23 | +7.53% | -4.84% | HIGH |
 | 🚀 Trend | 15 | 33.3% | 0.67 | +10.21% | -7.66% | MED |
 | 🔹 Bounceback | 13 | 38.5% | 0.47 | +4.58% | -6.03% | LOW |
 
@@ -48,36 +49,36 @@ Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-15 15:
 
 | Catalyst | n_present | WR with | WR without | Lift | Confidence |
 |---|---|---|---|---|---|
-| cat_vol_climax | 6 | 83.3% | 43.1% | +40.2% | LOW |
-| cat_earnings_beat | 60 | 28.3% | 46.8% | -18.4% | HIGH |
-| gap_gt_2pct | 70 | 50.0% | 42.3% | +7.7% | HIGH |
-| cat_earnings_blackout | 8 | 37.5% | 43.9% | -6.4% | LOW |
-| inside_day | 8 | 37.5% | 43.9% | -6.4% | LOW |
-| analyst_upside_gt_15pct | 60 | 45.0% | 43.5% | +1.5% | HIGH |
-| short_gt_15pct | 21 | 42.9% | 43.8% | -0.9% | MED |
-| cat_pocket_pivot | 223 | 43.5% | 44.1% | -0.6% | HIGH |
+| cat_vol_climax | 6 | 83.3% | 42.9% | +40.4% | LOW |
+| cat_earnings_beat | 61 | 27.9% | 46.6% | -18.8% | HIGH |
+| gap_gt_2pct | 70 | 50.0% | 42.1% | +7.9% | HIGH |
+| cat_earnings_blackout | 8 | 37.5% | 43.7% | -6.2% | LOW |
+| inside_day | 8 | 37.5% | 43.7% | -6.2% | LOW |
+| analyst_upside_gt_15pct | 60 | 45.0% | 43.3% | +1.7% | HIGH |
+| short_gt_15pct | 21 | 42.9% | 43.6% | -0.7% | MED |
+| cat_pocket_pivot | 225 | 43.6% | 43.5% | 0.0% | HIGH |
 
 ## 5b. Beaten-Down-BREAKOUT (perf_120<0): Catalyst-Split
 
-perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trennt:
+perf_120<0 gesamt: WR 50.0% (n=42). Aggregat verschleiert — der Catalyst trennt:
 
 | perf_120<0 | n | WR |
 |---|---|---|
-| **MIT Catalyst** (PP/Gap≥2/Beat) | 35 | 48.6% |
+| **MIT Catalyst** (PP/Gap≥2/Beat) | 36 | 47.2% |
 | OHNE Catalyst | 6 | 66.7% |
 
-→ Catalyst-Lift bei beaten-down BREAKOUT: **-18.1%**. Lehre: perf_120<0 ist KEIN Skip-Kriterium — die Catalyst-Präsenz entscheidet (SE +13% mit Beat vs HRB/GIS/DT ohne).
+→ Catalyst-Lift bei beaten-down BREAKOUT: **-19.4%**. Lehre: perf_120<0 ist KEIN Skip-Kriterium — die Catalyst-Präsenz entscheidet (SE +13% mit Beat vs HRB/GIS/DT ohne).
 
 ## 6. Score-Gate Calibration (Lifetime — validiert Gate-Setting)
 
 **🔵 Breakout:**
 | Score-Bucket | n | actual WR | conf |
 |---|---|---|---|
-| 100-999 | 228 | 41.2% | HIGH |
+| 100-999 | 230 | 41.3% | HIGH |
 | 60-70 | 6 | 33.3% | LOW |
 | 70-80 | 20 | 40.0% | MED |
-| 80-90 | 35 | 60.0% | HIGH |
-| 90-100 | 47 | 51.1% | HIGH |
+| 80-90 | 36 | 58.3% | HIGH |
+| 90-100 | 48 | 50.0% | HIGH |
 
 **🚀 Trend:**
 | Score-Bucket | n | actual WR | conf |
@@ -118,14 +119,17 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 
 | Failure Pattern | count | % of losses | avg pnl | by setup |
 |---|---|---|---|---|
-| quick_stop_1_3d | 37 | 18% | -5.38% | 🔵 Breakout:37 |
-| slow_stop_4plus | 140 | 68% | -5.46% | 🔵 Breakout:128, 🚀 Trend:3, 🔥 Bet:2, 🔹 Bounceback:7 |
+| quick_stop_1_3d | 39 | 19% | -5.33% | 🔵 Breakout:39 |
+| slow_stop_4plus | 141 | 67% | -5.46% | 🔵 Breakout:129, 🚀 Trend:3, 🔥 Bet:2, 🔹 Bounceback:7 |
 | time_exit_negative | 30 | 14% | -2.66% | 🔵 Breakout:22, 🚀 Trend:7, 🔹 Bounceback:1 |
-| high_score_loss_85plus | 180 | 87% | -5.16% | 🔵 Breakout:163, 🚀 Trend:9, 🔥 Bet:2, 🔹 Bounceback:6 |
+| high_score_loss_85plus | 182 | 87% | -5.16% | 🔵 Breakout:165, 🚀 Trend:9, 🔥 Bet:2, 🔹 Bounceback:6 |
 
-## 9. Window-Trade-Detail (letzte 13)
+## 9. Window-Trade-Detail (letzte 16)
 
+- **2026-12-12** TDG    🔵 Breakout         | 🔴 L -4.10% | Stop Loss D+3 | score 84.0 PP
+- **2026-12-10** ABNB   🔵 Breakout         | 🔴 L -4.61% | Stop Loss D+3 | score 103.2
 - **2026-12-05** ULTA   🔵 Breakout         | 🔴 L -4.47% | Stop Loss D+3 | score 139.2 PP GAP PEAD
+- **2026-12-03** LDOS   🔵 Breakout         | 🔴 L -5.08% | Stop Loss D+9 | score 94.0 PEAD
 - **2026-12-01** TSLA   🔵 Breakout         | 🔴 L -7.04% | Stop Loss D+4 | score 96.7 PP GAP
 - **2026-12-01** DRI    🔵 Breakout         | 🔴 L -3.81% | Stop Loss D+6 | score 116.9 PP
 - **2026-12-01** EL     🔵 Breakout         | 🔴 L -5.65% | Stop Loss D+7 | score 129.5 PP PEAD
@@ -141,17 +145,17 @@ perf_120<0 gesamt: WR 51.2% (n=41). Aggregat verschleiert — der Catalyst trenn
 
 ## 10. Offene Positionen (2)
 
-_Filtered: 16 legacy, 112 expired-hold, 12 stale-no-trigger_
+_Filtered: 16 legacy, 111 expired-hold, 10 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
+| 2026-12-16 | D+0 | HWM | 🔵 Breakout | $236.78 | $224.29 | $259.4 | 82.4 |
 | 2026-12-12 | D+4 | PDD | 🔵 Breakout | $91.57 | $87.05 | $100.0 | 117.2 |
-| 2026-12-12 | D+4 | TDG | 🔵 Breakout | $1289.12 | $1236.28 | $1400.0 | 84.0 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
-- TOTAL WR last-30d (7.7%) vs lifetime (43.8%): 📉 worse by 36.1pp
-- 🔵 Breakout last-30d 7.7% vs lifetime 44.3%: 📉 worse by 36.6pp
+- TOTAL WR last-30d (6.2%) vs lifetime (43.5%): 📉 worse by 37.2pp
+- 🔵 Breakout last-30d 6.2% vs lifetime 44.1%: 📉 worse by 37.9pp
 
 ---
 _Report-Ende. Knowledge-File: `knowledge/apex_knowledge.json`. Diesen Output an Claude füttern für datengestützte Verbesserungen._
