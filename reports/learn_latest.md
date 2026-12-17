@@ -1,7 +1,7 @@
-# ApexLearn Report — 2026-12-16 17:37
+# ApexLearn Report — 2026-12-17 13:49
 
-Window: last 30 days (since 2026-11-16)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-16 09:20)
+Window: last 30 days (since 2026-11-17)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-17 01:36)
 
 **Knowledge base** — 372 lifetime trades  |  WR 43.5%  |  PF 1.154  |  Range 2026-03-17 → 2026-12-12
 
@@ -10,7 +10,7 @@ Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-16 09:
 - **7d**: n=2 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.36% | Total $-17.42
 - **14d**: n=4 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.56% | Total $-36.52
 - **30d**: n=16 | WR 6.2% | PF 0.11 | AvgW +8.25% | AvgL -5.09% | Total $-136.16
-- **90d**: n=89 | WR 32.6% | PF 0.66 | AvgW +7.09% | AvgL -5.19% | Total $-211.18
+- **90d**: n=86 | WR 32.6% | PF 0.65 | AvgW +7.03% | AvgL -5.20% | Total $-209.91
 
 ## 2. Confirmed Facts (Knowledge Base)
 
@@ -145,12 +145,12 @@ perf_120<0 gesamt: WR 50.0% (n=42). Aggregat verschleiert — der Catalyst trenn
 
 ## 10. Offene Positionen (2)
 
-_Filtered: 16 legacy, 111 expired-hold, 10 stale-no-trigger_
+_Filtered: 16 legacy, 112 expired-hold, 10 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-12-16 | D+0 | HWM | 🔵 Breakout | $236.78 | $224.29 | $259.4 | 82.4 |
-| 2026-12-12 | D+4 | PDD | 🔵 Breakout | $91.57 | $87.05 | $100.0 | 117.2 |
+| 2026-12-17 | D+0 | SHOP | 🔵 Breakout | $168.19 | $154.99 | $191.3 | 91.1 |
+| 2026-12-16 | D+1 | HWM | 🔵 Breakout | $236.78 | $224.29 | $259.4 | 82.4 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
