@@ -12469,5 +12469,25 @@
     "gain_from_open": 4.05,
     "score": 33.9,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_thin",
+    "id": "PAPER_INTRA_CCL_2026-12-18_1636",
+    "ts": "2026-12-18T19:45:06Z",
+    "ticker": "CCL",
+    "pnl_pct": 0.18,
+    "threshold_pct": 1.0,
+    "range_pos_eod": 0.791,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 4.72
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_CCL_2026-12-18_1636",
+    "ts": "2026-12-18T19:45:06Z",
+    "ticker": "CCL",
+    "exit_price": 31.375,
+    "reason": "Intraday Close (EOD, zu duenn)",
+    "pnl_pct": 0.17560761721485685
   }
 ]
