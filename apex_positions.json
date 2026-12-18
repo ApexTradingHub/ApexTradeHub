@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 344.5835645956304,
-  "last_updated": "2026-12-18T16:30:03Z",
+  "cash": 294.5835645956304,
+  "last_updated": "2026-12-18T16:35:03Z",
   "pending": [],
   "open": [
     {
@@ -30,11 +30,39 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-16T14:40:05Z",
-      "current_price": 242.05499267578125,
-      "pnl_pct": 1.7192072729440406,
-      "pnl_usd": 0.8596036364720203,
+      "current_price": 242.13999938964844,
+      "pnl_pct": 1.754929798027546,
+      "pnl_usd": 0.877464899013773,
       "hold_days": 2,
       "hold_trading_days": 2
+    },
+    {
+      "id": "PAPER_INTRA_CCL_2026-12-18_1636",
+      "ticker": "CCL",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Consumer Cyclical",
+      "signal_date": "2026-12-18",
+      "stop_initial": 30.38,
+      "target": 32.89,
+      "score": 33.9,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 4.05,
+      "entry_actual": 31.31999969482422,
+      "shares": 1.5964240257723483,
+      "size_usd": 50.0,
+      "stop": 30.38,
+      "stop_set_at": "2026-12-18T16:36:25Z",
+      "high_since_entry": 31.31999969482422,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-18T16:36:25Z",
+      "status": "open",
+      "current_price": 31.31999969482422,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
     }
   ],
   "closed": [
@@ -13523,12 +13551,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 348,
-    "open_trades": 1,
+    "open_trades": 2,
     "wins": 159,
     "losses": 189,
     "win_rate": 45.689655172413794,
     "pnl_realized": -12.665329298577637,
-    "pnl_unrealized": 0.8596036364720203,
-    "equity": 395.4431682321024
+    "pnl_unrealized": 0.877464899013773,
+    "equity": 395.46102949464415
   }
 }
