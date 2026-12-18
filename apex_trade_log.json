@@ -12449,5 +12449,15 @@
     "signal_date": "2026-12-17",
     "score": 131.7,
     "source": "scanner"
+  },
+  {
+    "event": "expired",
+    "id": "PAPER_ANET_2026-12-17",
+    "ts": "2026-12-18T14:40:06Z",
+    "ticker": "ANET",
+    "entry_signal": 206.63,
+    "cur_price": 224.3249969482422,
+    "drift_pct": 8.56,
+    "reason": "entry-drift +8.56% > 3.0% — Kurs vom Trigger weg, kein Retry"
   }
 ]
