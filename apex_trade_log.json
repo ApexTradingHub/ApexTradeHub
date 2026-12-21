@@ -12508,5 +12508,24 @@
     "gain_from_open": 1.09,
     "score": 17.4,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_below_vwap",
+    "id": "PAPER_INTRA_LEGN_2026-12-21_1531",
+    "ts": "2026-12-21T19:45:06Z",
+    "ticker": "LEGN",
+    "pnl_pct": -0.62,
+    "range_pos_eod": 0.485,
+    "above_vwap_eod": false,
+    "dist_to_day_low_pct": 2.44
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_LEGN_2026-12-21_1531",
+    "ts": "2026-12-21T19:45:06Z",
+    "ticker": "LEGN",
+    "exit_price": 19.330299377441406,
+    "reason": "Intraday Close (EOD, below VWAP)",
+    "pnl_pct": -0.615431263766987
   }
 ]

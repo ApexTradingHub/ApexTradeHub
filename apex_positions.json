@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 294.6713684042378,
-  "last_updated": "2026-12-21T19:40:03Z",
+  "cash": 344.36365277235427,
+  "last_updated": "2026-12-21T19:45:03Z",
   "pending": [
     {
       "id": "PAPER_MPWR_2026-12-19",
@@ -48,39 +48,11 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-16T14:40:05Z",
-      "current_price": 245.76499938964844,
-      "pnl_pct": 3.278270103006579,
-      "pnl_usd": 1.6391350515032894,
+      "current_price": 245.4949951171875,
+      "pnl_pct": 3.1648057193496717,
+      "pnl_usd": 1.5824028596748356,
       "hold_days": 5,
       "hold_trading_days": 3
-    },
-    {
-      "id": "PAPER_INTRA_LEGN_2026-12-21_1531",
-      "ticker": "LEGN",
-      "setup": "INTRADAY",
-      "source": "intraday_momentum",
-      "sector": "Healthcare",
-      "signal_date": "2026-12-21",
-      "stop_initial": 18.87,
-      "target": 20.42,
-      "score": 17.4,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 1.09,
-      "entry_actual": 19.450000762939453,
-      "shares": 2.5706939865663823,
-      "size_usd": 50.0,
-      "stop": 18.87,
-      "stop_set_at": "2026-12-21T15:31:39Z",
-      "high_since_entry": 19.450000762939453,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-21T15:31:39Z",
-      "status": "open",
-      "current_price": 19.405000686645508,
-      "pnl_pct": -0.23136285104774726,
-      "pnl_usd": -0.11568142552387363,
-      "hold_days": 0
     }
   ],
   "closed": [
@@ -12527,6 +12499,37 @@
       "exit_price": 31.375,
       "exit_reason": "Intraday Close (EOD, zu duenn)",
       "closed_at": "2026-12-18T19:45:06Z"
+    },
+    {
+      "id": "PAPER_INTRA_LEGN_2026-12-21_1531",
+      "ticker": "LEGN",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Healthcare",
+      "signal_date": "2026-12-21",
+      "stop_initial": 18.87,
+      "target": 20.42,
+      "score": 17.4,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 1.09,
+      "entry_actual": 19.450000762939453,
+      "shares": 2.5706939865663823,
+      "size_usd": 50.0,
+      "stop": 18.87,
+      "stop_set_at": "2026-12-21T15:31:39Z",
+      "high_since_entry": 19.450000762939453,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-21T15:31:39Z",
+      "status": "closed",
+      "current_price": 19.405000686645508,
+      "pnl_pct": -0.615431263766987,
+      "pnl_usd": -0.3077156318834935,
+      "hold_days": 0,
+      "exit_price": 19.330299377441406,
+      "exit_reason": "Intraday Close (EOD, below VWAP)",
+      "closed_at": "2026-12-21T19:45:06Z"
     }
   ],
   "expired": [
@@ -13599,13 +13602,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 349,
-    "open_trades": 2,
+    "total_trades": 350,
+    "open_trades": 1,
     "wins": 160,
-    "losses": 189,
-    "win_rate": 45.845272206303726,
-    "pnl_realized": -12.577525489970208,
-    "pnl_unrealized": 1.5234536259794158,
-    "equity": 396.1948220302172
+    "losses": 190,
+    "win_rate": 45.714285714285715,
+    "pnl_realized": -12.885241121853701,
+    "pnl_unrealized": 1.5824028596748356,
+    "equity": 395.94605563202913
   }
 }
