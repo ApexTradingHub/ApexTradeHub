@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 294.36365277235427,
-  "last_updated": "2026-12-22T15:05:03Z",
+  "cash": 244.36365277235427,
+  "last_updated": "2026-12-22T15:10:03Z",
   "pending": [
     {
       "id": "PAPER_MPWR_2026-12-19",
@@ -48,9 +48,9 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-16T14:40:05Z",
-      "current_price": 244.22999572753906,
-      "pnl_pct": 2.633212738377164,
-      "pnl_usd": 1.316606369188582,
+      "current_price": 243.55999755859375,
+      "pnl_pct": 2.3516581963036343,
+      "pnl_usd": 1.1758290981518171,
       "hold_days": 6,
       "hold_trading_days": 4
     },
@@ -79,11 +79,39 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-22T14:35:06Z",
-      "current_price": 33.66999816894531,
-      "pnl_pct": 0.0074201201316273155,
-      "pnl_usd": 0.0037100600658136577,
+      "current_price": 33.75,
+      "pnl_pct": 0.2450434395188331,
+      "pnl_usd": 0.12252171975941656,
       "hold_days": 0,
       "hold_trading_days": 0
+    },
+    {
+      "id": "PAPER_INTRA_XE_2026-12-22_1511",
+      "ticker": "XE",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Industrials",
+      "signal_date": "2026-12-22",
+      "stop_initial": 9.89,
+      "target": 10.71,
+      "score": 25.6,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 1.09,
+      "entry_actual": 10.199999809265137,
+      "shares": 4.901960875977926,
+      "size_usd": 50.0,
+      "stop": 9.89,
+      "stop_set_at": "2026-12-22T15:11:24Z",
+      "high_since_entry": 10.199999809265137,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-22T15:11:24Z",
+      "status": "open",
+      "current_price": 10.199999809265137,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "hold_days": 0
     }
   ],
   "closed": [
@@ -13634,12 +13662,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 350,
-    "open_trades": 2,
+    "open_trades": 3,
     "wins": 160,
     "losses": 190,
     "win_rate": 45.714285714285715,
     "pnl_realized": -12.885241121853701,
-    "pnl_unrealized": 1.3203164292543959,
-    "equity": 395.68396920160865
+    "pnl_unrealized": 1.2983508179112337,
+    "equity": 395.6620035902655
   }
 }
