@@ -2,7 +2,7 @@
   "mode": "paper",
   "capital_initial": 400.0,
   "cash": 344.36365277235427,
-  "last_updated": "2026-12-22T14:25:03Z",
+  "last_updated": "2026-12-22T14:30:04Z",
   "pending": [
     {
       "id": "PAPER_MPWR_2026-12-19",
@@ -18,6 +18,23 @@
       "rr": 1.75,
       "upside_pct": 15.9,
       "added_at": "2026-12-21T14:30:07Z",
+      "status": "pending",
+      "mode": "paper"
+    },
+    {
+      "id": "PAPER_CPRT_2026-12-22",
+      "ticker": "CPRT",
+      "setup": "BREAKOUT",
+      "source": "scanner",
+      "sector": "Industrials",
+      "signal_date": "2026-12-22",
+      "entry": 33.5,
+      "stop_initial": 31.84,
+      "target": 37.0,
+      "score": 88.1,
+      "rr": 2.12,
+      "upside_pct": 10.5,
+      "added_at": "2026-12-22T14:30:08Z",
       "status": "pending",
       "mode": "paper"
     }
