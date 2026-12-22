@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 194.36365277235427,
-  "last_updated": "2026-12-22T15:40:02Z",
+  "cash": 144.36365277235427,
+  "last_updated": "2026-12-22T15:45:02Z",
   "pending": [
     {
       "id": "PAPER_MPWR_2026-12-19",
@@ -48,9 +48,9 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-16T14:40:05Z",
-      "current_price": 243.60000610351562,
-      "pnl_pct": 2.3684710594824083,
-      "pnl_usd": 1.1842355297412042,
+      "current_price": 243.71499633789062,
+      "pnl_pct": 2.4167936136072146,
+      "pnl_usd": 1.2083968068036073,
       "hold_days": 6,
       "hold_trading_days": 4
     },
@@ -79,9 +79,9 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-22T14:35:06Z",
-      "current_price": 33.96500015258789,
-      "pnl_pct": 0.8836419472425746,
-      "pnl_usd": 0.4418209736212873,
+      "current_price": 33.85499954223633,
+      "pnl_pct": 0.5569155483369163,
+      "pnl_usd": 0.2784577741684581,
       "hold_days": 0,
       "hold_trading_days": 0
     },
@@ -108,9 +108,9 @@
       "ladder_step": 0,
       "opened_at": "2026-12-22T15:11:24Z",
       "status": "open",
-      "current_price": 10.109999656677246,
-      "pnl_pct": -0.8823544536357666,
-      "pnl_usd": -0.4411772268178833,
+      "current_price": 10.079999923706055,
+      "pnl_pct": -1.176469488264897,
+      "pnl_usd": -0.5882347441324485,
       "hold_days": 0
     },
     {
@@ -136,9 +136,37 @@
       "ladder_step": 0,
       "opened_at": "2026-12-22T15:26:23Z",
       "status": "open",
-      "current_price": 13.744999885559082,
-      "pnl_pct": -0.7222851537812721,
-      "pnl_usd": -0.36114257689063606,
+      "current_price": 13.725000381469727,
+      "pnl_pct": -0.8667380516044907,
+      "pnl_usd": -0.43336902580224534,
+      "hold_days": 0
+    },
+    {
+      "id": "PAPER_INTRA_HSAI_2026-12-22_1546",
+      "ticker": "HSAI",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Consumer Cyclical",
+      "signal_date": "2026-12-22",
+      "stop_initial": 17.06,
+      "target": 18.46,
+      "score": 37.6,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 5.05,
+      "entry_actual": 17.584999084472656,
+      "shares": 2.8433325335882107,
+      "size_usd": 50.0,
+      "stop": 17.06,
+      "stop_set_at": "2026-12-22T15:46:26Z",
+      "high_since_entry": 17.584999084472656,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-22T15:46:26Z",
+      "status": "open",
+      "current_price": 17.584999084472656,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
       "hold_days": 0
     }
   ],
@@ -13690,12 +13718,12 @@
     "trading_mode": "paper",
     "etoro_env": "demo",
     "total_trades": 350,
-    "open_trades": 4,
+    "open_trades": 5,
     "wins": 160,
     "losses": 190,
     "win_rate": 45.714285714285715,
     "pnl_realized": -12.885241121853701,
-    "pnl_unrealized": 0.8237366996539721,
-    "equity": 395.18738947200825
+    "pnl_unrealized": 0.46525081103737165,
+    "equity": 394.8289035833916
   }
 }
