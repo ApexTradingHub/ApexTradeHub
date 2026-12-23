@@ -1,7 +1,7 @@
-# ApexLearn Report — 2026-12-22 14:39
+# ApexLearn Report — 2026-12-23 14:25
 
-Window: last 30 days (since 2026-11-22)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-22 02:23)
+Window: last 30 days (since 2026-11-23)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-23 00:45)
 
 **Knowledge base** — 372 lifetime trades  |  WR 43.5%  |  PF 1.154  |  Range 2026-03-17 → 2026-12-12
 
@@ -9,7 +9,7 @@ Market: BEARISH — SPY=WEAK | QQQ=WEAK | Market=BEARISH (updated 2026-12-22 02:
 
 - **14d**: n=2 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.36% | Total $-17.42
 - **30d**: n=13 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -5.00% | Total $-130.13
-- **90d**: n=79 | WR 32.9% | PF 0.66 | AvgW +6.73% | AvgL -5.04% | Total $-184.21
+- **90d**: n=77 | WR 31.2% | PF 0.58 | AvgW +6.50% | AvgL -5.04% | Total $-222.32
 
 ## 2. Confirmed Facts (Knowledge Base)
 
@@ -139,20 +139,29 @@ perf_120<0 gesamt: WR 50.0% (n=42). Aggregat verschleiert — der Catalyst trenn
 - **2026-11-26** MAS    🔵 Breakout         | 🔴 L -4.47% | Stop Loss D+9 | score 122.7 PEAD
 - **2026-11-24** PDD    🔵 Breakout         | 🔴 L -5.02% | Stop Loss D+7 | score 108.2 PP GAP PEAD
 
-## 10. Offene Positionen (8)
+## 10. Offene Positionen (17)
 
 _Filtered: 16 legacy, 113 expired-hold, 14 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-12-22 | D+0 | GM | 🔵 Breakout | $86.54 | $81.78 | $95.0 | 118.3 |
-| 2026-12-22 | D+0 | HII | 🔵 Breakout | $318.02 | $304.3 | $345.8 | 105.2 |
-| 2026-12-22 | D+0 | CPRT | 🔵 Breakout | $33.5 | $31.84 | $37.0 | 88.1 |
-| 2026-12-19 | D+3 | CCL | 🔵 Breakout | $30.58 | $28.91 | $34.0 | 147.5 |
-| 2026-12-19 | D+3 | CVNA | 🔵 Breakout | $79.66 | $74.63 | $90.0 | 119.8 |
-| 2026-12-19 | D+3 | MPWR | 🔵 Breakout | $1547.73 | $1406.89 | $1794.4 | 114.6 |
-| 2026-12-19 | D+3 | DG | 🔵 Breakout | $142.28 | $135.68 | $155.0 | 94.5 |
-| 2026-12-19 | D+3 | BCO | 🔥 Bet | $129.93 | $121.43 | $149.42 | 79.1 |
+| 2026-12-23 | D+0 | CLF | 🔵 Breakout | $12.69 | $11.62 | $14.58 | 137.6 |
+| 2026-12-23 | D+0 | NTAP | 🔵 Breakout | $201.47 | $187.56 | $225.0 | 129.0 |
+| 2026-12-23 | D+0 | FOXA | 🔵 Breakout | $72.38 | $69.23 | $79.47 | 118.3 |
+| 2026-12-23 | D+0 | SHOP | 🔵 Breakout | $174.67 | $161.42 | $200.0 | 112.7 |
+| 2026-12-23 | D+0 | UHS | 🔵 Breakout | $193.71 | $185.34 | $210.0 | 103.9 |
+| 2026-12-23 | D+0 | AMZN | 🔵 Breakout | $270.74 | $258.93 | $295.0 | 103.3 |
+| 2026-12-23 | D+0 | META | 🔵 Breakout | $737.35 | $700.5 | $800.0 | 102.3 |
+| 2026-12-23 | D+0 | IRM | 🔵 Breakout | $113.68 | $108.61 | $123.22 | 81.1 |
+| 2026-12-23 | D+0 | SLG | 🔵 Breakout | $51.59 | $48.93 | $56.33 | 73.5 |
+| 2026-12-22 | D+1 | GM | 🔵 Breakout | $86.54 | $81.78 | $95.0 | 118.3 |
+| 2026-12-22 | D+1 | HII | 🔵 Breakout | $318.02 | $304.3 | $345.8 | 105.2 |
+| 2026-12-22 | D+1 | CPRT | 🔵 Breakout | $33.5 | $31.84 | $37.0 | 88.1 |
+| 2026-12-19 | D+4 | CCL | 🔵 Breakout | $30.58 | $28.91 | $34.0 | 147.5 |
+| 2026-12-19 | D+4 | CVNA | 🔵 Breakout | $79.66 | $74.63 | $90.0 | 119.8 |
+| 2026-12-19 | D+4 | MPWR | 🔵 Breakout | $1547.73 | $1406.89 | $1794.4 | 114.6 |
+| 2026-12-19 | D+4 | DG | 🔵 Breakout | $142.28 | $135.68 | $155.0 | 94.5 |
+| 2026-12-19 | D+4 | BCO | 🔥 Bet | $129.93 | $121.43 | $149.42 | 79.1 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
