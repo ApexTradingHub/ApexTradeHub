@@ -2,8 +2,43 @@
   "mode": "paper",
   "capital_initial": 400.0,
   "cash": 190.94724407528292,
-  "last_updated": "2026-12-24T14:25:02Z",
-  "pending": [],
+  "last_updated": "2026-12-24T14:30:04Z",
+  "pending": [
+    {
+      "id": "PAPER_HPE_2026-12-24",
+      "ticker": "HPE",
+      "setup": "BREAKOUT",
+      "source": "scanner",
+      "sector": "Technology",
+      "signal_date": "2026-12-24",
+      "entry": 49.17,
+      "stop_initial": 44.96,
+      "target": 57.5,
+      "score": 110.0,
+      "rr": 1.98,
+      "upside_pct": 16.9,
+      "added_at": "2026-12-24T14:30:10Z",
+      "status": "pending",
+      "mode": "paper"
+    },
+    {
+      "id": "PAPER_DT_2026-12-24",
+      "ticker": "DT",
+      "setup": "BREAKOUT",
+      "source": "scanner",
+      "sector": "Technology",
+      "signal_date": "2026-12-24",
+      "entry": 52.41,
+      "stop_initial": 49.5,
+      "target": 57.5,
+      "score": 93.4,
+      "rr": 1.74,
+      "upside_pct": 9.7,
+      "added_at": "2026-12-24T14:30:10Z",
+      "status": "pending",
+      "mode": "paper"
+    }
+  ],
   "open": [
     {
       "id": "PAPER_HWM_2026-12-16",
@@ -26,7 +61,7 @@
       "size_usd": 50.0,
       "stop": 242.72317799999996,
       "stop_set_at": "2026-12-23T17:15:06Z",
-      "high_since_entry": 248.1649932861328,
+      "high_since_entry": 248.165,
       "trailing_active": true,
       "ladder_step": 1,
       "opened_at": "2026-12-16T14:40:05Z",
@@ -58,7 +93,7 @@
       "size_usd": 50.0,
       "stop": 31.84,
       "stop_set_at": "2026-12-22T14:35:06Z",
-      "high_since_entry": 34.064998626708984,
+      "high_since_entry": 34.065,
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-22T14:35:06Z",
@@ -124,9 +159,9 @@
       "trailing_active": false,
       "ladder_step": 0,
       "opened_at": "2026-12-23T14:45:07Z",
-      "current_price": 115.05999755859375,
-      "pnl_pct": 1.213931701789007,
-      "pnl_usd": 0.6069658508945035,
+      "current_price": 114.91999816894531,
+      "pnl_pct": 1.0907795293326052,
+      "pnl_usd": 0.5453897646663026,
       "hold_days": 0,
       "hold_trading_days": 1
     }
@@ -13795,7 +13830,7 @@
     "losses": 193,
     "win_rate": 45.3257790368272,
     "pnl_realized": -16.301649818925064,
-    "pnl_unrealized": 3.1366523581365335,
-    "equity": 394.08389643341945
+    "pnl_unrealized": 3.0750762719083324,
+    "equity": 394.0223203471913
   }
 }
