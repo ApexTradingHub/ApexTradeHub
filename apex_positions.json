@@ -1,8 +1,8 @@
 {
   "mode": "paper",
   "capital_initial": 400.0,
-  "cash": 43.46165153626612,
-  "last_updated": "2026-12-24T19:40:03Z",
+  "cash": 93.76287577602697,
+  "last_updated": "2026-12-24T19:45:02Z",
   "pending": [],
   "open": [
     {
@@ -191,34 +191,6 @@
       "pnl_usd": 0.11671101556263799,
       "hold_days": 0,
       "hold_trading_days": 0
-    },
-    {
-      "id": "PAPER_INTRA_GNRC_2026-12-24_1756",
-      "ticker": "GNRC",
-      "setup": "INTRADAY",
-      "source": "intraday_momentum",
-      "sector": "Industrials",
-      "signal_date": "2026-12-24",
-      "stop_initial": 231.85,
-      "target": 250.98,
-      "score": 33.0,
-      "rr": 1.67,
-      "upside_pct": 5.0,
-      "gain_from_open": 4.45,
-      "entry_actual": 239.02499389648438,
-      "shares": 0.20918314518043132,
-      "size_usd": 50.0,
-      "stop": 231.85,
-      "stop_set_at": "2026-12-24T17:56:52Z",
-      "high_since_entry": 239.02499389648438,
-      "trailing_active": false,
-      "ladder_step": 0,
-      "opened_at": "2026-12-24T17:56:52Z",
-      "status": "open",
-      "current_price": 240.46499633789062,
-      "pnl_pct": 0.6024484795217183,
-      "pnl_usd": 0.30122423976085916,
-      "hold_days": 0
     }
   ],
   "closed": [
@@ -12820,6 +12792,37 @@
       "exit_price": 5.85,
       "exit_reason": "Intraday TP",
       "closed_at": "2026-12-24T16:05:08Z"
+    },
+    {
+      "id": "PAPER_INTRA_GNRC_2026-12-24_1756",
+      "ticker": "GNRC",
+      "setup": "INTRADAY",
+      "source": "intraday_momentum",
+      "sector": "Industrials",
+      "signal_date": "2026-12-24",
+      "stop_initial": 231.85,
+      "target": 250.98,
+      "score": 33.0,
+      "rr": 1.67,
+      "upside_pct": 5.0,
+      "gain_from_open": 4.45,
+      "entry_actual": 239.02499389648438,
+      "shares": 0.20918314518043132,
+      "size_usd": 50.0,
+      "stop": 231.85,
+      "stop_set_at": "2026-12-24T17:56:52Z",
+      "high_since_entry": 239.02499389648438,
+      "trailing_active": false,
+      "ladder_step": 0,
+      "opened_at": "2026-12-24T17:56:52Z",
+      "status": "closed",
+      "current_price": 240.46499633789062,
+      "pnl_pct": 0.6024484795217183,
+      "pnl_usd": 0.30122423976085916,
+      "hold_days": 0,
+      "exit_price": 240.46499633789062,
+      "exit_reason": "Intraday Close (EOD, zu duenn)",
+      "closed_at": "2026-12-24T19:45:07Z"
     }
   ],
   "expired": [
@@ -13910,13 +13913,13 @@
   "stats": {
     "trading_mode": "paper",
     "etoro_env": "demo",
-    "total_trades": 354,
-    "open_trades": 7,
-    "wins": 161,
+    "total_trades": 355,
+    "open_trades": 6,
+    "wins": 162,
     "losses": 193,
-    "win_rate": 45.48022598870056,
-    "pnl_realized": -13.787242357941876,
-    "pnl_unrealized": 6.853586660434565,
+    "win_rate": 45.63380281690141,
+    "pnl_realized": -13.486018118181017,
+    "pnl_unrealized": 6.552362420673705,
     "equity": 400.3152381967007
   }
 }

@@ -12730,5 +12730,25 @@
     "gain_from_open": 4.45,
     "score": 33.0,
     "mode": "paper"
+  },
+  {
+    "event": "eod_close_thin",
+    "id": "PAPER_INTRA_GNRC_2026-12-24_1756",
+    "ts": "2026-12-24T19:45:07Z",
+    "ticker": "GNRC",
+    "pnl_pct": 0.6,
+    "threshold_pct": 1.0,
+    "range_pos_eod": 0.891,
+    "above_vwap_eod": true,
+    "dist_to_day_low_pct": 5.14
+  },
+  {
+    "event": "close",
+    "id": "PAPER_INTRA_GNRC_2026-12-24_1756",
+    "ts": "2026-12-24T19:45:07Z",
+    "ticker": "GNRC",
+    "exit_price": 240.46499633789062,
+    "reason": "Intraday Close (EOD, zu duenn)",
+    "pnl_pct": 0.6024484795217183
   }
 ]
