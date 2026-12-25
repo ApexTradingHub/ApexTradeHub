@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-24 06:15 UTC",
+  "updated": "2026-12-25 06:15 UTC",
   "series": {
     "vix": {
       "id": "VIXCLS",
-      "value": 17.35,
-      "date": "2026-12-22",
-      "delta": 0.35
+      "value": 15.68,
+      "date": "2026-12-23",
+      "delta": -1.67
     },
     "hy_oas": {
       "id": "BAMLH0A0HYM2",
-      "value": 3.58,
-      "date": "2026-12-22",
-      "delta": 0.01
+      "value": 3.55,
+      "date": "2026-12-23",
+      "delta": -0.03
     },
     "yield_curve": {
       "id": "T10Y2Y",
-      "value": 0.17,
-      "date": "2026-12-23",
-      "delta": 0.0
+      "value": 0.19,
+      "date": "2026-12-24",
+      "delta": 0.02
     },
     "fed_funds": {
       "id": "DFF",
@@ -34,6 +34,6 @@
   },
   "regime_macro": "ELEVATED",
   "reasons": [
-    "HY-OAS 3.58 \u2265 3.5"
+    "HY-OAS 3.55 \u2265 3.5"
   ]
 }
