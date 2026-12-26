@@ -1,0 +1,45 @@
+name: ApexScan 2
+
+on:
+  schedule:
+    # Morgens nach dem US-Handelstag: Kurse und Quartalszahlen sind vollstaendig, und selbst
+    # stundenlange GitHub-Verzoegerung bleibt vor der US-Eroeffnung. Der zweite Termin ist
+    # Reserve; ist der Tag schon verarbeitet, macht er nichts.
+    - cron: '17 3 * * 2-6'
+    - cron: '23 8 * * 2-6'
+  workflow_dispatch:
+
+concurrency:
+  group: apex-scan2
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance lxml pandas requests
+      - run: python -m unittest test_apex_scan2
+      - name: Scan
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python apex_scan2.py
+      - name: Status sichern
+        run: |
+          git config user.name "ApexScan Bot"
+          git config user.email "bot@apexscan.com"
+          git add apex_scan2_state.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Scan2 $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull origin master --rebase && git push && exit 0
+            sleep $((i * 4))
+          done
+          exit 1

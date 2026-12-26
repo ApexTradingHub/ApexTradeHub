@@ -20,9 +20,7 @@ jobs:
           python-version: '3.11'
       - run: pip install yfinance lxml pandas requests pytz tqdm matplotlib
       - name: ApexScan
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        # Telegram seit ApexScan 2 bewusst ohne Token: alter Scanner laeuft nur noch still mit
         run: python ApexScan.py
       - name: Push
         run: |

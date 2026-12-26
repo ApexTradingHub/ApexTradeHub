@@ -1,0 +1,44 @@
+# ApexScan 2 - Entscheidung und Messwerte (26.12.2026)
+
+**Status: Papier-Test. Die Latte fuer echtes Geld ist NICHT erreicht.**
+
+## Warum neu
+Alle 428 zuordenbaren BREAKOUT-Signale seit Maerz, Kauf naechste Eroeffnung, netto 0.15 % je Seite:
+- Stop/Ziel wie bisher: Ø -0.77 % je Trade. Zufaellige Aktien am selben Tag: -0.20 %. Rang: Perzentil 4.
+- Nur 21 Tage halten: -1.60 % gegen +0.45 % beim Zufall. Perzentil 0.
+- Score gegen Ergebnis: Rangkorrelation -0.16. Hoeherer Score = eher schlechter.
+- Der Tracker rechnet zu gut: er bucht den Ausloesekurs auch, wenn die Aktie darueber eroeffnet.
+  Gleiche Signale: +0.41 % nach Tracker-Regel, -0.79 % mit erreichbaren Kursen und Kosten.
+
+## Was getestet wurde (S&P 500 + 400, Mitgliedschaft je Stichtag, 2013-2026)
+| Ansatz | Ergebnis |
+|---|---|
+| 8 Kurs-/Volumenmerkmale einzeln | kein verlaesslicher Mehrertrag |
+| Lernmodell ueber alle Merkmale (walk-forward) | -0.03 % / 20 Tage, nichts |
+| 8 von 10 Tagen in der Spitzengruppe (Persistenz) | keine Verbesserung |
+| Ruecksetzer im Aufwaertstrend | nichts |
+| Momentum Top 20 monatlich | 12.3-18.4 % p.a. je nach Stichtag, SPY ~14 %; Rueckgang -42 bis -53 % |
+| Quartalszahlen + Reaktion + 3 Tage (**gewaehlt**) | siehe unten |
+
+## Der gewaehlte Ansatz
+2073 Signale, 20 Tage halten: Ø +1.31 % netto, 58 % im Plus. Gegen SPY im selben Fenster ~+0.15 %.
+- Depot mit 20 Plaetzen: 6.8 % p.a. bei 40 % investiert; Zufallsdepots Median 4.6 %, Perzentil 96
+  (2013-19: 96, 2020-26: 88). Die Latte war 97.5.
+- Freies Geld im Index: 15.7 % p.a. gegen SPY 14.5 %, aber Rueckgang -41 % statt -34 %; Alpha t = 0.7.
+- 2023, 2024 und 2026 schlechter als SPY (2026: -0.6 % je Trade).
+- Die 3 Beobachtungstage verbessern den Einzeltrade nicht messbar; im Depot war der Rueckgang kleiner (-33 statt -42 %).
+- Stops schaden: -8 % kostet 0.5 % je Trade, das alte Schema (-4.8/+9) 0.9 %. Daher nur Notbremse -20 %.
+- Schwelle: im Test "oberstes Fuenftel", im Code fest 0.20 % vom Kurs (nachtraeglich gewaehlt, fast gleiches Ergebnis).
+
+## Einschraenkungen
+Zahlen-Historie nur fuer 829 von 1095 Titeln (Yahoo-Sperre beim Abruf). Aeltere, spaeter verschwundene Aktien
+fehlen teilweise. Yahoo koennte alte Schaetzungen nachtraeglich geaendert haben.
+
+## Abbruchregel (vorab festgelegt)
+Nach 60 abgeschlossenen Trades (gut ein halbes Jahr): im Schnitt schlechter als SPY -1.0 % -> abschalten.
+Ein kleiner echter Vorteil laesst sich mit 60 Trades nicht beweisen, nur ein klarer Fehlschlag erkennen.
+
+## Live seit 26.12.2026 (Papier)
+Der Paper-Trader kauft die Signale mit $50 je Trade, hat aber nur 7 Plaetze, die er mit Intraday und Momentum teilt.
+Er wird deshalb nicht jedes Signal kaufen. **Massgeblich fuer die Abbruchregel ist die Bilanz in
+`apex_scan2_state.json`** (alle Signale, Kauf Eroeffnung, ohne Kosten), nicht das Trader-Konto.

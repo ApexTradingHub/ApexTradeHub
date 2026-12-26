@@ -1,0 +1,309 @@
+"""
+ApexScan 2 - Quartalszahlen-Scanner mit Beobachtungsphase (PAPIER-TEST).
+
+Regel (vor dem Test festgelegt, 2013-2026 geprueft, siehe SCANNER_V2.md):
+  Tag 0   Quartalszahlen. EPS-Ueberraschung >= 0.20 % des Kurses UND die Aktie schlaegt den
+          SPY am ersten Handelstag nach der Meldung um >= 2 Prozentpunkte -> Beobachtungsliste.
+  Tag 3   Schluss immer noch >= Schluss von Tag 0 -> Kaufsignal, sonst gestrichen.
+  Tag 4   Kauf zur Eroeffnung. Verkauf zum Schluss des 20. Handelstags, Notbremse -20 %.
+  Hoechstens 20 Positionen gleichzeitig, Rang = Hoehe der Ueberraschung.
+
+Jeder Lauf verarbeitet alle seit dem letzten Lauf FERTIGEN Handelstage. Ein ausgefallener,
+verspaeteter oder doppelter GitHub-Lauf aendert das Ergebnis deshalb nicht.
+"""
+import argparse
+import html
+import json
+import os
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+DIR = Path(__file__).parent
+UNIVERSE_FILE = DIR / "sp900_tickers.txt"
+STATE_FILE = DIR / "apex_scan2_state.json"
+NY = ZoneInfo("America/New_York")
+
+MIN_SURPRISE = 0.20      # (EPS - Schaetzung) in % des Kurses vor der Meldung
+MIN_REACTION = 2.0       # Prozentpunkte besser als SPY am Reaktionstag
+MIN_VOL_RATIO = 1.3      # nur Vorfilter gegen unnoetige Abfragen (behaelt 95 % der Faelle)
+WATCH_DAYS = 3
+HOLD_DAYS = 20
+STOP_PCT = 20.0
+MAX_OPEN = 20
+MAX_CATCHUP = 15         # so viele verpasste Handelstage werden nachgeholt
+
+
+# ---------------------------------------------------------------- Daten
+def load_universe():
+    lines = UNIVERSE_FILE.read_text(encoding="utf-8").splitlines()
+    return [x.strip() for x in lines if x.strip() and not x.startswith("#")]
+
+
+def drop_unfinished(df, now=None):
+    """Laufende US-Sitzung abschneiden: nur fertige Tageskerzen zaehlen."""
+    now = now or datetime.now(NY)
+    if len(df) and df.index[-1].date() == now.date() and now.hour * 60 + now.minute < 16 * 60 + 20:
+        return df.iloc[:-1]
+    return df
+
+
+def load_prices(tickers, period="6mo"):
+    """-> dict mit Open/High/Low/Close/Volume als Tabellen (Tag x Aktie)."""
+    import yfinance as yf
+    parts = []
+    todo = ["SPY"] + [t for t in tickers if t != "SPY"]
+    for i in range(0, len(todo), 100):
+        d = yf.download(todo[i:i + 100], period=period, auto_adjust=True, progress=False, threads=True)
+        if d is not None and not d.empty:
+            parts.append(d)
+    if not parts:
+        raise RuntimeError("Keine Kursdaten von Yahoo erhalten")
+    d = pd.concat(parts, axis=1)
+    d.index = pd.to_datetime(d.index).tz_localize(None).normalize()
+    d = drop_unfinished(d.sort_index())
+    d = d[d["Close"]["SPY"].notna()]          # nur echte US-Handelstage
+    return {k: d[k] for k in ("Open", "High", "Low", "Close", "Volume")}
+
+
+def fetch_reports(ticker):
+    """Letzte Quartalsmeldungen: Liste (Zeit New York, Schaetzung, Ergebnis). None = Abruf gescheitert."""
+    import yfinance as yf
+    for attempt in range(3):
+        try:
+            d = yf.Ticker(ticker).get_earnings_dates(limit=8)
+            if d is not None and not d.empty:
+                return [(ts.tz_convert(NY).tz_localize(None), r["EPS Estimate"], r["Reported EPS"])
+                        for ts, r in d.iterrows()]
+        except Exception:
+            pass
+        time.sleep(2 * (attempt + 1))
+    return None
+
+
+# ---------------------------------------------------------------- Regeln
+def reaction_candidates(px, k):
+    """Aktien, die an Tag k den SPY um MIN_REACTION schlagen, bei erhoehtem Umsatz. {ticker: Reaktion}"""
+    c, v = px["Close"], px["Volume"]
+    rel = (c.iloc[k] / c.iloc[k - 1] - 1) * 100
+    rel = rel - rel["SPY"]
+    vr = v.iloc[k] / v.iloc[k - 20:k].mean()
+    ok = (rel >= MIN_REACTION) & (vr >= MIN_VOL_RATIO)
+    return {t: float(rel[t]) for t in rel.index[ok] if t != "SPY"}
+
+
+def surprise_for_day(reports, days, k, prev_close):
+    """EPS-Ueberraschung in % des Kurses fuer die Meldung, deren erster Handelstag Tag k ist.
+    -> Zahl | "offen" (Meldung bekannt, Ergebnis noch nicht eingetragen) | None (keine Meldung)."""
+    for ts, est, eps in reports:
+        side = "right" if ts.hour >= 15 else "left"      # nach Boersenschluss -> naechster Tag
+        if days.searchsorted(ts.normalize(), side=side) != k:
+            continue
+        if pd.isna(eps) or pd.isna(est):
+            return "offen"
+        return float((eps - est) / prev_close * 100)
+    return None
+
+
+def position_status(px, pos, k):
+    """Ergebnis einer Position bis Tag k, immer aus den aktuellen (split-bereinigten) Kursen."""
+    days = px["Close"].index
+    e = days.get_loc(pd.Timestamp(pos["entry_date"]))
+    t = pos["ticker"]
+    o, l, c, spy = px["Open"][t], px["Low"][t], px["Close"][t].ffill(), px["Close"]["SPY"]
+    entry = float(o.iloc[e])
+    if not np.isfinite(entry):
+        return None
+    stop = entry * (1 - STOP_PCT / 100)
+    last = min(k, e + HOLD_DAYS - 1)
+    reason, x, price = None, last, float(c.iloc[last])
+    for i in range(e, last + 1):
+        if np.isfinite(l.iloc[i]) and l.iloc[i] <= stop:
+            reason, x, price = "Notbremse", i, float(min(stop, o.iloc[i]))
+            break
+    if reason is None and last == e + HOLD_DAYS - 1:
+        reason = "Zeit"
+    spy_ret = float(spy.iloc[x] / px["Open"]["SPY"].iloc[e] - 1) * 100
+    return {"entry": round(entry, 2), "price": round(price, 2), "ret": round((price / entry - 1) * 100, 2),
+            "spy": round(spy_ret, 2), "day": x - e + 1, "exit_date": str(days[x].date()), "reason": reason}
+
+
+def new_state():
+    return {"last_bar": None, "watch": [], "open": [], "closed": []}
+
+
+def step(state, px, k, get_reports, health):
+    """Verarbeitet genau einen fertigen Handelstag k. Gibt die Ereignisse des Tages zurueck."""
+    days, c = px["Close"].index, px["Close"]
+    today = str(days[k].date())
+    ev = {"date": today, "signals": [], "exits": [], "added": [], "dropped": []}
+
+    # 1. Gestern gemeldete Signale: Kauf zur heutigen Eroeffnung
+    for p in list(state["open"]):
+        if p["entry_date"] is None:
+            if np.isfinite(px["Open"][p["ticker"]].iloc[k]):
+                p["entry_date"] = today
+            else:
+                state["open"].remove(p)               # vom Handel ausgesetzt o.ae.
+    # 2. Verkaeufe
+    for p in list(state["open"]):
+        s = position_status(px, p, k)
+        if s is None:
+            continue
+        p.update(s)
+        if s["reason"]:
+            state["open"].remove(p)
+            state["closed"].append(p)
+            ev["exits"].append(p)
+    # 3. Neue Reaktionen auf Zahlen
+    held = {p["ticker"] for p in state["open"]} | {w["ticker"] for w in state["watch"]}
+    for t, rel in reaction_candidates(px, k).items():
+        if t not in held:
+            state["watch"].append({"ticker": t, "day0": today, "reaction": round(rel, 2),
+                                   "surprise": None, "status": "offen"})
+    # 4. Zahlen nachschlagen (offene Eintraege werden bis Tag 3 erneut versucht)
+    for w in list(state["watch"]):
+        if w["status"] != "offen":
+            continue
+        k0 = days.get_loc(pd.Timestamp(w["day0"]))
+        rep = get_reports(w["ticker"])
+        health["fetches"] += 1
+        if rep is None:
+            health["failed"] += 1
+            continue
+        s = surprise_for_day(rep, days, k0, float(c[w["ticker"]].iloc[k0 - 1]))
+        if s == "offen":
+            continue
+        if s is None or s < MIN_SURPRISE:
+            state["watch"].remove(w)
+        else:
+            w.update(surprise=round(s, 3), status="beobachtet")
+            ev["added"].append(w)
+    # 5. Tag 3: bestaetigt oder gestrichen
+    ready = []
+    for w in list(state["watch"]):
+        k0 = days.get_loc(pd.Timestamp(w["day0"]))
+        if k - k0 < WATCH_DAYS:
+            continue
+        state["watch"].remove(w)
+        now, then = c[w["ticker"]].iloc[k], c[w["ticker"]].iloc[k0]
+        if w["status"] == "beobachtet":
+            (ready if now >= then else ev["dropped"]).append(w)
+    for w in sorted(ready, key=lambda w: -w["surprise"]):
+        if len(state["open"]) >= MAX_OPEN:
+            break
+        p = {"ticker": w["ticker"], "signal_date": today, "day0": w["day0"], "surprise": w["surprise"],
+             "reaction": w["reaction"], "signal_close": round(float(c[w["ticker"]].iloc[k]), 2), "entry_date": None}
+        state["open"].append(p)
+        ev["signals"].append(p)
+    state["last_bar"] = today
+    return ev
+
+
+# ---------------------------------------------------------------- Meldung
+def de(iso):
+    return f"{iso[8:10]}.{iso[5:7]}."
+
+
+def summary(closed):
+    if not closed:
+        return "Bilanz: noch kein abgeschlossener Trade"
+    r = np.array([p["ret"] for p in closed])
+    d = r - np.array([p["spy"] for p in closed])
+    return (f"Bilanz: {len(r)} Trades, {100 * (r > 0).mean():.0f} % im Plus, Ø {r.mean():+.2f} %, "
+            f"gegen SPY {d.mean():+.2f} %")
+
+
+def build_message(events, state, health, macro="", late=False, friday=False):
+    """Leer-String = nichts zu melden (an den meisten Tagen gewollt)."""
+    sig = events[-1]["signals"] if events else []
+    old = [p for e in events[:-1] for p in e["signals"]]     # aus nachgeholten Tagen
+    exits = [p for e in events for p in e["exits"]]
+    broken = health["fetches"] >= 5 and health["failed"] > health["fetches"] / 2
+    if not (sig or old or exits or broken or friday):
+        return ""
+    out = [f"<b>ApexScan 2</b> · Papier-Test · Schluss {de(state['last_bar'])}"]
+    if macro:
+        out.append(macro)
+    if broken:
+        out.append(f"⚠️ Quartalszahlen-Abruf gestoert ({health['failed']}/{health['fetches']}), Signale koennen fehlen")
+    if sig:
+        out.append("\n🟢 <b>Kaufen zur naechsten Eroeffnung</b>" + (" (Eroeffnung schon vorbei!)" if late else ""))
+        for p in sig:
+            out.append(f"<b>{html.escape(p['ticker'])}</b> ${p['signal_close']:.2f} · Zahlen {de(p['day0'])}, "
+                       f"Ueberraschung {p['surprise']:.2f} % vom Kurs, Reaktion {p['reaction']:+.1f} % gg. SPY, 3 Tage gehalten\n"
+                       f"   Verkauf nach {HOLD_DAYS} Handelstagen, Notbremse -{STOP_PCT:.0f} %")
+    if old:
+        out.append("\nNachgeholt (Lauf war ausgefallen): " + ", ".join(html.escape(p["ticker"]) for p in old))
+    if exits:
+        out.append("\n🔴 <b>Verkauft</b>")
+        for p in exits:
+            out.append(f"{html.escape(p['ticker'])} {p['ret']:+.1f} % (SPY {p['spy']:+.1f} %) · {p['reason']}, Tag {p['day']}")
+    w = [x for x in state["watch"] if x["status"] == "beobachtet"]
+    if w:
+        out.append("\n👀 Beobachtet: " + ", ".join(f"{html.escape(x['ticker'])} (seit {de(x['day0'])})" for x in w))
+    out.append(f"\nOffen: {len(state['open'])}/{MAX_OPEN} · {summary(state['closed'])}")
+    return "\n".join(out)
+
+
+def send_telegram(text):
+    import requests
+    token, chat = os.environ.get("TELEGRAM_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+    if not (token and chat):
+        print("Telegram nicht konfiguriert - Meldung nur hier im Log.")
+        return
+    r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
+                      data={"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"})
+    print("Telegram:", "gesendet" if r.ok else f"FEHLER {r.status_code}")     # nie URL/Token loggen
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="nichts speichern, nichts senden")
+    a = ap.parse_args(argv)
+    state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else new_state()
+    px = load_prices(load_universe())
+    days = px["Close"].index
+    cover = px["Close"].iloc[-1].notna().mean()
+    print(f"Kurse bis {days[-1].date()}, {px['Close'].shape[1]} Aktien, Abdeckung {cover:.0%}")
+    if cover < 0.8:
+        sys.exit("Abbruch: zu viele Kurse fehlen, Tag wird beim naechsten Lauf nachgeholt")
+    # Erststart: nur die Beobachtungsphase zurueckrechnen, keine alten Signale erfinden
+    start = days.searchsorted(pd.Timestamp(state["last_bar"]), side="right") if state["last_bar"] else len(days) - WATCH_DAYS
+    if len(days) - start > MAX_CATCHUP:
+        sys.exit(f"Abbruch: {len(days) - start} Handelstage Luecke - Status bitte pruefen")
+    if start >= len(days):
+        print("Kein neuer fertiger Handelstag - nichts zu tun.")
+        return
+    cache, health = {}, {"fetches": 0, "failed": 0}
+
+    def reports(t):
+        if t not in cache:
+            cache[t] = fetch_reports(t)
+        return cache[t]
+
+    events = [step(state, px, k, reports, health) for k in range(start, len(days))]
+    print(f"Tage verarbeitet: {[e['date'] for e in events]}, Abfragen {health}")
+    try:
+        from apex_macro import macro_telegram_line
+        macro = macro_telegram_line()
+    except Exception:
+        macro = ""
+    now = datetime.now(NY)
+    late = now.date() > days[-1].date() and now.weekday() < 5 and now.hour * 60 + now.minute >= 570
+    text = build_message(events, state, health, macro, late, friday=days[-1].weekday() == 4)
+    print(text or "Keine Meldung noetig.")
+    if a.dry_run:
+        return
+    STATE_FILE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
+    if text:
+        send_telegram(text)
+
+
+if __name__ == "__main__":
+    main()

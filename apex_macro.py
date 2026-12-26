@@ -172,28 +172,57 @@ def render_human(snap: dict) -> str:
     return "\n".join(lines)
 
 
-def macro_telegram_line(snap: dict | None = None) -> str:
-    """1-Zeilen-Header fuer Telegram. Gibt leer-String zurueck wenn keine Daten."""
+def fetch_fresh_vix() -> dict | None:
+    """Letzter FERTIGER VIX-Schlusskurs (yfinance). FRED liefert VIXCLS erst am naechsten
+    Morgen; der Scan zeigte dadurch bis 2026-12 regelmaessig den Wert von vor zwei
+    Handelstagen. Rueckgabe wie eine FRED-Serie, None bei Ausfall."""
+    try:
+        from datetime import timedelta
+        from zoneinfo import ZoneInfo
+        import yfinance as yf
+        c = yf.Ticker("^VIX").history(period="10d", auto_adjust=False)["Close"].dropna()
+        now_ny = datetime.now(ZoneInfo("America/New_York"))
+        # Laufende Sitzung nicht als Schlusskurs ausgeben (VIX-Schluss 16:15 ET)
+        if len(c) and c.index[-1].date() == now_ny.date() and now_ny.hour * 60 + now_ny.minute < 16 * 60 + 20:
+            c = c.iloc[:-1]
+        if len(c) < 2 or now_ny.date() - c.index[-1].date() > timedelta(days=6):
+            return None
+        return {"id": "^VIX", "value": round(float(c.iloc[-1]), 2),
+                "date": c.index[-1].date().isoformat(),
+                "delta": round(float(c.iloc[-1] - c.iloc[-2]), 2)}
+    except Exception:
+        return None
+
+
+def _short_date(iso: str | None) -> str:
+    return f"{iso[8:10]}.{iso[5:7]}." if iso else "?"
+
+
+def macro_telegram_line(snap: dict | None = None, fresh_vix: dict | None = None) -> str:
+    """1-Zeilen-Header fuer Telegram. Jeder Wert traegt sein Datum. Leer-String ohne Daten.
+
+    Ohne `snap` wird apex_macro.json gelesen und der VIX frisch nachgezogen; das Regime wird
+    dann aus dem frischen VIX neu bestimmt (sonst passte das Label nicht zur Zahl)."""
     if snap is None:
-        if not OUT_FILE.exists():
-            return ""
         try:
             snap = json.loads(OUT_FILE.read_text(encoding="utf-8"))
         except Exception:
-            return ""
-    regime = snap.get("regime_macro", "UNKNOWN")
-    icon, label = REGIME_LABELS.get(regime, REGIME_LABELS["UNKNOWN"])
+            snap = {"series": {}}
+        fresh_vix = fresh_vix or fetch_fresh_vix()
     vix = snap.get("series", {}).get("vix", {})
     hy = snap.get("series", {}).get("hy_oas", {})
-    vix_val = vix.get("value")
-    vix_delta = vix.get("delta")
-    hy_val = hy.get("value")
+    if fresh_vix and (not vix.get("date") or fresh_vix["date"] >= vix["date"]):
+        vix = fresh_vix
+    if vix.get("value") is None and hy.get("value") is None:
+        return ""
+    regime, _ = classify_regime(vix.get("value"), hy.get("value"))
+    icon, label = REGIME_LABELS.get(regime, REGIME_LABELS["UNKNOWN"])
     parts = [f"{icon} Macro: <b>{label}</b>"]
-    if vix_val is not None:
-        d = f" ({vix_delta:+.1f})" if vix_delta is not None else ""
-        parts.append(f"VIX {vix_val}{d}")
-    if hy_val is not None:
-        parts.append(f"HY {hy_val}")
+    if vix.get("value") is not None:
+        d = f" ({vix['delta']:+.1f})" if vix.get("delta") is not None else ""
+        parts.append(f"VIX {vix['value']:.1f}{d} [{_short_date(vix.get('date'))}]")
+    if hy.get("value") is not None:
+        parts.append(f"HY {hy['value']:.2f} % [{_short_date(hy.get('date'))}]")
     return " · ".join(parts)
 
 

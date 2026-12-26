@@ -90,6 +90,17 @@ EVENT_MIN_GAP        = 2.0    # cat_gap_pct in Prozent
 # blockiert Slot wochenlang). Schnelle ~5%-Spruenge sind das Momentum-Filler-Job.
 ALLOWED_SETUPS  = {"BREAKOUT"}
 
+# === APEXSCAN 2 (2026-12-26) — ersetzt die BREAKOUT-Signale als Kaufquelle ===
+# Alte BREAKOUTs waren live schlechter als Zufallskaeufe (-0.77% gegen -0.20% je Trade) und
+# der Ereignis-Filter hat sein Abbruchkriterium erreicht. Messwerte: SCANNER_V2.md.
+# Bestehende BREAKOUT-Positionen laufen nach ihren alten Regeln aus.
+# Rollback: LEGACY_SCANNER_ENABLED = True, SCAN2_ENABLED = False.
+LEGACY_SCANNER_ENABLED = False
+SCAN2_ENABLED          = True
+SCAN2_HOLD_SESSIONS    = 20      # Verkauf kurz vor Schluss des 20. Handelstags (Kauftag = 1)
+SCAN2_STOP_PCT         = 0.20    # nur Notbremse: engere Stops kosten im Test Ertrag
+SCAN2_MAX_AGE_DAYS     = 4       # Kalendertage; deckt lange Wochenenden ab
+
 # Telegram-aequivalentes Gate (mirrors ApexScan.py)
 TG_MIN_RR       = 1.5
 TG_MIN_UPSIDE   = 8.0
@@ -313,6 +324,7 @@ TRADE_LOG_FILE = SCRIPT_DIR / "apex_trade_log.json"
 ETORO_LOG_FILE = SCRIPT_DIR / "apex_etoro_events.json"   # separater Stream (2026-07-06)
 OVERRIDES_FILE = SCRIPT_DIR / "apex_manual_overrides.json"   # Phase 2: User/Claude-Overrides
 MOMENTUM_CACHE = SCRIPT_DIR / "apex_momentum_cache.json"     # Momentum-Filler (Tages-Cache)
+SCAN2_FILE     = SCRIPT_DIR / "apex_scan2_state.json"         # Signale von apex_scan2.py
 US_TICKERS     = SCRIPT_DIR / "us_tickers.txt"
 
 # Momentum-Filler (2026-06-12) — fuellt Slots wenn Scanner-Signale nicht reichen
@@ -1462,7 +1474,7 @@ def select_intraday_plays(state: dict, dry_run: bool = False) -> list:
 # ---------------------------------------------------------------------------
 def select_new_signals(state: dict, signals: list) -> list:
     """Return list of new pending entries to add (Top-1 BREAKOUT per scan-day)."""
-    if not signals:
+    if not signals or not LEGACY_SCANNER_ENABLED:
         return []
 
     # Freshness gate: nur Signale jünger als MAX_TRIGGER_DAYS aufnehmen
@@ -1585,6 +1597,82 @@ def select_new_signals(state: dict, signals: list) -> list:
             "mode": TRADING_MODE,
         })
     return new_pending
+
+
+# ---------------------------------------------------------------------------
+# ApexScan 2: Quartalszahlen-Signale
+# ---------------------------------------------------------------------------
+def _ny_now() -> datetime:
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("America/New_York"))
+
+
+def fresh_scan2_signals(state: dict) -> list:
+    """Signale des letzten Scans, die noch nicht gekauft wurden (staerkste Ueberraschung zuerst).
+    Nur der neueste Scan-Tag zaehlt: ein Signal gilt fuer die naechste Sitzung und verfaellt dann."""
+    if not SCAN2_ENABLED:
+        return []
+    data = load_json(SCAN2_FILE) or {}
+    last = data.get("last_bar")
+    try:
+        age = (_ny_now().date() - date.fromisoformat(last)).days
+    except (TypeError, ValueError):
+        return []
+    if not 1 <= age <= SCAN2_MAX_AGE_DAYS:
+        return []
+    seen = {(p.get("ticker"), p.get("signal_date")) for b in ("pending", "open", "closed", "expired")
+            for p in state.get(b, [])}
+    busy = {p["ticker"] for b in ("open", "pending") for p in state.get(b, [])}
+    out = [s for s in data.get("open", [])
+           if s.get("signal_date") == last and s.get("entry_date") is None
+           and s["ticker"] not in busy and (s["ticker"], last) not in seen]
+    return sorted(out, key=lambda s: -f(s.get("surprise")))
+
+
+def open_scan2_positions(state: dict, dry_run: bool = False) -> list:
+    """Kauft frische ApexScan-2-Signale direkt zum aktuellen Kurs (1. Lauf nach der Eroeffnung)."""
+    sigs = fresh_scan2_signals(state)
+    if not sigs:
+        return []
+    prices = batch_prices([s["ticker"] for s in sigs])
+    events = []
+    for s in sigs:
+        tk, cur = s["ticker"], prices.get(s["ticker"])
+        if len(state["open"]) >= MAX_POSITIONS or state["cash"] < POSITION_SIZE:
+            log(f"  scan2: {tk} nicht gekauft — kein freier Platz oder kein Geld")
+            continue
+        if not cur or cur <= 0:
+            log(f"  scan2: {tk} ohne Kurs, naechster Lauf versucht es erneut")
+            continue
+        pend = {
+            "id": f"PAPER_S2_{tk}_{s['signal_date']}", "ticker": tk, "setup": "EARNINGS",
+            "source": "scan2", "sector": _sector_for(tk), "signal_date": s["signal_date"],
+            "entry": cur, "stop_initial": round(cur * (1 - SCAN2_STOP_PCT), 2),
+            "target": 0.0,                       # kein Kursziel, Verkauf nach Zeit
+            "score": 0.0, "rr": 0.0, "upside_pct": 0.0,
+            "surprise": s.get("surprise"), "reaction": s.get("reaction"), "sessions": [],
+        }
+        if not dry_run and not open_position(state, pend, cur):
+            continue
+        events.append({"event": "open", "id": pend["id"], "ts": now_iso(), "ticker": tk,
+                       "entry_signal": cur, "entry_actual": cur, "mode": TRADING_MODE, "source": "scan2"})
+        log(f"  SCAN2 OPEN: {tk} @ ${cur:.2f} (Ueberraschung {f(s.get('surprise')):.2f}% vom Kurs)")
+    return events
+
+
+def scan2_exit_reason(p: dict, stop_hit: bool, market_open: bool, now_ny: datetime) -> str | None:
+    """Zaehlt echte Handelstage mit (Feiertage zaehlen so nicht) und nennt den Verkaufsgrund."""
+    if market_open:
+        d = now_ny.date().isoformat()
+        if d not in p.setdefault("sessions", []):
+            p["sessions"].append(d)
+    if stop_hit:
+        return "Stop Loss (Notbremse)"
+    n = len(p.get("sessions", []))
+    if market_open and (n > SCAN2_HOLD_SESSIONS or
+                        (n == SCAN2_HOLD_SESSIONS and now_ny.hour * 60 + now_ny.minute >= 15 * 60 + 45)):
+        return "Time Exit"
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -2186,6 +2274,31 @@ def update_open_positions(state: dict, dry_run: bool = False, allow_stagnation: 
             still_open.append(p)
             continue
 
+        # === ApexScan 2: nur Notbremse und Zeit — KEIN Ziel, KEIN Trailing, KEINE Stagnation ===
+        if p.get("source") == "scan2":
+            reason = scan2_exit_reason(p, _stop_hit(p["stop"]), market_open, _ny_now())
+            p["hold_trading_days"] = len(p.get("sessions", []))
+            try:
+                p["hold_days"] = (datetime.now(timezone.utc) -
+                                  datetime.fromisoformat(p["opened_at"].replace("Z", "+00:00"))).days
+            except Exception:
+                pass
+            p["high_since_entry"] = max(p.get("high_since_entry") or entry, high or cur)
+            p["current_price"] = cur
+            p["pnl_pct"] = (cur - entry) / entry * 100
+            p["pnl_usd"] = p["size_usd"] * p["pnl_pct"] / 100
+            if not reason:
+                still_open.append(p)
+                continue
+            # Notbremse: bei Kursluecke unter den Stop zaehlt der echte, schlechtere Kurs
+            px = min(cur, p["stop"]) if reason.startswith("Stop") else cur
+            if not dry_run:
+                close_position(state, p, px, reason)
+            events.append({"event": "close", "id": p["id"], "ts": now_iso(), "ticker": p["ticker"],
+                           "exit_price": px, "reason": reason, "pnl_pct": (px - entry) / entry * 100})
+            log(f"  CLOSE: {p['ticker']} @ ${px:.2f} ({reason}, {(px - entry) / entry * 100:+.2f}%)")
+            continue
+
         # Update high-since-entry (use today's high if available)
         if high is not None and high > p.get("high_since_entry", entry):
             p["high_since_entry"] = high
@@ -2763,8 +2876,9 @@ def run_trader(dry_run: bool = False):
     _sig_preview = load_json(SIGNALS_FILE) or []
     _fresh = select_new_signals(state, _sig_preview)
     _mom = load_momentum_candidates()
-    replacement_available = bool(_fresh) or bool(_mom)
-    log(f"replacement-check: fresh-scanner={len(_fresh)} momentum={len(_mom)} "
+    _s2 = fresh_scan2_signals(state)
+    replacement_available = bool(_fresh) or bool(_mom) or bool(_s2)
+    log(f"replacement-check: scan2={len(_s2)} fresh-scanner={len(_fresh)} momentum={len(_mom)} "
         f"-> Stagnation {'erlaubt' if replacement_available else 'GESPERRT (Pipeline leer, halten)'}")
 
     # 1. Update open positions (TP/SL/trailing/time-exit)
@@ -2790,8 +2904,13 @@ def run_trader(dry_run: bool = False):
         events2 = trigger_pending(state, dry_run=dry_run)
         all_events.extend(events2)
 
-    # 3a. Scanner-Signale (Prioritaet): BREAKOUT + STAGE_2 aus apex_signals.json
+    # 3. ApexScan 2 (hoechste Prioritaet): direkter Kauf nach der Eroeffnung
     if market_open:
+        log("step 3: scan2 signals")
+        all_events.extend(open_scan2_positions(state, dry_run=dry_run))
+
+    # 3a. Alte Scanner-Signale (BREAKOUT) — aus, solange LEGACY_SCANNER_ENABLED = False
+    if market_open and LEGACY_SCANNER_ENABLED:
         log("step 3a: select scanner signals")
         signals = load_json(SIGNALS_FILE) or []
         new_pending = select_new_signals(state, signals)
