@@ -746,6 +746,26 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
   </div>
 </div>
 
+<!-- TODAY'S SIGNALS -->
+<div class="card mb10 anim-6">
+  <div class="card-header">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <span class="card-title">Signale und Beobachtung</span>
+  </div>
+  <div id="todaySignals">
+    <div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Keine Signale heute</span></div>
+  </div>
+</div>
+
+<!-- QUARTALSZAHLEN-KALENDER -->
+<div class="card mb10 anim-6">
+  <div class="card-header">
+    <div class="card-accent" style="background:var(--orange)"></div>
+    <span class="card-title">Wer berichtet als Nächstes</span>
+  </div>
+  <div id="earnCal"><div class="empty-state"><span>Lädt…</span></div></div>
+</div>
+
 <!-- EQUITY CHART -->
 <div class="card mb14 anim-3">
   <div class="card-header">
@@ -770,17 +790,6 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
     <span class="card-title">Vergleich: Signale gegen SPY im selben Zeitraum</span>
   </div>
   <div id="compareStats"></div>
-</div>
-
-<!-- TODAY'S SIGNALS -->
-<div class="card mb10 anim-6">
-  <div class="card-header">
-    <div class="card-accent" style="background:var(--blue)"></div>
-    <span class="card-title">Signale und Beobachtung</span>
-  </div>
-  <div id="todaySignals">
-    <div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Keine Signale heute</span></div>
-  </div>
 </div>
 
 <!-- TRADE LOG -->
@@ -1091,6 +1100,7 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
 <script>
 /* ── CONFIG ── */
 const S2F = 'apex_scan2_state.json';     // ApexScan 2 (Neustart 26.12.2026); Altes liegt in archive/
+const ECF = 'apex_earnings_calendar.json'; // Termine der naechsten Quartalszahlen, nur Anzeige
 const MF  = 'apex_market.json';
 const PF  = 'apex_positions.json';
 const TLF = 'apex_trade_log.json';       // Trader-Activity-Journal
@@ -1379,6 +1389,31 @@ function renderToday() {
       <td class="table-mono">${(+p.surprise || 0).toFixed(2)} % vom Kurs</td><td class="table-pos">${fmtPct(p.reaction)}</td><td class="table-mono">${v}</td></tr>`).join('') + '</tbody></table></div>';
 }
 
+/* ── QUARTALSZAHLEN-KALENDER ── */
+function renderCalendar(cal) {
+  const el = document.getElementById('earnCal');
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const note = t => `<div style="padding:10px 4px;color:var(--muted2);font-size:12px;line-height:1.5">${t}</div>`;
+  const nyDay = n => new Date(Date.now() + n * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const de = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+  const items = ((cal && cal.items) || []).filter(x => x.date >= nyDay(0));
+  if (!items.length) { el.innerHTML = note('Gerade keine Termine verfügbar.'); return; }
+  const row = x => `<tr><td><div class="ticker-name">${esc(x.t)}</div></td><td>${esc(x.name)}</td>
+    <td>${x.time === 'vor' ? 'vor Börsenstart' : x.time === 'nach' ? 'nach Börsenschluss' : 'offen'}</td></tr>`;
+  const table = r => `<div class="signal-table-wrap"><table class="signal-table" style="table-layout:fixed"><colgroup><col style="width:22%"><col><col style="width:32%"></colgroup><tbody>${r.map(row).join('')}</tbody></table></div>`;
+  const more = (label, inner, open) => `<details ${open ? 'open' : ''} style="margin:6px 0"><summary style="cursor:pointer;color:var(--blue);font-size:12px;padding:6px 4px">${label}</summary>${inner}</details>`;
+  const TOP = 10;
+  const days = list => [...new Set(list.map(x => x.date))].map(d => {
+    const r = list.filter(x => x.date === d);
+    return `<div style="margin:14px 4px 6px;font-weight:600">${de(d)} <span style="color:var(--muted2);font-weight:400">· ${r.length} ${r.length === 1 ? 'Firma' : 'Firmen'}</span></div>` +
+      table(r.slice(0, TOP)) + (r.length > TOP ? more(`${r.length - TOP} weitere anzeigen`, table(r.slice(TOP))) : '');
+  }).join('');
+  const cut = nyDay(7), soon = items.filter(x => x.date <= cut), later = items.filter(x => x.date > cut);
+  el.innerHTML = (soon.length ? days(soon) : note('In den nächsten 7 Tagen berichtet keine unserer Aktien.')) +
+    (later.length ? more(`Danach bis ${cal.until.slice(8, 10)}.${cal.until.slice(5, 7)}.: ${later.length} ${later.length === 1 ? 'Firma' : 'Firmen'}`, days(later), !soon.length) : '') +
+    note(`Nur Aktien, die der Scanner prüft, die größten zuerst. Termine können sich verschieben. Stand ${cal.updated.split('-').reverse().join('.')}, Quelle Yahoo.`);
+}
+
 /* ── TRADE LOG ── */
 function renderLog(r) {
   const el = document.getElementById('tradeLog');
@@ -1643,7 +1678,7 @@ function renderHistory() {
 async function loadData(silent = false) {
   const upd = document.getElementById('lastUpdate');
   if (!silent) upd.textContent = 'Lädt…';
-  const [st2, mkt, pState, tlog, elog] = await Promise.all([fetchJ(S2F), fetchJ(MF), fetchJ(PF), fetchJ(TLF), fetchJ(ETF)]);
+  const [st2, mkt, pState, tlog, elog, ecal] = await Promise.all([fetchJ(S2F), fetchJ(MF), fetchJ(PF), fetchJ(TLF), fetchJ(ETF), fetchJ(ECF)]);
   scan2 = st2;
   const { sigs, rA, rT, open: opSnap } = st2 ? adaptScan2(st2) : {};
   paperState = pState || null;
@@ -1671,6 +1706,7 @@ async function loadData(silent = false) {
   drawDoughnut('exitChart', allR, exitStore);
   renderCompare(allR, topR);   // Alle Signale vs Telegram-Pushed
   renderToday(sigs);
+  renderCalendar(ecal);
   renderLog(allR);
 
   /* aktiven Tab neu rendern (auch eToro/paper/history) */

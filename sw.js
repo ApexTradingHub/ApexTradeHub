@@ -1,4 +1,4 @@
-const CACHE = 'apexscan-v56';
+const CACHE = 'apexscan-v57';
 
 // App shell – alles was sich selten ändert
 const SHELL = [
@@ -10,6 +10,7 @@ const SHELL = [
 // JSON-Daten – immer frisch versuchen, Fallback auf Cache
 const DATA_FILES = [
   '/ApexTradeHub/apex_scan2_state.json',
+  '/ApexTradeHub/apex_earnings_calendar.json',
   '/ApexTradeHub/apex_market.json',
   '/ApexTradeHub/apex_positions.json',
   '/ApexTradeHub/apex_trade_log.json',
