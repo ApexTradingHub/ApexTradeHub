@@ -1,0 +1,24 @@
+name: ApexScan 2 Telegram
+
+# Oracle scannt und pusht die Nachricht, GitHub verschickt sie. Der Telegram-Token bleibt so in den Secrets.
+on:
+  push:
+    branches: [master]
+    paths: ['apex_scan2_message.json']
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests
+      - env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python apex_scan2.py --send-message

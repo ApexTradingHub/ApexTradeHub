@@ -7,14 +7,17 @@ ganzen Verlauf zu kennen. Wird laufend aktualisiert.
 **Letztes Update:** 2026-08-22 (**Rescue nur noch gruen** (rot am EOD zu, +20.4pp) · **Zerlegung: Rohkante nur +1.3%/Trade, Auswahl -0.9, Management -0.9** -> weniger Mechanik · seit eToro-Aus PF 1.40 ueber n=31 · WR ist KEINE Stellschraube (BACKLOG #28) · Regime wieder BEARISH)
 
 > **UMBAU 2026-12-26 — gilt vor allem Aelteren in dieser Datei.** Kaufquelle ist jetzt **ApexScan 2**
-> (`apex_scan2.py`, Workflow `apex_scan2.yml`, Di-Sa frueh; Status `apex_scan2_state.json`): Quartalszahlen +
+> (`apex_scan2.py`; laeuft auf der Oracle-VM per `vm/run_scan2.sh`, Di-Sa 03:17/05:17 UTC, eigener Klon `~/apex_scan2_repo`, Log `~/scan2.log`; GitHub nur Reserve 08:23 UTC + Telegram-Versand; Status `apex_scan2_state.json`): Quartalszahlen +
 > Reaktion + 3 Tage Beobachtung. Messwerte und Abbruchregel: **`SCANNER_V2.md`**.
 > - Trader: `source="scan2"`, `setup="EARNINGS"`, Kauf im ersten Lauf nach der Eroeffnung, Verkauf vor Schluss des
 >   20. Handelstags, nur Notbremse -20 %. Kein Ziel, kein Trailing, keine Stagnation.
 > - Der alte `ApexScan.py` laeuft ohne Telegram weiter (Marktregime, Vergleich). Der Trader kauft seine BREAKOUTs
->   nicht mehr (`LEGACY_SCANNER_ENABLED = False`); offene laufen nach alten Regeln aus.
+>   nicht mehr (`LEGACY_SCANNER_ENABLED = False`); **Neustart 26.12.: Konto auf $400 zurueckgesetzt**, alter Stand in `archive/2026-12-26_vor_neustart/`.
+> - **eToro-Demo** (`apex_etoro_mirror.py`): bildet nur die scan2-Trades nach, reine Vergleichsbuchung. TRADING_MODE bleibt `paper`,
+>   Demo ist fest verdrahtet, Schluessel aus `~/.sora_env`. Konto leeren: `python3 etoro_demo_reset.py --verkaufen` (bedient der User).
+> - Dashboard zeigt nur noch ApexScan 2 (`apex_scan2_state.json`), nicht mehr apex_signals/apex_equity.
 > - Intraday und Momentum-Filler sind unveraendert und teilen sich die 7 Plaetze mit ApexScan 2.
-> - Tests: `python -m unittest test_apex_scan2 test_apex_trader_scan2`
+> - Tests: `python -m unittest test_apex_scan2 test_apex_trader_scan2 test_apex_etoro_mirror`
 
 ---
 

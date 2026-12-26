@@ -27,6 +27,7 @@ import pandas as pd
 DIR = Path(__file__).parent
 UNIVERSE_FILE = DIR / "sp900_tickers.txt"
 STATE_FILE = DIR / "apex_scan2_state.json"
+MESSAGE_FILE = DIR / "apex_scan2_message.json"    # Oracle -> GitHub, dort geht sie an Telegram
 NY = ZoneInfo("America/New_York")
 
 MIN_SURPRISE = 0.20      # (EPS - Schaetzung) in % des Kurses vor der Meldung
@@ -255,17 +256,22 @@ def send_telegram(text):
     import requests
     token, chat = os.environ.get("TELEGRAM_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
     if not (token and chat):
-        print("Telegram nicht konfiguriert - Meldung nur hier im Log.")
-        return
+        return False
     r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
                       data={"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"})
     print("Telegram:", "gesendet" if r.ok else f"FEHLER {r.status_code}")     # nie URL/Token loggen
+    return r.ok
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="nichts speichern, nichts senden")
+    ap.add_argument("--send-message", action="store_true", help="nur die hinterlegte Meldung verschicken")
     a = ap.parse_args(argv)
+    if a.send_message:
+        if not send_telegram(json.loads(MESSAGE_FILE.read_text(encoding="utf-8"))["text"]):
+            sys.exit("Meldung nicht verschickt")
+        return
     state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else new_state()
     px = load_prices(load_universe())
     days = px["Close"].index
@@ -301,8 +307,10 @@ def main(argv=None):
     if a.dry_run:
         return
     STATE_FILE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
-    if text:
-        send_telegram(text)
+    if text and not send_telegram(text):
+        MESSAGE_FILE.write_text(json.dumps({"bar": state["last_bar"], "text": text}, indent=1, ensure_ascii=False),
+                                encoding="utf-8")
+        print("Meldung hinterlegt:", MESSAGE_FILE.name)
 
 
 if __name__ == "__main__":

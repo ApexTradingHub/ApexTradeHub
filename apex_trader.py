@@ -2473,6 +2473,7 @@ def recompute_stats(state: dict):
     state["stats"] = {
         "trading_mode":   TRADING_MODE,
         "etoro_env":      ETORO_ENV,
+        "etoro_mirror":   SCAN2_ENABLED and TRADING_MODE == "paper",   # Dashboard-Anzeige
         "total_trades":   len(closed),
         "open_trades":    len(open_pos),
         "wins":           wins,
@@ -2907,6 +2908,14 @@ def run_trader(dry_run: bool = False):
     if market_open:
         log("step 3: scan2 signals")
         all_events.extend(open_scan2_positions(state, dry_run=dry_run))
+
+    # 3-Demo. Dieselben Trades im eToro-Demo-Konto nachbilden (nur Vergleich, s. apex_etoro_mirror.py)
+    if not dry_run and TRADING_MODE == "paper":
+        try:
+            import apex_etoro_mirror
+            apex_etoro_mirror.sync(state, market_open, log, _append_etoro_event)
+        except Exception as e:
+            log(f"  [Demo] Spiegel uebersprungen: {e}")
 
     # 3a. Alte Scanner-Signale (BREAKOUT) — aus, solange LEGACY_SCANNER_ENABLED = False
     if market_open and LEGACY_SCANNER_ENABLED:

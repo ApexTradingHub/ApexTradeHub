@@ -704,7 +704,7 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
     <div class="stat-value" id="s-total">—</div>
   </div>
   <div class="stat">
-    <div class="stat-label">Aktive Trades</div>
+    <div class="stat-label">Trades</div>
     <div class="stat-row">
       <span class="stat-sublabel">Offen</span>
       <span class="stat-subval pos" id="s-open">—</span>
@@ -716,25 +716,15 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
     </div>
   </div>
   <div class="stat">
-    <div class="stat-label">Setup-Verteilung</div>
+    <div class="stat-label">Scanner</div>
     <div class="stat-row">
-      <span class="stat-sublabel">🚀 Trend</span>
-      <span class="stat-subval" style="color:var(--green)" id="s-stage2">—</span>
+      <span class="stat-sublabel">👀 Beobachtet</span>
+      <span class="stat-subval" id="s-watch">—</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat-row">
-      <span class="stat-sublabel">🔹 Bounceback</span>
-      <span class="stat-subval" style="color:var(--purple)" id="s-vcp">—</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-row">
-      <span class="stat-sublabel">🔥 Bet</span>
-      <span class="stat-subval" style="color:var(--orange)" id="s-squeeze">—</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-row">
-      <span class="stat-sublabel">🔵 Breakout</span>
-      <span class="stat-subval" style="color:var(--blue)" id="s-breakout">—</span>
+      <span class="stat-sublabel">🟢 Neue Signale</span>
+      <span class="stat-subval pos" id="s-new">—</span>
     </div>
   </div>
   <div class="stat">
@@ -748,6 +738,11 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
       <span class="stat-sublabel">Equity</span>
       <span class="stat-subval" id="s-equity">—</span>
     </div>
+    <div class="stat-divider"></div>
+    <div class="stat-row">
+      <span class="stat-sublabel">Ø gegen SPY</span>
+      <span class="stat-subval" id="s-spy">—</span>
+    </div>
   </div>
 </div>
 
@@ -760,49 +755,28 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
   <div class="chart-wrap"><canvas id="eqChart"></canvas></div>
 </div>
 
-<!-- 2-CHART ROW -->
-<div class="grid-2 anim-4">
-  <div class="card">
-    <div class="card-header">
-      <div class="card-accent" style="background:var(--amber)"></div>
-      <span class="card-title">Setup-Verteilung</span>
-    </div>
-    <div class="chart-wrap-sm"><canvas id="setupChart"></canvas></div>
+<div class="card anim-4 mb14">
+  <div class="card-header">
+    <div class="card-accent" style="background:var(--red)"></div>
+    <span class="card-title">Exit-Verteilung</span>
   </div>
-  <div class="card">
-    <div class="card-header">
-      <div class="card-accent" style="background:var(--red)"></div>
-      <span class="card-title">Exit-Verteilung</span>
-    </div>
-    <div class="chart-wrap-sm"><canvas id="exitChart"></canvas></div>
-  </div>
+  <div class="chart-wrap-sm"><canvas id="exitChart"></canvas></div>
 </div>
 
-<!-- COMPARE: ALLE SIGNALE vs TELEGRAM-PUSHED -->
+<!-- COMPARE: SIGNALE vs SPY -->
 <div class="card anim-5 mb14">
   <div class="card-header">
     <div class="card-accent" style="background:var(--green)"></div>
-    <span class="card-title">Vergleich: Alle Signale vs Telegram-Pushed</span>
+    <span class="card-title">Vergleich: Signale gegen SPY im selben Zeitraum</span>
   </div>
   <div id="compareStats"></div>
-</div>
-
-<!-- SECTOR -->
-<div class="card anim-5 mb10">
-  <div class="card-header">
-    <div class="card-accent" style="background:var(--teal)"></div>
-    <span class="card-title">Sektor-Verteilung</span>
-  </div>
-  <div id="sectorBars">
-    <div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Keine Daten</span></div>
-  </div>
 </div>
 
 <!-- TODAY'S SIGNALS -->
 <div class="card mb10 anim-6">
   <div class="card-header">
     <div class="card-accent" style="background:var(--blue)"></div>
-    <span class="card-title">Heutige Signale</span>
+    <span class="card-title">Signale und Beobachtung</span>
   </div>
   <div id="todaySignals">
     <div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Keine Signale heute</span></div>
@@ -864,10 +838,7 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
     <span class="hist-filter-label">Filter:</span>
     <select class="hist-select" id="f-setup" onchange="renderHistory()">
       <option value="">Alle Setups</option>
-      <option value="STAGE_2">🚀 Trend</option>
-      <option value="VCP">🔹 Bounceback</option>
-      <option value="SHORT_SQUEEZE">🔥 Bet</option>
-      <option value="BREAKOUT">🔵 Breakout</option>
+      <option value="EARNINGS">📊 Zahlen</option>
     </select>
     <select class="hist-select" id="f-status" onchange="renderHistory()">
       <option value="">Alle Status</option>
@@ -1119,19 +1090,17 @@ body.light .header::after { background: linear-gradient(90deg, #8B7355, transpar
 ═══════════════════════════════ -->
 <script>
 /* ── CONFIG ── */
-const SF  = 'apex_signals.json';
-const EF  = 'apex_equity_results.json';
-const EF2 = 'apex_equity_top2.json';
+const S2F = 'apex_scan2_state.json';     // ApexScan 2 (Neustart 26.12.2026); Altes liegt in archive/
 const MF  = 'apex_market.json';
 const PF  = 'apex_positions.json';
-const OPF = 'apex_open_positions.json';  // equity-managed lifecycle source-of-truth
 const TLF = 'apex_trade_log.json';       // Trader-Activity-Journal
 const ETF = 'apex_etoro_events.json';    // eToro-Event-Stream (2026-07-06)
 
 /* ── STATE ── */
-let eqInst, setupInst, allR = [], topR = [], sigsAll = [], eqMode = 'both';
+let eqInst, allR = [], topR = [], sigsAll = [], eqMode = 'both';
 let histSortCol = 'date', histSortDir = -1; // -1 = desc
 let paperState = null;
+let scan2 = null;            // apex_scan2_state.json
 let openPositions = [];   // pending/open/expired snapshot
 let tradeLog = [];        // Trader-Activity-Events
 let etoroEvents = [];     // eToro-Event-Stream (open/close/update_sl_tp)
@@ -1221,30 +1190,35 @@ function showTab(tab) {
   if (tab === 'etoro')   renderEtoro();
 }
 
+/* ── APEXSCAN 2 → Seitenformat ──
+   Rechnet mit $50 je Signal, damit die Zahlen zum Paper-Trader passen. */
+const S2_SIZE = 50;
+function adaptScan2(st) {
+  const row = p => ({ date: p.signal_date, ticker: p.ticker, setup: 'EARNINGS', sector: '', score: null, target: null,
+                      buy_above: p.entry || p.signal_close, entry: p.entry || p.signal_close,
+                      surprise: p.surprise, reaction: p.reaction, day0: p.day0 });
+  const closed = [...(st.closed || [])].sort((a, b) => a.exit_date.localeCompare(b.exit_date));
+  const series = key => { let eq = 0; return closed.map(p => {
+    const usd = S2_SIZE * p[key] / 100; eq += usd;
+    return { ...row(p), pnl_pct: p[key], pnl_usd: usd, equity: eq, exit_day: p.day, _exitDate: p.exit_date,
+             exit_reason: p.reason === 'Zeit' ? 'Time Exit' : 'Stop Loss' }; }); };
+  return { sigs: [...(st.closed || []), ...(st.open || [])].map(row), rA: series('ret'), rT: series('spy'),
+           open: (st.open || []).map(p => ({ ticker: p.ticker, date: p.signal_date, status: p.entry_date ? 'open' : 'pending',
+                 current_price: p.price, pnl_pct_unrealized: p.ret, trigger_day: p.day })) };
+}
+
 /* ── STATS RENDER ── */
 function renderStats(sigs, rA, rT) {
   const active = sigs ? sigs.filter(s => SETUP_META[s.setup]) : [];
-  document.getElementById('s-total').textContent = active.length || '—';
+  document.getElementById('s-total').textContent = active.length;
 
-  // Setup counts
-  document.getElementById('s-stage2').textContent   = active.filter(s => s.setup === 'STAGE_2').length;
-  document.getElementById('s-vcp').textContent      = active.filter(s => s.setup === 'VCP').length;
-  document.getElementById('s-squeeze').textContent  = active.filter(s => s.setup === 'SHORT_SQUEEZE').length;
-  document.getElementById('s-breakout').textContent = active.filter(s => s.setup === 'BREAKOUT').length;
-
-  // Open/closed trades
-  const holdDays = k => setupMeta(k).hold;
-  const closedKeys = new Set((rA || []).map(t => t.ticker + '|' + t.date));
-  const today = new Date();
-  const openTrades = active.filter(s => {
-    if (closedKeys.has(s.ticker + '|' + s.date)) return false;
-    const entry = new Date(s.date);
-    const maxExit = new Date(entry);
-    maxExit.setDate(maxExit.getDate() + holdDays(s.setup));
-    return today <= maxExit;
-  });
-  document.getElementById('s-open').textContent   = openTrades.length;
-  document.getElementById('s-closed').textContent = (rA || []).length;
+  const st = scan2 || {};
+  const put = (id, v) => { document.getElementById(id).textContent = v; };
+  put('s-watch',  (st.watch || []).filter(w => w.status === 'beobachtet').length);
+  put('s-new',    (st.open || []).filter(p => !p.entry_date).length);
+  put('s-open',   (st.open || []).filter(p => p.entry_date).length);
+  put('s-closed', (rA || []).length);
+  const diff = rA && rA.length ? rA.reduce((a, x) => a + x.pnl_pct, 0) / rA.length - rT.reduce((a, x) => a + x.pnl_pct, 0) / rT.length : null;
 
   const sA = stats(rA);
   const setVal = (id, val, ok) => {
@@ -1253,6 +1227,7 @@ function renderStats(sigs, rA, rT) {
     e.textContent = val;
     e.className = 'stat-subval ' + (ok ? 'pos' : 'neg');
   };
+  if (diff != null) setVal('s-spy', (diff >= 0 ? '+' : '') + diff.toFixed(2) + '%', diff >= 0);
   if (sA) {
     setVal('s-wr',     sA.wr.toFixed(1) + '%', sA.wr >= 50);
     setVal('s-equity', (sA.eq >= 0 ? '+' : '') + '$' + sA.eq.toFixed(0), sA.eq >= 0);
@@ -1283,7 +1258,7 @@ function drawEq() {
   }];
   if (eT && eT.length > 1) {
     datasets.push({
-      label: 'Telegram-Pushed',
+      label: 'SPY, gleiche Tage',
       data: eT,
       borderColor: cT,
       borderWidth: 1.5,
@@ -1353,34 +1328,6 @@ function drawDoughnut(id, r, store) {
   });
 }
 
-/* ── SETUP BAR ── */
-// Drives from ALL signals (not just closed trades), so setups with only signals
-// (e.g. STAGE_2 before its first close) still appear.
-function drawSetup(r) {
-  if (!r || !r.length) return;
-  const s = {};
-  r.forEach(x => { if (SETUP_META[x.setup]) s[x.setup] = (s[x.setup] || 0) + 1; });
-  const colorMap = {};
-  Object.keys(SETUP_META).forEach(k => { colorMap[k] = SETUP_META[k].color.replace('var(--','').replace(')',''); });
-  const colorActual = { 'green':'#00FF8890', 'purple':'#B28FFF90', 'orange':'#FF6B3590', 'blue':'#4F8FFF90', 'teal':'#00E5CC90', 'cyan':'#00CFFF90' };
-  if (setupInst) setupInst.destroy();
-  setupInst = new Chart(document.getElementById('setupChart'), {
-    type: 'bar',
-    data: {
-      labels: Object.keys(s).map(k => setupMeta(k).label.replace(/^[^ ]+ /, '')),
-      datasets: [{ data: Object.values(s), backgroundColor: Object.keys(s).map(k => colorActual[colorMap[k]] || '#3D467080'), borderWidth: 0, borderRadius: 5 }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0B0E1F', borderColor: 'rgba(99,135,255,0.2)', borderWidth: 1, bodyColor: '#CDD5F0' } },
-      scales: {
-        x: { grid: { color: gc }, ticks: { color: tc, font: { size: 9, family: "'JetBrains Mono'" } }, border: { color: gc } },
-        y: { grid: { color: gc }, ticks: { color: tc, font: { size: 10, family: "'JetBrains Mono'" } }, border: { color: gc } }
-      }
-    }
-  });
-}
-
 /* ── COMPARE RENDER ── */
 function renderCompare(rA, rT) {
   const el = document.getElementById('compareStats');
@@ -1395,7 +1342,7 @@ function renderCompare(rA, rT) {
       ${row('Profit Factor', sA.pf.toFixed(2), sA.pf >= 1)}${row('Equity', (sA.eq >= 0 ? '+' : '') + '$' + sA.eq.toFixed(0), sA.eq >= 0)}
     </div>
     <div class="compare-box">
-      <div class="compare-box-label" style="color:var(--green)">Telegram-Pushed (Top-2/Tag)</div>
+      <div class="compare-box-label" style="color:var(--green)">SPY, gleiche Tage</div>
       ${sT ? row('Trades', sT.n, true) + row('Win Rate', sT.wr.toFixed(1) + '%', sT.wr >= 50) + row('Avg Win', '+' + sT.avgW.toFixed(2) + '%', true) + row('Avg Loss', sT.avgL.toFixed(2) + '%', false) + row('Profit Factor', sT.pf.toFixed(2), sT.pf >= 1) + row('Equity', (sT.eq >= 0 ? '+' : '') + '$' + sT.eq.toFixed(0), sT.eq >= 0) : '<div class="empty-state" style="padding:16px 0"><span>Noch keine Daten</span></div>'}
     </div>
   </div>`;
@@ -1412,51 +1359,24 @@ function catBadges(s) {
   return out.join('');
 }
 
-/* ── SIGNALS TABLE ── */
-function renderToday(sigs) {
-  const el = document.getElementById('todaySignals');
-  // Show the LATEST scan's signals (ALL, not just TG-pushed) and keep them until a newer
-  // scan replaces them — no more empty "Heutige Signale" between scan days.
-  const latestDate = (sigs && sigs.length) ? sigs.reduce((m, s) => (s.date > m ? s.date : m), '') : null;
-  const t = (sigs && latestDate) ? sigs.filter(s => s.date === latestDate).sort((a, b) => b.score - a.score) : [];
-  if (!t.length) {
-    el.innerHTML = `<div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Keine Signale</span></div>`;
+/* ── SIGNALE + BEOBACHTUNG ── */
+function renderToday() {
+  const el = document.getElementById('todaySignals'), st = scan2 || {};
+  const d = iso => iso ? iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' : '—';
+  const badge = (t, c) => `<span class="badge ${c}">${t}</span>`;
+  const rows = [
+    ...(st.open || []).filter(p => !p.entry_date).map(p => [p, badge('Kauf zur nächsten Eröffnung', 'badge-green'), '$' + (+p.signal_close).toFixed(2)]),
+    ...(st.watch || []).filter(w => w.status === 'beobachtet').map(w => [w, badge('wird 3 Tage beobachtet', 'badge-orange'), '—']),
+    ...(st.open || []).filter(p => p.entry_date).map(p => [p, badge(`offen, Tag ${p.day || 1}/20`, 'badge-blue'), fmtPct(p.ret)]),
+  ];
+  if (!rows.length) {
+    el.innerHTML = '<div class="empty-state"><span>Gerade keine Aktie auf der Liste. Die meisten Signale kommen in der Berichtssaison (ab Mitte Januar, April, Juli, Oktober).</span></div>';
     return;
   }
-  const dateNote = latestDate === tod() ? `${latestDate} (heute)` : `${latestDate} (letzter Scan)`;
-  let h = `<div style="font-size:11px;color:var(--muted2);font-family:var(--font-mono);margin-bottom:8px">Stand: ${dateNote}</div>`;
-  h += `<div class="signal-table-wrap"><table class="signal-table">
-    <thead><tr><th>Ticker</th><th>Setup</th><th>Preis → Ziel</th><th>Potenzial</th><th>RR</th><th>RSI</th><th>Score</th></tr></thead><tbody>`;
-  t.forEach(s => {
-    const u = s.upside_pct || s.upside || 0;
-    const scorePct = Math.min(100, Math.max(0, ((+s.score - 50) / 80) * 100));
-    const cats = catBadges(s);
-    h += `<tr>
-      <td>
-        <div class="ticker-name">${s.ticker}</div>
-        <div class="ticker-sector">${s.sector || ''}</div>
-        ${cats ? `<div class="cat-badges-wrap">${cats}</div>` : ''}
-      </td>
-      <td><span class="${pil(s.setup)}">${setupMeta(s.setup).label}</span></td>
-      <td class="table-mono">$${(+s.price).toFixed(2)} → $${(+s.target).toFixed(2)}</td>
-      <td class="table-pos">+${(+u).toFixed(1)}%</td>
-      <td class="table-mono">${(+s.rr).toFixed(2)}</td>
-      <td class="table-mono">${s.rsi}</td>
-      <td><div class="score-cell"><div class="score-bar"><div class="score-fill" style="width:${scorePct}%"></div></div><span class="score-num">${s.score}</span></div></td>
-    </tr>`;
-  });
-  el.innerHTML = h + '</tbody></table></div>';
-}
-
-/* ── SECTOR BARS ── */
-function renderSector(sigs) {
-  const el = document.getElementById('sectorBars');
-  if (!sigs || !sigs.length) { el.innerHTML = `<div class="empty-state"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Keine Daten</span></div>`; return; }
-  const s = {};
-  sigs.forEach(x => { if (x.sector && x.sector !== 'Unknown') s[x.sector] = (s[x.sector] || 0) + 1; });
-  const arr = Object.entries(s).sort((a, b) => b[1] - a[1]).slice(0, 7);
-  const mx = arr[0]?.[1] || 1;
-  el.innerHTML = arr.map(([n, c]) => `<div class="sector-row"><span class="sector-name">${n}</span><div class="sector-bar-wrap"><div class="sector-bar-fill" style="width:${(c / mx * 100).toFixed(0)}%"></div></div><span class="sector-count">${c}</span></div>`).join('');
+  el.innerHTML = `<div class="signal-table-wrap"><table class="signal-table">
+    <thead><tr><th>Ticker</th><th>Status</th><th>Zahlen am</th><th>Überraschung</th><th>Reaktion gg. SPY</th><th>Kurs / Stand</th></tr></thead><tbody>` +
+    rows.map(([p, b, v]) => `<tr><td><div class="ticker-name">${p.ticker}</div></td><td>${b}</td><td class="table-mono">${d(p.day0)}</td>
+      <td class="table-mono">${(+p.surprise || 0).toFixed(2)} % vom Kurs</td><td class="table-pos">${fmtPct(p.reaction)}</td><td class="table-mono">${v}</td></tr>`).join('') + '</tbody></table></div>';
 }
 
 /* ── TRADE LOG ── */
@@ -1517,8 +1437,8 @@ function renderHistSummary(rows) {
 
   document.getElementById('h-total').textContent = rows.length;
   const setH = (id, val, cls) => { const e = document.getElementById(id); e.textContent = val; if (cls) e.className = 'hist-stat-value ' + cls; };
-  setH('h-wr',   wr.toFixed(1) + '%',  wr >= 50 ? 'pos' : 'neg');
-  setH('h-pf',   pf.toFixed(2),        pf >= 1  ? 'pos' : 'neg');
+  setH('h-wr',   rows.length ? wr.toFixed(1) + '%' : '—',  wr >= 50 ? 'pos' : 'neg');
+  setH('h-pf',   gl > 0 ? pf.toFixed(2) : '—', pf >= 1  ? 'pos' : 'neg');
   setH('h-pnl',  (pnl >= 0 ? '+' : '') + '$' + pnl.toFixed(0), pnl >= 0 ? 'pos' : 'neg');
   setH('h-avgw', '+' + avgW.toFixed(1) + '%');
   setH('h-avgl', avgL.toFixed(1) + '%');
@@ -1579,7 +1499,6 @@ function resetHistFilters() {
 }
 
 function renderHistory() {
-  if (!allR.length && !sigsAll.length) return;
   const _hc = document.getElementById('histCount');
   if (_hc) _hc.textContent = '(' + (allR || []).length + ')';
 
@@ -1724,9 +1643,9 @@ function renderHistory() {
 async function loadData(silent = false) {
   const upd = document.getElementById('lastUpdate');
   if (!silent) upd.textContent = 'Lädt…';
-  const [sigs, rA, rT, mkt, pState, opSnap, tlog, elog] = await Promise.all([
-    fetchJ(SF), fetchJ(EF), fetchJ(EF2), fetchJ(MF), fetchJ(PF), fetchJ(OPF), fetchJ(TLF), fetchJ(ETF)
-  ]);
+  const [st2, mkt, pState, tlog, elog] = await Promise.all([fetchJ(S2F), fetchJ(MF), fetchJ(PF), fetchJ(TLF), fetchJ(ETF)]);
+  scan2 = st2;
+  const { sigs, rA, rT, open: opSnap } = st2 ? adaptScan2(st2) : {};
   paperState = pState || null;
   openPositions = Array.isArray(opSnap) ? opSnap : [];
   tradeLog = Array.isArray(tlog) ? tlog : [];
@@ -1744,20 +1663,14 @@ async function loadData(silent = false) {
     const badge = document.getElementById('regimeBadge');
     badge.innerHTML = `<span class="regime-dot"></span><span>${mkt.mode}</span>`;
     badge.className = 'regime-badge ' + (mkt.mode === 'BULLISH' ? 'regime-on' : mkt.mode === 'MIXED' ? 'regime-caution' : 'regime-off');
-    const ts = mkt.equity_updated || mkt.updated;
-    if (ts) upd.textContent = 'Stand: ' + ts;
-  } else if (sigs && sigs.length) {
-    const l = sigs.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
-    upd.textContent = 'Stand: ' + l.date;
   }
+  if (st2 && st2.last_bar) upd.textContent = 'Scan-Stand: Börsenschluss ' + st2.last_bar.split('-').reverse().join('.');
 
   renderStats(sigs, allR, topR);
   drawEq();
   drawDoughnut('exitChart', allR, exitStore);
-  drawSetup(sigsAll);          // all signals (not just closed) — every setup visible
   renderCompare(allR, topR);   // Alle Signale vs Telegram-Pushed
   renderToday(sigs);
-  renderSector(sigs);
   renderLog(allR);
 
   /* aktiven Tab neu rendern (auch eToro/paper/history) */
@@ -1953,7 +1866,7 @@ function renderPaper() {
           <div class="prd-grid">
             <div><span class="prd-label">Entry (real)</span><span class="prd-val">$${(+p.entry_actual).toFixed(2)}</span></div>
             <div><span class="prd-label">Exit-Preis</span><span class="prd-val">$${(+p.exit_price).toFixed(2)}</span></div>
-            <div><span class="prd-label">Ziel war (TP)</span><span class="prd-val">$${(+p.target).toFixed(2)}</span></div>
+            <div><span class="prd-label">Ziel war (TP)</span><span class="prd-val">${+p.target ? '$' + (+p.target).toFixed(2) : 'Zeit, 20 Tage'}</span></div>
             <div><span class="prd-label">Stop war (SL)</span><span class="prd-val">$${(+p.stop).toFixed(2)}</span></div>
             <div><span class="prd-label">Exit-Grund</span><span class="prd-val">${p.exit_reason || '?'}</span></div>
             <div><span class="prd-label">Einsatz</span><span class="prd-val">$${sizeUsd.toFixed(2)}</span></div>
@@ -2073,6 +1986,7 @@ function renderEtoro() {
   const isLive = stM === 'live';
   const label = isLive ? `LIVE (${envM || 'demo'})`
                : stM === 'live_dry' ? `LIVE-DRY (${envM || 'demo'})`
+               : (paperState && paperState.stats && paperState.stats.etoro_mirror) ? 'DEMO (Vergleichskonto)'
                : 'PAPER (eToro inaktiv)';
   if (badge) badge.textContent = label;
   document.querySelectorAll('#page-etoro .paper-mode-badge').forEach(el => el.classList.toggle('live', isLive));
@@ -2176,12 +2090,12 @@ function renderEtoro() {
   list.innerHTML = limited.map(e => {
     const t = fmtT(e.ts);
     const tk = e.ticker || '?';
-    const modeTag = e.dry_run ? '<span style="color:var(--muted2);font-size:10px">[DRY]</span>' : '<span style="color:var(--orange);font-size:10px">[LIVE]</span>';
+    const modeTag = e.dry_run ? '<span style="color:var(--muted2);font-size:10px">[DRY]</span>' : `<span style="color:var(--orange);font-size:10px">[${e.env === 'demo' ? 'DEMO' : 'LIVE'}]</span>`;
     let icon = '•', msg = e.event || '?';
     switch (e.event) {
       case 'open':
         icon = e.dry_run ? '📝' : '🟢';
-        msg = `<b>${tk}</b> OPEN $${(+e.size_usd || 0).toFixed(0)} — SL $${(+e.stop || 0).toFixed(2)} · TP $${(+e.target || 0).toFixed(2)} · instr ${e.instrument_id || '?'} ${modeTag}`;
+        msg = `<b>${tk}</b> OPEN $${(+e.size_usd || 0).toFixed(0)} — SL $${(+e.stop || 0).toFixed(2)}${e.target ? ' · TP $' + (+e.target).toFixed(2) : ''} · instr ${e.instrument_id || '?'} ${modeTag}`;
         if (e.order_id) msg += ` <span style="color:var(--muted2);font-size:10px">#${e.order_id}</span>`;
         break;
       case 'close':
@@ -2417,11 +2331,6 @@ function toggleTheme() {
   const isLight = document.body.classList.toggle('light');
   document.getElementById('themeBtn').textContent = isLight ? '🌑' : '🌙';
   localStorage.setItem('apexTheme', isLight ? 'light' : 'dark');
-  // re-draw charts mit den korrekten Datenquellen (sigsAll für drawSetup, nicht allR — sonst
-  // fallen alle Setups ohne Closed-Trades raus)
-  drawEq();
-  if (allR.length) drawDoughnut('exitChart', allR, exitStore);
-  if (sigsAll.length) drawSetup(sigsAll);
 }
 
 (function initTheme() {

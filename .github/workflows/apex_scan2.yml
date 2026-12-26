@@ -2,10 +2,8 @@ name: ApexScan 2
 
 on:
   schedule:
-    # Morgens nach dem US-Handelstag: Kurse und Quartalszahlen sind vollstaendig, und selbst
-    # stundenlange GitHub-Verzoegerung bleibt vor der US-Eroeffnung. Der zweite Termin ist
-    # Reserve; ist der Tag schon verarbeitet, macht er nichts.
-    - cron: '17 3 * * 2-6'
+    # Hauptlauf ist auf der Oracle-VM (vm/run_scan2.sh, 03:17 UTC). Das hier ist nur die Reserve:
+    # ist der Tag schon verarbeitet, macht der Lauf nichts.
     - cron: '23 8 * * 2-6'
   workflow_dispatch:
   push:                      # nach Code-Aenderungen sofort testen; ein zweiter Lauf am selben Tag ist folgenlos
@@ -38,7 +36,7 @@ jobs:
         run: |
           git config user.name "ApexScan Bot"
           git config user.email "bot@apexscan.com"
-          git add apex_scan2_state.json
+          git add apex_scan2_state.json; [ -f apex_scan2_message.json ] && git add apex_scan2_message.json
           git diff --staged --quiet && exit 0
           git commit -m "Scan2 $(date -u +'%Y-%m-%d %H:%M')"
           for i in 1 2 3 4 5; do
