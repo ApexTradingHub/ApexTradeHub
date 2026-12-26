@@ -30,6 +30,8 @@ class Scan2(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         self.state = T.init_state()
+        self.state["cash"] = 100_000.0
+        T.recompute_stats(self.state)
 
     def write(self, *sigs, last="2026-12-24"):
         self.file.write_text(json.dumps({"last_bar": last, "open": list(sigs)}))
@@ -39,7 +41,7 @@ class Scan2(unittest.TestCase):
         ev = T.open_scan2_positions(self.state)
         self.assertEqual([e["ticker"] for e in ev], ["BBB", "AAA"])
         p = self.state["open"][0]
-        self.assertEqual((p["stop"], p["source"], p["setup"], self.state["cash"]), (80.0, "scan2", "EARNINGS", T.CAPITAL_INITIAL - 100))
+        self.assertEqual((p["stop"], p["source"], p["setup"], self.state["cash"]), (80.0, "scan2", "EARNINGS", 90_000.0))
         self.assertEqual(T.open_scan2_positions(self.state), [])
         self.state["closed"] = self.state["open"]
         self.state["open"] = []
@@ -58,8 +60,19 @@ class Scan2(unittest.TestCase):
         self.px["AAA"] = None
         self.assertEqual(T.open_scan2_positions(self.state), [])
         self.px["AAA"] = 100.0
-        self.state["cash"] = 40.0
+        self.state["cash"], self.state["other_value"] = 1_000.0, 99_000.0     # Konto gross, aber Geld gebunden
         self.assertEqual(T.open_scan2_positions(self.state), [])
+        self.assertIn("freies Geld", self.state["expired"][0]["expired_reason"])
+        self.assertEqual(T.open_scan2_positions(self.state), [])
+        self.assertEqual(len(self.state["expired"]), 1)            # nur einmal vermerkt, also nur eine Meldung
+
+    def test_hoechstens_20_aktien_zu_je_5_prozent(self):
+        self.write(*[sig(f"S{i:02d}", surprise=1 - i / 100) for i in range(22)])
+        T.open_scan2_positions(self.state)
+        self.assertEqual(len(self.state["open"]), 20)
+        self.assertEqual({p["size_usd"] for p in self.state["open"][:19]}, {5_000.0})
+        self.assertGreaterEqual(self.state["cash"], 0)
+        self.assertEqual([p["ticker"] for p in self.state["expired"]], ["S20", "S21"])
 
     def hold(self, days, hour=15, minute=50, price=100.0, start=0):
         import pandas as pd
@@ -78,7 +91,7 @@ class Scan2(unittest.TestCase):
         self.assertEqual(self.state["open"][0]["stop"], 80.0)
         ev = self.hold(1, price=112.0, start=19)
         self.assertEqual([(e["reason"], round(e["pnl_pct"], 6)) for e in ev], [("Time Exit", 12.0)])
-        self.assertAlmostEqual(self.state["cash"], T.CAPITAL_INITIAL + 6)
+        self.assertAlmostEqual(self.state["cash"], 100_000 + 5_000 * .12)
         self.assertEqual(self.state["open"], [])
 
     def test_verpasster_schluss_wird_nachgeholt(self):

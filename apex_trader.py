@@ -40,8 +40,8 @@ ETORO_ACCOUNT_ID = os.environ.get("ETORO_ACCOUNT_ID", "")   # legacy, nicht mehr
 # Risk parameters
 # 2026-06-12: Bumped 300->400, 5->7 fuer Rotation-Test (User-Request).
 # Scope: testen ob mehr Slots + Momentum-Filler die Cash-Auslastung verbessern.
-CAPITAL_INITIAL = 400.0         # Test-Portfolio Startkapital
-POSITION_SIZE   = 50.0          # USD pro Trade
+CAPITAL_INITIAL = 0.0           # seit 26.12.2026: Kapital = Stand des eToro-Demo-Kontos (apex_etoro_mirror)
+POSITION_SIZE   = 50.0          # USD pro Trade, NUR alte Pfade (aus). ApexScan 2: SCAN2_SIZE_PCT
 MAX_POSITIONS   = 7             # gleichzeitig offene Positionen
 CASH_RESERVE    = 50.0          # Mindest-Cash-Reserve (Puffer)
 # 2026-07-15: Sweet-Spot-Band aufs Trader-Pick-Ranking (analog TG_SWEET_BAND in ApexScan,
@@ -97,6 +97,9 @@ ALLOWED_SETUPS  = {"BREAKOUT"}
 # Rollback: LEGACY_SCANNER_ENABLED = True, SCAN2_ENABLED = False.
 LEGACY_SCANNER_ENABLED = False
 SCAN2_ENABLED          = True
+LEGACY_TRADES_ENABLED  = False   # Intraday + Momentum-Filler: aus seit 26.12.2026 (User), PF ~1.0 ohne Kosten
+SCAN2_SIZE_PCT         = 0.05    # je Kauf 5 % des Kontostands (User 26.12.2026) ...
+SCAN2_MAX_POSITIONS    = 20      # ... bei hoechstens 20 Aktien. Beides wie im 13-Jahres-Test
 SCAN2_HOLD_SESSIONS    = 20      # Verkauf kurz vor Schluss des 20. Handelstags (Kauftag = 1)
 SCAN2_STOP_PCT         = 0.20    # nur Notbremse: engere Stops kosten im Test Ertrag
 SCAN2_MAX_AGE_DAYS     = 4       # Kalendertage; deckt lange Wochenenden ab
@@ -1635,10 +1638,19 @@ def open_scan2_positions(state: dict, dry_run: bool = False) -> list:
         return []
     prices = batch_prices([s["ticker"] for s in sigs])
     events = []
+    recompute_stats(state)
+    target = state["stats"]["equity"] * SCAN2_SIZE_PCT
     for s in sigs:
         tk, cur = s["ticker"], prices.get(s["ticker"])
-        if len(state["open"]) >= MAX_POSITIONS or state["cash"] < POSITION_SIZE:
-            log(f"  scan2: {tk} nicht gekauft — kein freier Platz oder kein Geld")
+        size = round(min(target, state["cash"] * 0.99), 2)      # 1 % Luft fuer Kursbewegung bis zur Ausfuehrung
+        full = len(state["open"]) >= SCAN2_MAX_POSITIONS
+        if full or size < target * 0.5 or size < 10:
+            why = f"alle {SCAN2_MAX_POSITIONS} Plaetze belegt" if full else "zu wenig freies Geld"
+            log(f"  scan2: {tk} nicht gekauft — {why}")
+            if not dry_run:
+                state["expired"].append({"id": f"PAPER_S2_{tk}_{s['signal_date']}", "ticker": tk, "source": "scan2",
+                                         "setup": "EARNINGS", "signal_date": s["signal_date"], "status": "expired",
+                                         "expired_at": now_iso(), "expired_reason": why})
             continue
         if not cur or cur <= 0:
             log(f"  scan2: {tk} ohne Kurs, naechster Lauf versucht es erneut")
@@ -1649,14 +1661,64 @@ def open_scan2_positions(state: dict, dry_run: bool = False) -> list:
             "entry": cur, "stop_initial": round(cur * (1 - SCAN2_STOP_PCT), 2),
             "target": 0.0,                       # kein Kursziel, Verkauf nach Zeit
             "score": 0.0, "rr": 0.0, "upside_pct": 0.0,
-            "surprise": s.get("surprise"), "reaction": s.get("reaction"), "sessions": [],
+            "surprise": s.get("surprise"), "reaction": s.get("reaction"), "sessions": [], "size_usd": size,
         }
         if not dry_run and not open_position(state, pend, cur):
             continue
         events.append({"event": "open", "id": pend["id"], "ts": now_iso(), "ticker": tk,
                        "entry_signal": cur, "entry_actual": cur, "mode": TRADING_MODE, "source": "scan2"})
-        log(f"  SCAN2 OPEN: {tk} @ ${cur:.2f} (Ueberraschung {f(s.get('surprise')):.2f}% vom Kurs)")
+        log(f"  SCAN2 OPEN: {tk} ${size:.0f} @ ${cur:.2f} (Ueberraschung {f(s.get('surprise')):.2f}% vom Kurs)")
     return events
+
+
+def settle_demo(state: dict) -> list:
+    """Zieht nach, was bei eToro schon passiert ist: Stop dort ausgeloest, von Hand verkauft, Kauf abgelehnt."""
+    import apex_etoro_mirror as M
+    events, keep = [], []
+    for p in state["open"]:
+        if p.get("source") != "scan2":
+            keep.append(p)
+            continue
+        why = M.not_bought(p)
+        if p.get("etoro_close_rate"):
+            hit = p["etoro_close_rate"] <= p["stop"] * 1.01
+            close_position(state, p, p["etoro_close_rate"], "Stop Loss (Notbremse)" if hit else "bei eToro geschlossen")
+            M.adopt_result(state["closed"][-1])
+            c = state["closed"][-1]
+            events.append({"event": "close", "id": p["id"], "ts": now_iso(), "ticker": p["ticker"],
+                           "exit_price": c["exit_price"], "reason": c["exit_reason"], "pnl_pct": c["pnl_pct"]})
+        elif why:
+            state["expired"].append({**p, "status": "expired", "expired_at": now_iso(), "expired_reason": why})
+            state["cash"] += p["size_usd"]
+            events.append({"event": "expired", "id": p["id"], "ts": now_iso(), "ticker": p["ticker"], "reason": why})
+        else:
+            p["pnl_pct"] = (p["current_price"] / p["entry_actual"] - 1) * 100
+            p["pnl_usd"] = p["size_usd"] * p["pnl_pct"] / 100
+            keep.append(p)
+    state["open"] = keep
+    return events
+
+
+def notify_private(state: dict, market_open: bool, account_ok: bool):
+    import apex_notify as N
+    now = _ny_now()
+    day = now.date().isoformat()
+    N.report_trades(state)
+    data = load_json(SCAN2_FILE) or {}
+    try:
+        from apex_scan2 import summary
+        ledger = summary(data.get("closed", []))
+    except Exception:
+        ledger = ""
+    N.report_week(state, now, ledger)
+    if market_open and not account_ok:
+        N.warn_once(state, "etoro", day, "eToro-Demo ist nicht erreichbar. Bis es wieder geht, wird nichts gekauft.")
+    try:
+        old = (now.date() - date.fromisoformat(data["last_bar"])).days > SCAN2_MAX_AGE_DAYS
+    except (KeyError, TypeError, ValueError):
+        old = True
+    if market_open and old:
+        N.warn_once(state, "scan", day, "Der Scanner hat seit Tagen keinen neuen Stand geliefert. Es gibt gerade keine Signale.")
 
 
 def scan2_exit_reason(p: dict, stop_hit: bool, market_open: bool, now_ny: datetime) -> str | None:
@@ -2020,12 +2082,13 @@ def open_position(state: dict, pending: dict, entry_actual: float) -> bool:
     """Move from pending to open. Gibt False zurueck, wenn der Open zurueckgerollt
     wurde (Gap-Gate) — der Aufrufer MUSS das Signal dann parken, sonst wird es jeden
     Run neu aufgenommen (MHK-Endlosschleife 2026-08-03)."""
-    shares = POSITION_SIZE / entry_actual
+    size = pending.get("size_usd") or POSITION_SIZE
+    shares = size / entry_actual
     pos = {
         **pending,
         "entry_actual": entry_actual,
         "shares": shares,
-        "size_usd": POSITION_SIZE,
+        "size_usd": size,
         "stop":  pending["stop_initial"],
         "stop_set_at": now_iso(),     # ab wann dieser Stop gilt (fuer den Low-Check)
         "high_since_entry": entry_actual,
@@ -2040,7 +2103,7 @@ def open_position(state: dict, pending: dict, entry_actual: float) -> bool:
         "source": pending.get("source", "scanner"),
     }
     state["open"].append(pos)
-    state["cash"] -= POSITION_SIZE
+    state["cash"] -= size
 
     if TRADING_MODE in ("live", "live_dry"):
         try:
@@ -2049,7 +2112,7 @@ def open_position(state: dict, pending: dict, entry_actual: float) -> bool:
             # 2026-07-10 Fix 3: Gap zu gross -> Paper-Rollback, kein eToro-Send.
             log(f"  ROLLBACK paper (gap-gate): {e}")
             state["open"].remove(pos)
-            state["cash"] += POSITION_SIZE
+            state["cash"] += size
             return False
         except Exception as e:
             log(f"  ERR live-open: {e}")
@@ -2481,7 +2544,7 @@ def recompute_stats(state: dict):
         "win_rate":       (wins / len(closed) * 100) if closed else 0.0,
         "pnl_realized":   pnl_real,
         "pnl_unrealized": pnl_unr,
-        "equity":         state["cash"] + sum(p["size_usd"] + p.get("pnl_usd", 0)
+        "equity":         state["cash"] + state.get("other_value", 0) + sum(p["size_usd"] + p.get("pnl_usd", 0)
                                               for p in open_pos),
     }
 
@@ -2875,7 +2938,7 @@ def run_trader(dry_run: bool = False):
     # halten statt Slot fuer nichts zu leeren (idle Cash vermeiden, Slots voll halten).
     _sig_preview = load_json(SIGNALS_FILE) or []
     _fresh = select_new_signals(state, _sig_preview)
-    _mom = load_momentum_candidates()
+    _mom = load_momentum_candidates() if LEGACY_TRADES_ENABLED else []
     _s2 = fresh_scan2_signals(state)
     replacement_available = bool(_fresh) or bool(_mom) or bool(_s2)
     log(f"replacement-check: scan2={len(_s2)} fresh-scanner={len(_fresh)} momentum={len(_mom)} "
@@ -2904,18 +2967,24 @@ def run_trader(dry_run: bool = False):
         events2 = trigger_pending(state, dry_run=dry_run)
         all_events.extend(events2)
 
-    # 3. ApexScan 2 (hoechste Prioritaet): direkter Kauf nach der Eroeffnung
-    if market_open:
+    # 3. ApexScan 2: Kontostand aus dem Demo-Konto, dann direkter Kauf nach der Eroeffnung
+    demo = SCAN2_ENABLED and TRADING_MODE == "paper" and not dry_run
+    account_ok = False
+    if demo:
+        import apex_etoro_mirror
+        account_ok = apex_etoro_mirror.refresh_account(state, log)
+    if market_open and (account_ok or dry_run):
         log("step 3: scan2 signals")
         all_events.extend(open_scan2_positions(state, dry_run=dry_run))
 
-    # 3-Demo. Dieselben Trades im eToro-Demo-Konto nachbilden (nur Vergleich, s. apex_etoro_mirror.py)
-    if not dry_run and TRADING_MODE == "paper":
+    # 3-Demo. Kaeufe/Verkaeufe im Demo-Konto ausfuehren und echte Kurse uebernehmen
+    if demo:
         try:
-            import apex_etoro_mirror
             apex_etoro_mirror.sync(state, market_open, log, _append_etoro_event)
+            all_events.extend(settle_demo(state))
+            apex_etoro_mirror.refresh_account(state, log)
         except Exception as e:
-            log(f"  [Demo] Spiegel uebersprungen: {e}")
+            log(f"  [Demo] Abgleich uebersprungen: {e}")
 
     # 3a. Alte Scanner-Signale (BREAKOUT) — aus, solange LEGACY_SCANNER_ENABLED = False
     if market_open and LEGACY_SCANNER_ENABLED:
@@ -2942,9 +3011,9 @@ def run_trader(dry_run: bool = False):
     # auch bearish. Scanner (3a) laeuft weiter, Score-Bucket-Fix ist separates Thema.
     _mkt = load_json(MARKET_FILE) or {}
     market_bearish = str(_mkt.get("mode", "")).upper() == "BEARISH"
-    if market_open and market_bearish:
+    if market_open and market_bearish and LEGACY_TRADES_ENABLED:
         log("step 3b: SKIP momentum fillers — BEARISH regime (historisch WR 30%/14d)")
-    if market_open and not market_bearish:
+    if market_open and not market_bearish and LEGACY_TRADES_ENABLED:
         swing_open = sum(1 for p in state["open"] if p.get("source") != "intraday_momentum" or p.get("intraday_rescued"))
         used = swing_open + len(state["pending"])
         free_slots = max(0, SWING_MAX_POSITIONS - used)
@@ -2967,7 +3036,7 @@ def run_trader(dry_run: bool = False):
             log("step 3b: skip momentum (swing-slots voll)")
 
     # 3c. Intraday-Momentum-Catcher (EXPERIMENT, opt-in INTRADAY_ENABLED) — direkter Market-Entry
-    if INTRADAY_ENABLED and market_open:
+    if INTRADAY_ENABLED and market_open and LEGACY_TRADES_ENABLED:
         log("step 3c: intraday momentum catcher")
         intra_events = select_intraday_plays(state, dry_run=dry_run)
         all_events.extend(intra_events)
@@ -2978,6 +3047,13 @@ def run_trader(dry_run: bool = False):
 
     # 4. Recompute stats
     recompute_stats(state)
+
+    # 4b. Meldungen in den privaten SORA-Chat (nie in den Apex-Chat)
+    if demo:
+        try:
+            notify_private(state, market_open, account_ok)
+        except Exception as e:
+            log(f"  [Telegram] {e}")
 
     # 5. Persist
     if not dry_run:

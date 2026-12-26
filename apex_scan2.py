@@ -15,6 +15,7 @@ import argparse
 import html
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime
@@ -220,36 +221,76 @@ def summary(closed):
             f"gegen SPY {d.mean():+.2f} %")
 
 
-def build_message(events, state, health, macro="", late=False, friday=False):
-    """Leer-String = nichts zu melden (an den meisten Tagen gewollt)."""
+def company_news(ticker, since):
+    """-> (Firmenname, [(Titel, Quelle, Link)]). Nur Schlagzeilen, die wirklich von der Aktie handeln."""
+    import yfinance as yf
+    try:
+        r = yf.Search(ticker, max_results=5, news_count=20)
+        name = next((q.get("longname") or q.get("shortname") for q in r.quotes if q.get("symbol") == ticker), "") or ""
+        word = re.sub(r"[^\w&-].*", "", name)              # erstes Wort: "Darden Restaurants, Inc." -> Darden
+        own = re.compile(rf"\({re.escape(ticker)}\)" + (rf"|\b{re.escape(word)}\b" if len(word) > 2 else ""), re.I)
+        t0 = pd.Timestamp(since).timestamp() - 86400
+        hits = [n for n in r.news if (n.get("relatedTickers") or [None])[0] == ticker and own.search(n.get("title", ""))
+                and n.get("providerPublishTime", 0) >= t0 and str(n.get("link", "")).startswith("https://")]
+        topic = re.compile(r"earnings|results|quarter|Q[1-4]|guidance|outlook|beat|raise|upgrade|forecast", re.I)
+        hits.sort(key=lambda n: (not topic.search(n["title"]), -n["providerPublishTime"]))
+        return name, [(n["title"], n.get("publisher", ""), n["link"]) for n in hits]
+    except Exception as e:
+        print(f"News {ticker}: {type(e).__name__}")
+        return "", []
+
+
+def build_public(events, state, macro="", late=False, news=company_news):
+    """Meldung fuer den Apex-Chat, in dem auch Freunde mitlesen: nur Kaufsignale, Beobachtungsliste, News.
+    Eigene Kaeufe, Verkaeufe, Kontostand und Stoerungen gehen in den privaten SORA-Chat (apex_notify.py).
+    Leer-String = nichts Neues."""
     sig = events[-1]["signals"] if events else []
-    old = [p for e in events[:-1] for p in e["signals"]]     # aus nachgeholten Tagen
-    exits = [p for e in events for p in e["exits"]]
-    broken = health["fetches"] >= 5 and health["failed"] > health["fetches"] / 2
-    if not (sig or old or exits or broken or friday):
+    old = [p for e in events[:-1] for p in e["signals"]]                    # aus nachgeholten Tagen
+    watched = [w for w in state["watch"] if w["status"] == "beobachtet"]
+    fresh = {w["ticker"] for e in events for w in e["added"]}
+    new, rest = [w for w in watched if w["ticker"] in fresh], [w for w in watched if w["ticker"] not in fresh]
+    gone = [w for e in events for w in e["dropped"]]
+    if not (sig or old or new or gone):
         return ""
-    out = [f"<b>ApexScan 2</b> · Papier-Test · Schluss {de(state['last_bar'])}"]
-    if macro:
-        out.append(macro)
-    if broken:
-        out.append(f"⚠️ Quartalszahlen-Abruf gestoert ({health['failed']}/{health['fetches']}), Signale koennen fehlen")
-    if sig:
-        out.append("\n🟢 <b>Kaufen zur naechsten Eroeffnung</b>" + (" (Eroeffnung schon vorbei!)" if late else ""))
-        for p in sig:
-            out.append(f"<b>{html.escape(p['ticker'])}</b> ${p['signal_close']:.2f} · Zahlen {de(p['day0'])}, "
-                       f"Ueberraschung {p['surprise']:.2f} % vom Kurs, Reaktion {p['reaction']:+.1f} % gg. SPY, 3 Tage gehalten\n"
-                       f"   Verkauf nach {HOLD_DAYS} Handelstagen, Notbremse -{STOP_PCT:.0f} %")
-    if old:
-        out.append("\nNachgeholt (Lauf war ausgefallen): " + ", ".join(html.escape(p["ticker"]) for p in old))
-    if exits:
-        out.append("\n🔴 <b>Verkauft</b>")
-        for p in exits:
-            out.append(f"{html.escape(p['ticker'])} {p['ret']:+.1f} % (SPY {p['spy']:+.1f} %) · {p['reason']}, Tag {p['day']}")
-    w = [x for x in state["watch"] if x["status"] == "beobachtet"]
-    if w:
-        out.append("\n👀 Beobachtet: " + ", ".join(f"{html.escape(x['ticker'])} (seit {de(x['day0'])})" for x in w))
-    out.append(f"\nOffen: {len(state['open'])}/{MAX_OPEN} · {summary(state['closed'])}")
-    return "\n".join(out)
+    info = {x["ticker"]: news(x["ticker"], x["day0"]) for x in sig + new}
+    esc = lambda x: html.escape(str(x), quote=True)
+    num = lambda x, n=1, sign="+": f"{x:{sign}.{n}f}".replace(".", ",")
+
+    def title(x):
+        name = info[x["ticker"]][0]
+        return f"<b>{esc(x['ticker'])}</b>" + (f" · {esc(name)}" if name else "")
+
+    def render(n_sig, n_new):
+        def heads(x, n):
+            return [f'📰 <a href="{esc(u)}">{esc(t)}</a> ({esc(src)})' for t, src, u in info[x["ticker"]][1][:n]]
+        out = [f"📡 <b>ApexScan</b> · Börsenschluss {de(state['last_bar'])}"] + ([macro] if macro else [])
+        if sig:
+            out.append("\n🟢 <b>Kaufsignal zur nächsten Eröffnung</b>" + (" (Eröffnung schon vorbei!)" if late else ""))
+            for p in sig:
+                out += [f"\n{title(p)} · ${p['signal_close']:.2f}",
+                        f"Quartalszahlen vom {de(p['day0'])} klar besser als erwartet. Danach {num(p['reaction'])} % gegenüber dem S&P 500, seit 3 Tagen gehalten.",
+                        f"Ausstieg nach {HOLD_DAYS} Handelstagen, Stopp etwa ${p['signal_close'] * (1 - STOP_PCT / 100):.2f} (-{STOP_PCT:.0f} %)"] + heads(p, n_sig)
+        if old:
+            out.append("\nVerspätet erkannt, Einstieg schon vorbei: " + ", ".join(esc(p["ticker"]) for p in old))
+        if new:
+            out.append("\n👀 <b>Neu auf der Beobachtungsliste</b>")
+            for w in new:
+                out += [f"\n{title(w)}", f"Quartalszahlen vom {de(w['day0'])} klar besser als erwartet, {num(w['reaction'])} % gegenüber dem S&P 500"] + heads(w, n_new)
+            out.append(f"\nHält der Kurs {WATCH_DAYS} Tage, wird daraus ein Kaufsignal.")
+        if rest:
+            out.append("\nWeiter beobachtet: " + ", ".join(f"{esc(w['ticker'])} (seit {de(w['day0'])})" for w in rest))
+        if gone:
+            out.append("\nGestrichen, Kurs nicht gehalten: " + ", ".join(esc(w["ticker"]) for w in gone))
+        out.append("\n<i>Testbetrieb mit Spielgeld, keine Anlageempfehlung.</i>")
+        return "\n".join(out)
+
+    for n in ((2, 1), (1, 1), (1, 0), (0, 0)):               # Telegram nimmt hoechstens 4096 Zeichen
+        text = render(*n)
+        if len(text) <= 4000:
+            return text
+    short = [x["ticker"] for x in sig], [w["ticker"] for w in watched]
+    return (f"📡 <b>ApexScan</b> · Börsenschluss {de(state['last_bar'])}\n\n🟢 Kaufsignale: {', '.join(short[0]) or 'keine'}\n"
+            f"👀 Beobachtet: {', '.join(short[1]) or 'keine'}\n\n<i>Testbetrieb mit Spielgeld, keine Anlageempfehlung.</i>")
 
 
 def send_telegram(text):
@@ -302,10 +343,13 @@ def main(argv=None):
         macro = ""
     now = datetime.now(NY)
     late = now.date() > days[-1].date() and now.weekday() < 5 and now.hour * 60 + now.minute >= 570
-    text = build_message(events, state, health, macro, late, friday=days[-1].weekday() == 4)
+    text = build_public(events, state, macro, late)
     print(text or "Keine Meldung noetig.")
     if a.dry_run:
         return
+    if health["fetches"] >= 5 and health["failed"] > health["fetches"] / 2:
+        import apex_notify                                   # nur auf der VM wirksam
+        apex_notify.send(f"⚠️ Scanner: Quartalszahlen-Abruf gestört ({health['failed']} von {health['fetches']}), Signale können fehlen.")
     STATE_FILE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
     if text and not send_telegram(text):
         MESSAGE_FILE.write_text(json.dumps({"bar": state["last_bar"], "text": text}, indent=1, ensure_ascii=False),

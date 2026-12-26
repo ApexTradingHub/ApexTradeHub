@@ -12,9 +12,15 @@ ganzen Verlauf zu kennen. Wird laufend aktualisiert.
 > - Trader: `source="scan2"`, `setup="EARNINGS"`, Kauf im ersten Lauf nach der Eroeffnung, Verkauf vor Schluss des
 >   20. Handelstags, nur Notbremse -20 %. Kein Ziel, kein Trailing, keine Stagnation.
 > - Der alte `ApexScan.py` laeuft ohne Telegram weiter (Marktregime, Vergleich). Der Trader kauft seine BREAKOUTs
->   nicht mehr (`LEGACY_SCANNER_ENABLED = False`); **Neustart 26.12.: Konto auf $400 zurueckgesetzt**, alter Stand in `archive/2026-12-26_vor_neustart/`.
-> - **eToro-Demo** (`apex_etoro_mirror.py`): bildet nur die scan2-Trades nach, reine Vergleichsbuchung. TRADING_MODE bleibt `paper`,
->   Demo ist fest verdrahtet, Schluessel aus `~/.sora_env`. Konto leeren: `python3 etoro_demo_reset.py --verkaufen` (bedient der User).
+>   nicht mehr (`LEGACY_SCANNER_ENABLED = False`); **Neustart 26.12.**, alter Stand in `archive/2026-12-26_vor_neustart/`.
+> - **Das eToro-Demo-Konto ist die Buchhaltung** (`apex_etoro_mirror.py`): Kontostand, Kaufkurs und Ergebnis kommen von dort,
+>   `capital_initial` steht ab dem ersten scan2-Trade fest. Je Kauf **5 % des Kontos, max. 20 Aktien** (`SCAN2_SIZE_PCT`,
+>   `SCAN2_MAX_POSITIONS`). Ist eToro nicht erreichbar, wird nicht gekauft. Die Werte CAPITAL=$400 / POSITION_SIZE=$50 /
+>   MAX_POSITIONS=7 weiter unten gelten nur fuer alte, abgeschaltete Pfade.
+> - **Intraday und Momentum-Filler sind aus** (`LEGACY_TRADES_ENABLED=False`, User 26.12.).
+> - TRADING_MODE bleibt `paper`, Demo ist fest verdrahtet, Schluessel aus `~/.sora_env`. Konto leeren: `python3 etoro_demo_reset.py --verkaufen` (bedient der User).
+> - **Zwei Telegram-Chats:** Apex-Chat (Freunde lesen mit) = nur Kaufsignale, Beobachtungsliste, News (`apex_scan2.build_public`).
+>   Privater SORA-Chat = Kaeufe, Verkaeufe, geplatzte Kaeufe, Wochenbilanz, Stoerungen (`apex_notify.py`). Nie mischen.
 > - Dashboard zeigt nur noch ApexScan 2 (`apex_scan2_state.json`), nicht mehr apex_signals/apex_equity.
 > - Intraday und Momentum-Filler sind unveraendert und teilen sich die 7 Plaetze mit ApexScan 2.
 > - Tests: `python -m unittest test_apex_scan2 test_apex_trader_scan2 test_apex_etoro_mirror`

@@ -102,11 +102,33 @@ class Regeln(unittest.TestCase):
         self.assertEqual(len(A.drop_unfinished(df, datetime(d.year, d.month, d.day, 17, 0, tzinfo=A.NY))), 70)
 
     def test_meldung(self):
+        news = lambda t, d: ("Acme & Co", [("A <beats> B", "Zacks", "https://x.y/?a=1&b=2")])
         s, evs, h = run(prices(), rep(), 25, K0 + 4)
-        self.assertIn("AAA", A.build_message(evs, s, h))
-        self.assertIn("schon vorbei", A.build_message(evs, s, h, late=True))
-        self.assertEqual(A.build_message([], A.new_state(), {"fetches": 0, "failed": 0}), "")
-        self.assertIn("gestoert", A.build_message(evs[:1], s, {"fetches": 9, "failed": 9}))
+        txt = A.build_public(evs, s, news=news)
+        for x in ("Kaufsignal", "AAA", "Acme &amp; Co", "A &lt;beats&gt; B", "a=1&amp;b=2"):
+            self.assertIn(x, txt)
+        self.assertIn("schon vorbei", A.build_public(evs, s, late=True, news=news))
+        self.assertEqual(A.build_public([], A.new_state(), news=news), "")
+
+    def test_freunde_sehen_keine_verkaeufe_und_keine_bilanz(self):
+        w = lambda t: {"ticker": t, "day0": "2026-01-15", "reaction": 5.0, "surprise": .5, "status": "beobachtet"}
+        ex = {"ticker": "XYZ", "ret": 4.0, "spy": 1.0, "reason": "Zeit", "day": 20}
+        ev = {"signals": [], "exits": [ex], "added": [], "dropped": []}
+        st = {"last_bar": "2026-01-21", "watch": [w("OLD")], "open": [], "closed": [ex]}
+        self.assertEqual(A.build_public([ev], st, news=lambda *a: ("", [])), "")      # nur ein Verkauf: Stille
+        st["watch"].append(w("NEU"))
+        txt = A.build_public([{**ev, "added": [w("NEU")]}], st, news=lambda *a: ("", []))
+        self.assertIn("Neu auf der Beobachtungsliste", txt)
+        self.assertIn("Weiter beobachtet: OLD", txt)
+        for x in ("XYZ", "Bilanz", "Verkauft"):
+            self.assertNotIn(x, txt)
+
+    def test_meldung_passt_immer_in_telegram(self):
+        ws = [{"ticker": f"T{i:02d}", "day0": "2026-01-15", "reaction": 5.0, "surprise": .5, "status": "beobachtet"} for i in range(60)]
+        ev = {"signals": [], "exits": [], "added": ws, "dropped": []}
+        txt = A.build_public([ev], {"last_bar": "2026-01-21", "watch": ws}, news=lambda *a: ("N" * 60, [("x" * 200, "Q", "https://a.b")] * 3))
+        self.assertLessEqual(len(txt), 4000)
+        self.assertIn("T59", txt)
 
 
 if __name__ == "__main__":

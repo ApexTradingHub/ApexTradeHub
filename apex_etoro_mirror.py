@@ -1,21 +1,23 @@
 """
-Spiegelt die ApexScan-2-Trades des Papier-Traders ins eToro-DEMO-Konto.
-
-Die eigene Buchfuehrung (apex_positions.json) bleibt massgeblich. eToro liefert nur den Vergleich:
-echter Broker-Kurs, Spread, Netto-Ergebnis. Faellt eToro aus, laeuft der Trader unveraendert weiter.
+Fuehrt die ApexScan-2-Trades im eToro-DEMO-Konto aus. Seit 26.12.2026 ist das Demo-Konto die Buchhaltung:
+Kontostand, Kaufkurs, Stueckzahl und Ergebnis kommen von eToro, apex_positions.json bildet sie ab.
+Unabhaengige Kontrolle bleibt die eigene Bilanz des Scanners in apex_scan2_state.json.
+Ist eToro nicht erreichbar, wird nicht gekauft; offene Positionen behalten ihren Stop bei eToro.
 
 - Nur Demo: die Umgebung ist fest verdrahtet und kommt NICHT aus einer Variable.
 - Fasst nur Positionen an, deren Order-Nummer wir selbst gespeichert haben.
 - Kein Kursziel, nur die Notbremse als Stop.
 Schluessel: ~/.apex_etoro_env, sonst ~/.sora_env (gleiches Demo-Konto; Sora ist seit 08.10.2026 aus).
 """
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ENABLED = True
 ENV = "demo"
 KEY_FILES = [Path.home() / ".apex_etoro_env", Path.home() / ".sora_env"]
-MAX_TRIES = 3            # Kaufversuche am Eroeffnungstag
+MAX_TRIES = 6            # Kaufversuche am Eroeffnungstag (alle 5 Minuten)
+FILL_WAIT = 4            # Sekunden bis zur Abfrage des Kaufkurses
 HISTORY_DAYS = 14        # so lange wird nach dem echten Schlusskurs gesucht
 
 
@@ -51,6 +53,56 @@ def _day(iso):
         return datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
     except ValueError:
         return datetime(2000, 1, 1, tzinfo=timezone.utc)
+
+
+def refresh_account(state, log, client=None):
+    """Uebernimmt den Kontostand aus dem Demo-Konto. -> True, wenn er aktuell ist (Voraussetzung fuer Kaeufe).
+    Bis zum ersten Trade wird auch das Startkapital nachgezogen, danach steht es fest."""
+    if not ENABLED:
+        return False
+    try:
+        c = client or make_client()
+        if c is None:
+            log("  [Demo] keine eToro-Schluessel gefunden")
+            return False
+        cp = c.get_balance()["clientPortfolio"]
+        ours = {int(p["etoro_order_id"]) for b in ("open", "closed") for p in state.get(b, []) if p.get("etoro_order_id")}
+        cash = float(cp["credit"])
+        other = sum(float(x.get("amount") or 0) for x in cp.get("positions", []) if int(x.get("orderID") or 0) not in ours)
+    except Exception as e:
+        log(f"  [Demo] Kontostand nicht lesbar: {e}")
+        return False
+    state["cash"], state["other_value"] = round(cash, 2), round(other, 2)
+    if not any(p.get("source") == "scan2" for b in ("open", "closed") for p in state.get(b, [])):
+        state["capital_initial"] = round(cash + other, 2)
+    return True
+
+
+def adopt_fill(p, x):
+    """Echter Kaufkurs statt Schaetzung."""
+    p["etoro_position_id"], p["etoro_open_rate"] = x.get("positionID"), x.get("openRate")
+    p["etoro_units"], p["etoro_status"] = x.get("units"), "offen"
+    if x.get("openRate") and p.get("status") != "closed":
+        p["entry_actual"], p["shares"] = float(x["openRate"]), float(x.get("units") or p.get("shares") or 0)
+        p["size_usd"] = float(x.get("amount") or p["size_usd"])
+
+
+def adopt_result(p):
+    """Echtes Ergebnis statt Schaetzung."""
+    p["entry_actual"], p["exit_price"] = float(p["etoro_open_rate"] or p["entry_actual"]), p["etoro_close_rate"]
+    p["pnl_usd"], p["pnl_pct"] = p["etoro_net_profit"], (p["exit_price"] / p["entry_actual"] - 1) * 100
+
+
+def not_bought(p):
+    """Grund, warum ein Kauf endgueltig gescheitert ist, sonst None."""
+    if p.get("etoro_position_id"):
+        return None
+    if p.get("etoro_status") in ("nicht handelbar", "von eToro verworfen", "Order ohne Nummer"):
+        return f"eToro: {p['etoro_status']}"
+    if not p.get("etoro_order_id") and (p.get("etoro_tries", 0) >= MAX_TRIES or
+                                        datetime.now(timezone.utc) - _day(p.get("opened_at")) > timedelta(hours=8)):
+        return "eToro hat den Kauf nicht angenommen"
+    return None
 
 
 def _open(c, p, held, log, event):
@@ -112,13 +164,19 @@ def sync(state, market_open, log, event, client=None):
             _open(c, p, held, log, event)
         except Exception as e:
             log(f"  [Demo] {p['ticker']} Kauf fehlgeschlagen ({p.get('etoro_tries')}/{MAX_TRIES}): {e}")
+    if to_buy:                                  # Marktorders sind sofort ausgefuehrt: Kaufkurs gleich mitnehmen
+        try:
+            time.sleep(FILL_WAIT)
+            by_order.update({int(x["orderID"]): x for x in c.get_balance()["clientPortfolio"].get("positions", []) if x.get("orderID")})
+            running += [p for p in to_buy if p.get("etoro_order_id") in by_order and p not in running]
+        except Exception:
+            pass                                # dann eben im naechsten Lauf
 
     missing = []
     for p in running + done:
         x = by_order.get(int(p["etoro_order_id"]))
         if x:
-            p["etoro_position_id"], p["etoro_open_rate"] = x.get("positionID"), x.get("openRate")
-            p["etoro_units"], p["etoro_status"] = x.get("units"), "offen"
+            adopt_fill(p, x)
             if p in done and market_open and now - _day(p.get("etoro_close_sent")) > timedelta(minutes=30):
                 try:
                     c.close_position(x["positionID"], instrument_id=x.get("instrumentID"))
@@ -145,6 +203,8 @@ def sync(state, market_open, log, event, client=None):
             p["etoro_position_id"], p["etoro_open_rate"] = x.get("positionId"), x.get("openRate")
             p["etoro_close_rate"], p["etoro_net_profit"] = float(x["closeRate"]), float(x.get("netProfit") or 0)
             p["etoro_status"] = "geschlossen"
+            if p in done:
+                adopt_result(p)
             event({"event": "close_from_history", "ticker": p["ticker"], "order_id": p["etoro_order_id"],
                    "close_rate": p["etoro_close_rate"], "net_profit": p["etoro_net_profit"],
                    "reason": p.get("exit_reason") or "bei eToro geschlossen"})
