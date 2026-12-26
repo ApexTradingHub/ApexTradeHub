@@ -1,6 +1,7 @@
 """
 Termine der naechsten Quartalszahlen fuer die Aktien, die ApexScan 2 beobachtet (sp900_tickers.txt).
-Nur Anzeige im Dashboard, hat keinen Einfluss auf Signale. Quelle: Yahoo. Laeuft vor jedem Scan (vm/run_scan2.sh).
+Nur Anzeige im Dashboard, hat keinen Einfluss auf Signale. Quelle: Yahoo. Laeuft nach jedem Scan (vm/run_scan2.sh).
+Die Einschaetzung je Aktie kommt aus apex_rating.py.
 Scheitert der Abruf, bleibt die alte Datei stehen; das Dashboard blendet vergangene Tage selbst aus.
 """
 import json
@@ -53,7 +54,12 @@ def main():
     print(f"Kalender: {len(df)} Termine, davon {len(items)} von unseren Aktien bis {end}")
     if not items:
         sys.exit("Kalender leer - alte Datei bleibt")
-    FILE.write_text(json.dumps({"updated": str(start), "until": str(end), "items": items}, indent=0, ensure_ascii=False), encoding="utf-8")
+    try:
+        from apex_rating import add_ratings
+        add_ratings(items, start)
+    except Exception as e:                                  # Termine auch ohne Einschaetzung zeigen
+        print(f"Einschaetzung uebersprungen: {type(e).__name__}: {e}")
+    FILE.write_text(json.dumps({"updated": str(start), "until": str(end), "items": items}, ensure_ascii=False).replace('}, {"t"', '},\n{"t"'), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-const CACHE = 'apexscan-v57';
+const CACHE = 'apexscan-v58';
 
 // App shell – alles was sich selten ändert
 const SHELL = [

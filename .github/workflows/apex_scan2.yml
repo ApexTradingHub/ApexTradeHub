@@ -33,12 +33,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python apex_scan2.py
       - name: Kalender (nur Anzeige)
-        run: timeout 90 python apex_calendar.py || echo "Kalender nicht aktualisiert"
+        run: timeout 300 python apex_calendar.py || echo "Kalender nicht aktualisiert"
       - name: Status sichern
         run: |
           git config user.name "ApexScan Bot"
           git config user.email "bot@apexscan.com"
-          git add apex_scan2_state.json apex_earnings_calendar.json; [ -f apex_scan2_message.json ] && git add apex_scan2_message.json
+          git add apex_scan2_state.json apex_earnings_calendar.json apex_earn_history.json; [ -f apex_scan2_message.json ] && git add apex_scan2_message.json
           git diff --staged --quiet && exit 0
           git commit -m "Scan2 $(date -u +'%Y-%m-%d %H:%M')"
           for i in 1 2 3 4 5; do

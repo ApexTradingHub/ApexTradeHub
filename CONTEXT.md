@@ -21,7 +21,8 @@ ganzen Verlauf zu kennen. Wird laufend aktualisiert.
 > - TRADING_MODE bleibt `paper`, Demo ist fest verdrahtet, Schluessel aus `~/.sora_env`. Konto leeren: `python3 etoro_demo_reset.py --verkaufen` (bedient der User).
 > - **Zwei Telegram-Chats:** Apex-Chat (Freunde lesen mit) = nur Kaufsignale, Beobachtungsliste, News (`apex_scan2.build_public`).
 >   Privater SORA-Chat = Kaeufe, Verkaeufe, geplatzte Kaeufe, Wochenbilanz, Stoerungen (`apex_notify.py`). Nie mischen.
-> - Termin-Kalender "Wer berichtet als Naechstes": `apex_calendar.py` -> `apex_earnings_calendar.json` (Yahoo, 21 Tage, vor jedem Scan, nur Anzeige).
+> - Termin-Kalender "Wer berichtet als Naechstes": `apex_calendar.py` -> `apex_earnings_calendar.json` (Yahoo, 21 Tage, nach jedem Scan, nur Anzeige).
+>   Einschaetzung "Chance auf die Liste" je Aktie: `apex_rating.py`, Vorgeschichte `apex_earn_history.json` (laedt hoechstens 40 Aktien je Lauf nach). Keine Gewinnprognose.
 >   Nasdaq-API antwortet weder der VM noch dem PC.
 > - Dashboard zeigt nur noch ApexScan 2 (`apex_scan2_state.json`), nicht mehr apex_signals/apex_equity.
 > - Intraday und Momentum-Filler sind unveraendert und teilen sich die 7 Plaetze mit ApexScan 2.

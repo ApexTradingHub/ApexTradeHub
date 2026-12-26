@@ -1398,20 +1398,27 @@ function renderCalendar(cal) {
   const de = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
   const items = ((cal && cal.items) || []).filter(x => x.date >= nyDay(0));
   if (!items.length) { el.innerHTML = note('Gerade keine Termine verfügbar.'); return; }
-  const row = x => `<tr><td><div class="ticker-name">${esc(x.t)}</div></td><td>${esc(x.name)}</td>
-    <td>${x.time === 'vor' ? 'vor Börsenstart' : x.time === 'nach' ? 'nach Börsenschluss' : 'offen'}</td></tr>`;
-  const table = r => `<div class="signal-table-wrap"><table class="signal-table" style="table-layout:fixed"><colgroup><col style="width:22%"><col><col style="width:32%"></colgroup><tbody>${r.map(row).join('')}</tbody></table></div>`;
+  const sub = t => `<div style="color:var(--muted2);font-size:11px;line-height:1.4;margin-top:2px">${t}</div>`;
+  // Chance auf die Beobachtungsliste, s. apex_rating.py. Grenzen 6 und 18 % sind dort geprueft.
+  const chance = r => !r ? sub('zu wenig Daten')
+    : `<span class="badge ${r.p >= 18 ? 'badge-green' : r.p >= 6 ? 'badge-blue' : ''}" style="${r.p < 6 ? 'color:var(--muted2);' : ''}white-space:nowrap">${r.p >= 18 ? 'hoch' : r.p >= 6 ? 'mittel' : 'gering'} · ${r.p} %</span>`;
+  const why = r => r ? sub(`${r.beat} von ${r.n} Mal klar besser als erwartet · Liste ${r.hit}-mal erreicht · Ø Bewegung ${String(r.move).replace('.', ',')} %`) : '';
+  const row = x => `<div style="display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid rgba(128,128,160,.12)">
+    <div class="ticker-name" style="width:58px;flex:none">${esc(x.t)}</div>
+    <div style="flex:1;min-width:0"><div style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center"><span>${esc(x.name)}</span>${chance(x.r)}</div>${why(x.r)}</div>
+    <div style="flex:none;width:88px;text-align:right">${sub(x.time === 'vor' ? 'vor Börsenstart' : x.time === 'nach' ? 'nach Börsenschluss' : 'Uhrzeit offen')}</div></div>`;
+  const table = r => r.map(row).join('');
   const more = (label, inner, open) => `<details ${open ? 'open' : ''} style="margin:6px 0"><summary style="cursor:pointer;color:var(--blue);font-size:12px;padding:6px 4px">${label}</summary>${inner}</details>`;
   const TOP = 10;
   const days = list => [...new Set(list.map(x => x.date))].map(d => {
-    const r = list.filter(x => x.date === d);
+    const r = list.filter(x => x.date === d).sort((a, b) => (b.r ? b.r.p : -1) - (a.r ? a.r.p : -1));
     return `<div style="margin:14px 4px 6px;font-weight:600">${de(d)} <span style="color:var(--muted2);font-weight:400">· ${r.length} ${r.length === 1 ? 'Firma' : 'Firmen'}</span></div>` +
       table(r.slice(0, TOP)) + (r.length > TOP ? more(`${r.length - TOP} weitere anzeigen`, table(r.slice(TOP))) : '');
   }).join('');
   const cut = nyDay(7), soon = items.filter(x => x.date <= cut), later = items.filter(x => x.date > cut);
   el.innerHTML = (soon.length ? days(soon) : note('In den nächsten 7 Tagen berichtet keine unserer Aktien.')) +
     (later.length ? more(`Danach bis ${cal.until.slice(8, 10)}.${cal.until.slice(5, 7)}.: ${later.length} ${later.length === 1 ? 'Firma' : 'Firmen'}`, days(later), !soon.length) : '') +
-    note(`Nur Aktien, die der Scanner prüft, die größten zuerst. Termine können sich verschieben. Stand ${cal.updated.split('-').reverse().join('.')}, Quelle Yahoo.`);
+    note(`<b>Chance</b> = wie wahrscheinlich die Aktie nach ihren Zahlen auf die Beobachtungsliste kommt, geschätzt aus ihren letzten 12 Quartalen. Im Schnitt sind es 11 %. Das ist keine Gewinnprognose.<br>Nur Aktien, die der Scanner prüft, die höchste Chance zuerst. Termine können sich verschieben. Stand ${cal.updated.split('-').reverse().join('.')}, Quelle Yahoo.`);
 }
 
 /* ── TRADE LOG ── */

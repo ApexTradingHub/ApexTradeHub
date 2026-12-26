@@ -44,3 +44,11 @@ Der Trader kauft die Signale im eToro-Demo-Konto mit 5 % des Kontos je Aktie, ho
 10 x 10 %: 8,2 % p.a., -38 %, 40 % der Signale gekauft | 20 x 5 %: 6,7 %, -34 %, 64 % | 30 x 3,3 %: 6,1 %, -27 %, 82 %.
 Allein bleibt das hinter dem SPY, weil im Schnitt nur rund 40 % des Geldes angelegt sind. **Massgeblich fuer die Abbruchregel ist die Bilanz in
 `apex_scan2_state.json`** (alle Signale, Kauf Eroeffnung, ohne Kosten), nicht das Trader-Konto.
+
+## Chance auf die Beobachtungsliste (Kalender im Dashboard, `apex_rating.py`, 26.12.2026)
+
+Ziel: Meldung erreicht Ueberraschung >= 0,20 % und Reaktion >= +2 pp. 38.657 Meldungen, Grundquote 11 %. Logistisches Modell aus den
+letzten 12 Meldungen der Aktie, 2017-2026 Jahr fuer Jahr nur mit aelteren Daten angepasst.
+Nur eigene Listenquote: AUC 0,67. **Fuenf Merkmale der Vorgeschichte: 0,71 (gewaehlt).** Dazu Schwankung, Gewinnrendite, Momentum: 0,72-0,73, kein Mehrwert.
+Eingetreten je Band: gering (< 6 %) 3 %, mittel (6-18 %) 11 %, hoch (>= 18 %) 24 %. Von der Liste zum Kaufsignal: 56 %.
+**Kein Zusammenhang mit dem Gewinn:** Kaufsignale nach Chance gedrittelt gegen SPY +0,29 / -0,27 / +0,31 % (je +-0,3). Nicht als Auswahlkriterium nutzen.

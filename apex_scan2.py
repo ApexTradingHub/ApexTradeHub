@@ -76,12 +76,12 @@ def load_prices(tickers, period="6mo"):
     return {k: d[k] for k in ("Open", "High", "Low", "Close", "Volume")}
 
 
-def fetch_reports(ticker):
+def fetch_reports(ticker, limit=8):
     """Letzte Quartalsmeldungen: Liste (Zeit New York, Schaetzung, Ergebnis). None = Abruf gescheitert."""
     import yfinance as yf
     for attempt in range(3):
         try:
-            d = yf.Ticker(ticker).get_earnings_dates(limit=8)
+            d = yf.Ticker(ticker).get_earnings_dates(limit=limit)
             if d is not None and not d.empty:
                 return [(ts.tz_convert(NY).tz_localize(None), r["EPS Estimate"], r["Reported EPS"])
                         for ts, r in d.iterrows()]
