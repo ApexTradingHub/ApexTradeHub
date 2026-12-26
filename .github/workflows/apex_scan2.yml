@@ -8,6 +8,9 @@ on:
     - cron: '17 3 * * 2-6'
     - cron: '23 8 * * 2-6'
   workflow_dispatch:
+  push:                      # nach Code-Aenderungen sofort testen; ein zweiter Lauf am selben Tag ist folgenlos
+    branches: [master]
+    paths: ['apex_scan2.py', 'test_apex_scan2.py', '.github/workflows/apex_scan2.yml']
 
 concurrency:
   group: apex-scan2
