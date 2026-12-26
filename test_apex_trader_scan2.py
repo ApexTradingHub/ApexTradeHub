@@ -107,6 +107,29 @@ class Scan2(unittest.TestCase):
         with mock.patch.object(T, "LEGACY_SCANNER_ENABLED", True):
             self.assertEqual(len(T.select_new_signals(self.state, [s])), 1)   # Rueckweg funktioniert
 
+    def test_intraday_schluss_nach_new_yorker_zeit(self):
+        from datetime import timezone
+        for month, utc_hour in ((1, 20), (7, 19)):                # Winter 20:45 UTC, Sommer 19:45 UTC
+            def at(h, m):
+                self.now = datetime(2026, month, 14, h, m, tzinfo=timezone.utc).astimezone(NY)
+            at(utc_hour, 14); self.assertFalse(T._is_intraday_entry_cutoff())
+            at(utc_hour, 15); self.assertTrue(T._is_intraday_entry_cutoff())
+            at(utc_hour, 44); self.assertFalse(T._is_intraday_eod())
+            at(utc_hour, 45); self.assertTrue(T._is_intraday_eod())
+
+    def test_intraday_position_wird_erst_zum_ny_schluss_beendet(self):
+        def fresh():
+            s = T.init_state()
+            T.open_position(s, {"id": "X", "ticker": "AAA", "setup": "INTRADAY", "source": "intraday_momentum",
+                                "signal_date": "2026-12-28", "stop_initial": 97.0, "target": 105.0}, 100.0)
+            return s
+        self.px["AAA"] = 99.0
+        with mock.patch.object(T, "_eod_shadow_features", lambda t, c: {}):
+            for (h, m), n in (((14, 45), 0), ((15, 45), 1)):       # 14:45 NY = bisheriger Winter-Schluss
+                self.now = datetime(2026, 12, 28, h, m, tzinfo=NY)
+                ev = T.update_open_positions(fresh(), market_open=True)
+                self.assertEqual(sum(e["event"] == "close" for e in ev), n)
+
 
 if __name__ == "__main__":
     unittest.main()

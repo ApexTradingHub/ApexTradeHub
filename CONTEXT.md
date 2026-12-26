@@ -68,7 +68,7 @@ ganzen Verlauf zu kennen. Wird laufend aktualisiert.
 - Code in `apex_trader.py` (Step 3c). Scant die ~50 Daily-Momentum-Kandidaten auf
   INTRADAY-Momentum (5m-Bars heute): gain_from_open 1.5-6 %, über VWAP, oberer Teil
   Tagesspanne (range_pos ≥0.55). Direkter Market-Entry (kein pending/trigger).
-- Exit: TP **+5 %**, Stop **-3 %**, Hard-Close ab **19:45 UTC** (same-day, kein Overnight).
+- Exit: TP **+5 %**, Stop **-3 %**, Hard-Close ab **15:45 New Yorker Zeit** (seit 26.12., vorher 19:45 UTC).
 - Sub-Limit **max 3** gleichzeitige Intraday-Plays, $50/Pos, eigene Exit-Logik (KEIN
   Ladder/Stagnation). Source-Tag `intraday_momentum`, setup `INTRADAY`, Exit-Reasons
   `Intraday TP/Stop/Close (EOD)` → sauber separat auswertbar.
@@ -933,7 +933,7 @@ Script nach dem Staging und vor dem Commit → dirty Index → jeder Folge-Run s
 | **INTRADAY_MAX_POSITIONS** | 4 | apex_trader.py | 07-10 2→4 |
 | **INTRADAY_GAIN_MIN/MAX** | 1.0 / 6.0 % | apex_trader.py | **GAIN_MAX unter Verdacht** (BACKLOG #22): Mover wachsen aus dem Vorfilter heraus wenn sie am staerksten laufen |
 | **INTRADAY_RANGE_POS_MAX** | 0.90 | apex_trader.py | Anti-Peak (07-10). **Unter Verdacht** (BACKLOG #22): starke Trends laufen am Hoch |
-| **INTRADAY_ENTRY_CUTOFF_UTC** | "19:15" | apex_trader.py | 07-15: keine neuen Intradays kurz vor EOD (EQNR-Fall). EOD-Close-Cutoff bleibt 19:45 |
+| **INTRADAY_ENTRY_CUTOFF_NY** | "15:15" | apex_trader.py | 07-15: keine neuen Intradays kurz vor EOD (EQNR-Fall). EOD-Close `INTRADAY_EOD_NY` = 15:45. Seit 26.12. New Yorker Zeit |
 | **eToro-Close-Backfill** | 7d-Fenster | apex_trader.py `sync_etoro_positions` | **07-16 live**: holt echte Close-Rate/netProfit nach wenn Paper das Rennen gegen den API-Lag gewann (RHI-Bug) |
 | **EU_GUARD_ENABLED** | True | apex_trader.py `_eu_entry_blocked` | **07-17 live**: EU-Live-Entry nur 07:00–15:15 UTC (EU-Boerse schliesst 15:30, wir laufen bis 21:00 → sonst Kauf auf 2.5h altem Close-Bar). Sitzt in `trigger_pending` nach dem Expiry-, vor dem Kauf-Check. Rollback = False |
 | **INTRADAY_EU_ENABLED** | **False** | apex_trader.py | **07-17**: EU raus aus dem Intraday-Universum (825→719 Ticker) — 5m-Bars nach EU-Close eingefroren = Peak-Kauf auf totem Chart. EU-Edge wird stattdessen ueber den Equity-Tracker vermessen (BACKLOG #23). Rollback = True |
