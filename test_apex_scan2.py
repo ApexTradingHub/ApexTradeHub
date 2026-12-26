@@ -123,8 +123,20 @@ class Regeln(unittest.TestCase):
         for x in ("XYZ", "Bilanz", "Verkauft"):
             self.assertNotIn(x, txt)
 
+    def test_kurs_stichtag_und_kaufdatum_ueber_feiertag(self):
+        w = {"ticker": "AAA", "day0": "2026-12-24", "reaction": 5.0, "surprise": .5, "status": "beobachtet", "close0": 105.0}
+        txt = A.build_public([{"signals": [], "exits": [], "added": [w], "dropped": []}],
+                             {"last_bar": "2026-12-24", "watch": [w]}, news=lambda *a: ("", []))
+        self.assertIn("Schließt sie am 30.12. mindestens bei $105.00, kommt am 31.12. das Kaufsignal.", txt)
+        self.assertEqual(A.trading_day("2027-01-15", 1), "2027-01-19")          # Martin Luther King Day
+        self.assertEqual(A.trading_day("2027-12-31", 1), "2028-01-03")          # Neujahr am Samstag: kein Ersatztag
+
+    def test_watch_merkt_sich_den_kurs(self):
+        s = run(prices(), rep(), 25, K0 + 1)[0]
+        self.assertGreater(s["watch"][0]["close0"], 0)
+
     def test_meldung_passt_immer_in_telegram(self):
-        ws = [{"ticker": f"T{i:02d}", "day0": "2026-01-15", "reaction": 5.0, "surprise": .5, "status": "beobachtet"} for i in range(60)]
+        ws = [{"ticker": f"T{i:02d}", "day0": "2026-01-15", "reaction": 5.0, "surprise": .5, "status": "beobachtet", "close0": 105.0} for i in range(60)]
         ev = {"signals": [], "exits": [], "added": ws, "dropped": []}
         txt = A.build_public([ev], {"last_bar": "2026-01-21", "watch": ws}, news=lambda *a: ("N" * 60, [("x" * 200, "Q", "https://a.b")] * 3))
         self.assertLessEqual(len(txt), 4000)

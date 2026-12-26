@@ -24,6 +24,9 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+from pandas.tseries.holiday import (AbstractHolidayCalendar, GoodFriday, Holiday, USLaborDay, USMartinLutherKingJr,
+                                    USMemorialDay, USPresidentsDay, USThanksgivingDay, nearest_workday, sunday_to_monday)
+from pandas.tseries.offsets import CustomBusinessDay
 
 DIR = Path(__file__).parent
 UNIVERSE_FILE = DIR / "sp900_tickers.txt"
@@ -166,7 +169,7 @@ def step(state, px, k, get_reports, health):
     held = {p["ticker"] for p in state["open"]} | {w["ticker"] for w in state["watch"]}
     for t, rel in reaction_candidates(px, k).items():
         if t not in held:
-            state["watch"].append({"ticker": t, "day0": today, "reaction": round(rel, 2),
+            state["watch"].append({"ticker": t, "day0": today, "reaction": round(rel, 2), "close0": round(float(c[t].iloc[k]), 2),
                                    "surprise": None, "status": "offen"})
     # 4. Zahlen nachschlagen (offene Eintraege werden bis Tag 3 erneut versucht)
     for w in list(state["watch"]):
@@ -208,6 +211,22 @@ def step(state, px, k, get_reports, health):
 
 
 # ---------------------------------------------------------------- Meldung
+class NyseCalendar(AbstractHolidayCalendar):
+    """Regulaere NYSE-Feiertage. Nur fuer Datumsangaben in der Meldung, gerechnet wird mit echten Kursen."""
+    rules = [Holiday("Neujahr", month=1, day=1, observance=sunday_to_monday), USMartinLutherKingJr, USPresidentsDay,
+             GoodFriday, USMemorialDay, Holiday("Juneteenth", month=6, day=19, observance=nearest_workday),
+             Holiday("Independence", month=7, day=4, observance=nearest_workday), USLaborDay, USThanksgivingDay,
+             Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
+
+
+NYSE_DAY = CustomBusinessDay(calendar=NyseCalendar())      # einmal bauen, das dauert
+
+
+def trading_day(iso, n):
+    """n-ter Handelstag nach iso."""
+    return str((pd.Timestamp(iso) + n * NYSE_DAY).date())
+
+
 def de(iso):
     return f"{iso[8:10]}.{iso[5:7]}."
 
@@ -275,8 +294,10 @@ def build_public(events, state, macro="", late=False, news=company_news):
         if new:
             out.append("\n👀 <b>Neu auf der Beobachtungsliste</b>")
             for w in new:
-                out += [f"\n{title(w)}", f"Quartalszahlen vom {de(w['day0'])} klar besser als erwartet, {num(w['reaction'])} % gegenüber dem S&P 500"] + heads(w, n_new)
-            out.append(f"\nHält der Kurs {WATCH_DAYS} Tage, wird daraus ein Kaufsignal.")
+                c0 = w.get("close0")
+                plan = [f"Schließt sie am {de(trading_day(w['day0'], WATCH_DAYS))} mindestens bei ${c0:.2f}, "
+                        f"kommt am {de(trading_day(w['day0'], WATCH_DAYS + 1))} das Kaufsignal."] if c0 else []
+                out += [f"\n{title(w)}" + (f" · ${c0:.2f}" if c0 else ""), f"Quartalszahlen vom {de(w['day0'])} klar besser als erwartet, {num(w['reaction'])} % gegenüber dem S&P 500"] + plan + heads(w, n_new)
         if rest:
             out.append("\nWeiter beobachtet: " + ", ".join(f"{esc(w['ticker'])} (seit {de(w['day0'])})" for w in rest))
         if gone:
