@@ -39,6 +39,8 @@ Nach 60 abgeschlossenen Trades (gut ein halbes Jahr): im Schnitt schlechter als 
 Ein kleiner echter Vorteil laesst sich mit 60 Trades nicht beweisen, nur ein klarer Fehlschlag erkennen.
 
 ## Live seit 26.12.2026 (Papier)
-Der Paper-Trader kauft die Signale mit $50 je Trade, hat aber nur 7 Plaetze, die er mit Intraday und Momentum teilt.
-Er wird deshalb nicht jedes Signal kaufen. **Massgeblich fuer die Abbruchregel ist die Bilanz in
+Der Trader kauft die Signale im eToro-Demo-Konto mit 5 % des Kontos je Aktie, hoechstens 20 Aktien (User 26.12.2026).
+13-Jahres-Test, freies Geld bar, 0,15 % Kosten je Seite, SPY 14,5 % p.a. / Rueckgang -34 %:
+10 x 10 %: 8,2 % p.a., -38 %, 40 % der Signale gekauft | 20 x 5 %: 6,7 %, -34 %, 64 % | 30 x 3,3 %: 6,1 %, -27 %, 82 %.
+Allein bleibt das hinter dem SPY, weil im Schnitt nur rund 40 % des Geldes angelegt sind. **Massgeblich fuer die Abbruchregel ist die Bilanz in
 `apex_scan2_state.json`** (alle Signale, Kauf Eroeffnung, ohne Kosten), nicht das Trader-Konto.
