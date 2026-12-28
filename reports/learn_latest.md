@@ -1,14 +1,13 @@
-# ApexLearn Report — 2026-12-25 14:20
+# ApexLearn Report — 2026-12-28 17:17
 
-Window: last 30 days (since 2026-11-25)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=OK | QQQ=WEAK | Market=BEARISH (updated 2026-12-25 00:44)
+Window: last 30 days (since 2026-11-28)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=OK | QQQ=WEAK | Market=BEARISH (updated 2026-12-28 16:15)
 
 **Knowledge base** — 373 lifetime trades  |  WR 43.7%  |  PF 1.162  |  Range 2026-03-17 → 2026-12-12
 
 ## 1. Window Performance
 
-- **14d**: n=1 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.10% | Total $-8.20
-- **30d**: n=13 | WR 7.7% | PF 0.15 | AvgW +9.21% | AvgL -5.00% | Total $-101.68
+- **30d**: n=7 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.97% | Total $-69.54
 - **90d**: n=76 | WR 30.3% | PF 0.57 | AvgW +6.58% | AvgL -5.04% | Total $-231.67
 
 ## 2. Confirmed Facts (Knowledge Base)
@@ -34,7 +33,7 @@ Market: BEARISH — SPY=OK | QQQ=WEAK | Market=BEARISH (updated 2026-12-25 00:44
 
 | Setup | n | WR | PF | AvgWin | AvgLoss |
 |---|---|---|---|---|---|
-| 🔵 Breakout | 13 | 7.7% | 0.15 | +9.21% | -5.00% |
+| 🔵 Breakout | 7 | 0.0% | 0.00 | +0.00% | -4.97% |
 
 ## 4. Per-Setup Lifetime-Performance (Knowledge)
 
@@ -123,7 +122,7 @@ perf_120<0 gesamt: WR 50.0% (n=42). Aggregat verschleiert — der Catalyst trenn
 | time_exit_negative | 30 | 14% | -2.66% | 🔵 Breakout:22, 🚀 Trend:7, 🔹 Bounceback:1 |
 | high_score_loss_85plus | 182 | 87% | -5.16% | 🔵 Breakout:165, 🚀 Trend:9, 🔥 Bet:2, 🔹 Bounceback:6 |
 
-## 9. Window-Trade-Detail (letzte 13)
+## 9. Window-Trade-Detail (letzte 7)
 
 - **2026-12-12** TDG    🔵 Breakout         | 🔴 L -4.10% | Stop Loss D+3 | score 84.0 PP
 - **2026-12-10** ABNB   🔵 Breakout         | 🔴 L -4.61% | Stop Loss D+3 | score 103.2
@@ -132,43 +131,25 @@ perf_120<0 gesamt: WR 50.0% (n=42). Aggregat verschleiert — der Catalyst trenn
 - **2026-12-01** TSLA   🔵 Breakout         | 🔴 L -7.04% | Stop Loss D+4 | score 96.7 PP GAP
 - **2026-12-01** DRI    🔵 Breakout         | 🔴 L -3.81% | Stop Loss D+6 | score 116.9 PP
 - **2026-12-01** EL     🔵 Breakout         | 🔴 L -5.65% | Stop Loss D+7 | score 129.5 PP PEAD
-- **2026-11-26** BAX    🔵 Breakout         | 🔴 L -5.45% | Stop Loss D+3 | score 134.1 PP PEAD
-- **2026-11-26** KHC    🔵 Breakout         | 🔴 L -4.25% | Stop Loss D+3 | score 99.9 PEAD
-- **2026-11-26** CSGP   🔵 Breakout         | 🔴 L -6.72% | Stop Loss D+5 | score 121.1 PP PEAD
-- **2026-11-26** HSY    🔵 Breakout         | 🔴 L -4.38% | Stop Loss D+5 | score 105.5 PP PEAD
-- **2026-11-26** MAS    🔵 Breakout         | 🔴 L -4.47% | Stop Loss D+9 | score 122.7 PEAD
-- **2026-11-25** DIS    🔵 Breakout         | 🟢 W +9.21% | Take Profit D+18 | score 106.2 PEAD
 
-## 10. Offene Positionen (19)
+## 10. Offene Positionen (7)
 
-_Filtered: 16 legacy, 113 expired-hold, 18 stale-no-trigger_
+_Filtered: 16 legacy, 113 expired-hold, 30 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-12-25 | D+0 | GNRC | 🔵 Breakout | $239.4 | $222.49 | $270 | 118.8 |
-| 2026-12-24 | D+1 | HPE | 🔵 Breakout | $49.17 | $44.96 | $57.5 | 110.0 |
-| 2026-12-24 | D+1 | MOS | 🔵 Breakout | $22.44 | $21.04 | $25.0 | 98.3 |
-| 2026-12-24 | D+1 | DT | 🔵 Breakout | $52.41 | $49.5 | $57.5 | 93.4 |
-| 2026-12-24 | D+1 | AMP.MI | 🔵 Breakout | $13.18 | $12.59 | $14.66 | 92.9 |
-| 2026-12-24 | D+1 | TKO | 🔵 Breakout | $224.59 | $214.88 | $242.56 | 82.7 |
-| 2026-12-24 | D+1 | VNO | 🔵 Breakout | $37.92 | $36.36 | $41.0 | 78.0 |
-| 2026-12-23 | D+2 | CLF | 🔵 Breakout | $12.69 | $11.62 | $14.58 | 137.6 |
-| 2026-12-23 | D+2 | NTAP | 🔵 Breakout | $201.47 | $187.56 | $225.0 | 129.0 |
-| 2026-12-23 | D+2 | FOXA | 🔵 Breakout | $72.38 | $69.23 | $79.47 | 118.3 |
-| 2026-12-23 | D+2 | SHOP | 🔵 Breakout | $174.67 | $161.42 | $200.0 | 112.7 |
-| 2026-12-23 | D+2 | UHS | 🔵 Breakout | $193.71 | $185.34 | $210.0 | 103.9 |
-| 2026-12-23 | D+2 | AMZN | 🔵 Breakout | $270.74 | $258.93 | $295.0 | 103.3 |
-| 2026-12-23 | D+2 | META | 🔵 Breakout | $737.35 | $700.5 | $800.0 | 102.3 |
-| 2026-12-23 | D+2 | IRM | 🔵 Breakout | $113.68 | $108.61 | $123.22 | 81.1 |
-| 2026-12-23 | D+2 | SLG | 🔵 Breakout | $51.59 | $48.93 | $56.33 | 73.5 |
-| 2026-12-22 | D+3 | GM | 🔵 Breakout | $86.54 | $81.78 | $95.0 | 118.3 |
-| 2026-12-22 | D+3 | HII | 🔵 Breakout | $318.02 | $304.3 | $345.8 | 105.2 |
-| 2026-12-22 | D+3 | CPRT | 🔵 Breakout | $33.5 | $31.84 | $37.0 | 88.1 |
+| 2026-12-25 | D+3 | GNRC | 🔵 Breakout | $239.4 | $222.49 | $270 | 118.8 |
+| 2026-12-24 | D+4 | HPE | 🔵 Breakout | $49.17 | $44.96 | $57.5 | 110.0 |
+| 2026-12-24 | D+4 | MOS | 🔵 Breakout | $22.44 | $21.04 | $25.0 | 98.3 |
+| 2026-12-24 | D+4 | DT | 🔵 Breakout | $52.41 | $49.5 | $57.5 | 93.4 |
+| 2026-12-24 | D+4 | AMP.MI | 🔵 Breakout | $13.18 | $12.59 | $14.66 | 92.9 |
+| 2026-12-24 | D+4 | TKO | 🔵 Breakout | $224.59 | $214.88 | $242.56 | 82.7 |
+| 2026-12-24 | D+4 | VNO | 🔵 Breakout | $37.92 | $36.36 | $41.0 | 78.0 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
-- TOTAL WR last-30d (7.7%) vs lifetime (43.7%): 📉 worse by 36.0pp
-- 🔵 Breakout last-30d 7.7% vs lifetime 44.3%: 📉 worse by 36.6pp
+- TOTAL WR last-30d (0.0%) vs lifetime (43.7%): 📉 worse by 43.7pp
+- 🔵 Breakout last-30d 0.0% vs lifetime 44.3%: 📉 worse by 44.3pp
 
 ---
 _Report-Ende. Knowledge-File: `knowledge/apex_knowledge.json`. Diesen Output an Claude füttern für datengestützte Verbesserungen._
