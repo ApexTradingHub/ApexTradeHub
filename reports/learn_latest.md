@@ -1,14 +1,14 @@
-# ApexLearn Report — 2026-12-29 15:28
+# ApexLearn Report — 2026-12-30 14:44
 
-Window: last 30 days (since 2026-11-29)  |  Filter: setup=ALL, ticker=ALL
-Market: BEARISH — SPY=OK | QQQ=WEAK | Market=BEARISH (updated 2026-12-29 03:12)
+Window: last 30 days (since 2026-11-30)  |  Filter: setup=ALL, ticker=ALL
+Market: BEARISH — SPY=OK | QQQ=WEAK | Market=BEARISH (updated 2026-12-30 01:36)
 
 **Knowledge base** — 373 lifetime trades  |  WR 43.7%  |  PF 1.162  |  Range 2026-03-17 → 2026-12-12
 
 ## 1. Window Performance
 
 - **30d**: n=7 | WR 0.0% | PF 0.00 | AvgW +0.00% | AvgL -4.97% | Total $-69.54
-- **90d**: n=74 | WR 29.7% | PF 0.54 | AvgW +6.49% | AvgL -5.05% | Total $-239.46
+- **90d**: n=73 | WR 28.8% | PF 0.51 | AvgW +6.34% | AvgL -5.05% | Total $-258.70
 
 ## 2. Confirmed Facts (Knowledge Base)
 
@@ -132,17 +132,16 @@ perf_120<0 gesamt: WR 50.0% (n=42). Aggregat verschleiert — der Catalyst trenn
 - **2026-12-01** DRI    🔵 Breakout         | 🔴 L -3.81% | Stop Loss D+6 | score 116.9 PP
 - **2026-12-01** EL     🔵 Breakout         | 🔴 L -5.65% | Stop Loss D+7 | score 129.5 PP PEAD
 
-## 10. Offene Positionen (5)
+## 10. Offene Positionen (4)
 
-_Filtered: 16 legacy, 114 expired-hold, 35 stale-no-trigger_
+_Filtered: 16 legacy, 116 expired-hold, 34 stale-no-trigger_
 
 | Signal | D+ | Ticker | Setup | Entry | Stop | Target | Score |
 |---|---|---|---|---|---|---|---|
-| 2026-12-29 | D+0 | CLF | 🔵 Breakout | $13.71 | $12.71 | $16.0 | 120.6 |
-| 2026-12-29 | D+0 | ANET | 🔵 Breakout | $236.7 | $221.38 | $270.0 | 110.9 |
-| 2026-12-29 | D+0 | GNRC | 🔵 Breakout | $242.38 | $225.91 | $270.0 | 98.8 |
-| 2026-12-29 | D+0 | CAR | 🔥 Bet | $149.13 | $137.4 | $178.96 | 96.2 |
-| 2026-12-25 | D+4 | GNRC | 🔵 Breakout | $239.4 | $222.49 | $270 | 118.8 |
+| 2026-12-29 | D+1 | CLF | 🔵 Breakout | $13.71 | $12.71 | $16.0 | 120.6 |
+| 2026-12-29 | D+1 | ANET | 🔵 Breakout | $236.7 | $221.38 | $270.0 | 110.9 |
+| 2026-12-29 | D+1 | GNRC | 🔵 Breakout | $242.38 | $225.91 | $270.0 | 98.8 |
+| 2026-12-29 | D+1 | CAR | 🔥 Bet | $149.13 | $137.4 | $178.96 | 96.2 |
 
 ## 12. Window-vs-Lifetime Drift (worth investigating?)
 
