@@ -2,8 +2,8 @@
   "_meta": {
     "created": "2026-05-18T22:21:44.797904",
     "version": "1.0",
-    "updated": "2026-12-24T14:26:24.914926",
-    "total_trades": 460,
+    "updated": "2026-12-31T14:56:44.286545",
+    "total_trades": 463,
     "analyzed_trades": 187
   },
   "trades": {
@@ -44033,6 +44033,273 @@
       },
       "auto_meta": {
         "built_at": "2026-12-24T14:26:24.614719",
+        "version": "1.0"
+      }
+    },
+    "UI_2026-12-17": {
+      "core": {
+        "ticker": "UI",
+        "signal_date": "2026-12-17",
+        "exit_date": "2026-12-28",
+        "setup": "BREAKOUT",
+        "entry": 764.65,
+        "stop": 713.89,
+        "target": 850.0,
+        "exit_price": 850.0,
+        "exit_reason": "Take Profit",
+        "exit_day": 8,
+        "trigger_day": null,
+        "pnl_pct": 11.16,
+        "pnl_usd": 22.32,
+        "outcome": "WIN"
+      },
+      "signal_metadata": {
+        "score": 136.2,
+        "rr": 1.68,
+        "rsi": 67.5,
+        "macd_bull": "YES",
+        "vol_ratio": 1.01,
+        "avg_dv_m": 63.26,
+        "perf_20d": 15.0,
+        "perf_60d": 37.3,
+        "perf_120d": 44.5,
+        "base_range": 11.0,
+        "horizon": "1-3 weeks",
+        "movement_class": "SWEET_BREAKOUT",
+        "closing_strength": 0.83,
+        "inside_day": false,
+        "sector": "Technology",
+        "catalysts": {
+          "pocket_pivot": true,
+          "vol_climax": false,
+          "gap_pct": 1.56,
+          "vcp_strength": 0.0,
+          "earnings_blackout": false,
+          "earnings_beat": false,
+          "earnings_next_days": 49,
+          "short_pct": 7.340000000000001,
+          "analyst_upside": -3.515913196122822
+        }
+      },
+      "market_context": {
+        "sector": "Technology",
+        "sector_etf": "XLK",
+        "spy_perf_pct": 3.04,
+        "qqq_perf_pct": 1.87,
+        "sector_etf_perf_pct": 1.28,
+        "sector_divergence": false,
+        "regime_at_signal": null,
+        "macro_at_signal": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        },
+        "macro_at_exit": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        }
+      },
+      "news": {
+        "yfinance_news": [],
+        "web_research": [],
+        "key_events": []
+      },
+      "claude_analysis": {
+        "status": "pending",
+        "primary_failure_cause": null,
+        "primary_win_cause": null,
+        "lesson_tags": [],
+        "similar_trades": [],
+        "what_would_have_helped": [],
+        "what_to_replicate": [],
+        "analyzed_at": null,
+        "confidence": null
+      },
+      "auto_meta": {
+        "built_at": "2026-12-31T14:56:43.172188",
+        "version": "1.0"
+      }
+    },
+    "SOLS_2026-12-17": {
+      "core": {
+        "ticker": "SOLS",
+        "signal_date": "2026-12-17",
+        "exit_date": "2026-12-28",
+        "setup": "BREAKOUT",
+        "entry": 73.5,
+        "stop": 69.26,
+        "target": 81.42,
+        "exit_price": 69.26,
+        "exit_reason": "Stop Loss",
+        "exit_day": 8,
+        "trigger_day": null,
+        "pnl_pct": -5.77,
+        "pnl_usd": -11.54,
+        "outcome": "LOSS"
+      },
+      "signal_metadata": {
+        "score": 104.5,
+        "rr": 1.87,
+        "rsi": 63.1,
+        "macd_bull": "YES",
+        "vol_ratio": 1.12,
+        "avg_dv_m": 123.64,
+        "perf_20d": 12.5,
+        "perf_60d": 27.2,
+        "perf_120d": -10.5,
+        "base_range": 9.8,
+        "horizon": "1-3 weeks",
+        "movement_class": "WEAK_BREAKOUT",
+        "closing_strength": 0.93,
+        "inside_day": false,
+        "sector": "Basic Materials",
+        "catalysts": {
+          "pocket_pivot": true,
+          "vol_climax": false,
+          "gap_pct": 1.77,
+          "vcp_strength": 0.0,
+          "earnings_blackout": false,
+          "earnings_beat": false,
+          "earnings_next_days": 54,
+          "short_pct": 4.61,
+          "analyst_upside": 9.39196525515742
+        }
+      },
+      "market_context": {
+        "sector": "Basic Materials",
+        "sector_etf": "XLB",
+        "spy_perf_pct": 3.04,
+        "qqq_perf_pct": 1.87,
+        "sector_etf_perf_pct": 3.74,
+        "sector_divergence": false,
+        "regime_at_signal": null,
+        "macro_at_signal": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        },
+        "macro_at_exit": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        }
+      },
+      "news": {
+        "yfinance_news": [],
+        "web_research": [],
+        "key_events": []
+      },
+      "claude_analysis": {
+        "status": "pending",
+        "primary_failure_cause": null,
+        "primary_win_cause": null,
+        "lesson_tags": [],
+        "similar_trades": [],
+        "what_would_have_helped": [],
+        "what_to_replicate": [],
+        "analyzed_at": null,
+        "confidence": null
+      },
+      "auto_meta": {
+        "built_at": "2026-12-31T14:56:43.607840",
+        "version": "1.0"
+      }
+    },
+    "META_2026-12-23": {
+      "core": {
+        "ticker": "META",
+        "signal_date": "2026-12-23",
+        "exit_date": "2026-12-29",
+        "setup": "BREAKOUT",
+        "entry": 737.35,
+        "stop": 700.5,
+        "target": 800.0,
+        "exit_price": 700.5,
+        "exit_reason": "Stop Loss",
+        "exit_day": 4,
+        "trigger_day": null,
+        "pnl_pct": -5.0,
+        "pnl_usd": -10.0,
+        "outcome": "LOSS"
+      },
+      "signal_metadata": {
+        "score": 102.3,
+        "rr": 1.7,
+        "rsi": 68.2,
+        "macd_bull": "YES",
+        "vol_ratio": 0.8,
+        "avg_dv_m": 10949.13,
+        "perf_20d": 22.6,
+        "perf_60d": 2.4,
+        "perf_120d": 25.8,
+        "base_range": 15.1,
+        "horizon": "1-3 weeks",
+        "movement_class": "SWEET_BREAKOUT",
+        "closing_strength": 0.65,
+        "inside_day": true,
+        "sector": "Communication Services",
+        "catalysts": {
+          "pocket_pivot": true,
+          "vol_climax": false,
+          "gap_pct": 1.05,
+          "vcp_strength": 0.0,
+          "earnings_blackout": false,
+          "earnings_beat": false,
+          "earnings_next_days": 34.0,
+          "short_pct": 2.6800001,
+          "analyst_upside": 14.868498989126277
+        }
+      },
+      "market_context": {
+        "sector": "Communication Services",
+        "sector_etf": "XLC",
+        "spy_perf_pct": 0.25,
+        "qqq_perf_pct": -0.38,
+        "sector_etf_perf_pct": -0.51,
+        "sector_divergence": false,
+        "regime_at_signal": null,
+        "macro_at_signal": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        },
+        "macro_at_exit": {
+          "vix": null,
+          "hy_oas": null,
+          "yield_curve": null,
+          "regime": "UNKNOWN",
+          "date_used": null
+        }
+      },
+      "news": {
+        "yfinance_news": [],
+        "web_research": [],
+        "key_events": []
+      },
+      "claude_analysis": {
+        "status": "pending",
+        "primary_failure_cause": null,
+        "primary_win_cause": null,
+        "lesson_tags": [],
+        "similar_trades": [],
+        "what_would_have_helped": [],
+        "what_to_replicate": [],
+        "analyzed_at": null,
+        "confidence": null
+      },
+      "auto_meta": {
+        "built_at": "2026-12-31T14:56:43.986383",
         "version": "1.0"
       }
     }
